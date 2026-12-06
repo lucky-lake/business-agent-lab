@@ -18,7 +18,7 @@ The repository root is `business-agent-lab/`. Agents and commands start there ([
 | `taste-map/` | Project 2, a separate taste-map agent (finds the name of a user's taste) with its own instructions | [taste-map/CLAUDE.md](../taste-map/CLAUDE.md) |
 | `knowledge/` | This bundle | [index.md](index.md) |
 
-The root [README.md](../README.md) says the week folders are class exercises and `drip-coffee/` is Project 1 (its commits start at `086abfd`).
+The root [README.md](../README.md) says the week folders are class exercises, `drip-coffee/` is Project 1 (its commits start at `086abfd`), and `taste-map/` is Project 2 (its commits start at `b1362ff`).
 
 ## Shared setup
 
