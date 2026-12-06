@@ -20,3 +20,4 @@ Short guide for a new agent session. Each page points to the original files, whi
 - Week 06 setup and exercise steps: [week-06/README.md](../week-06/README.md), prompts in [week-06/prompts.md](../week-06/prompts.md)
 - Week 07 (current week, RAG exercise): [week-07/README.md](../week-07/README.md), this bundle's exercise in [week-07/knowledge-bundle-exercise.md](../week-07/knowledge-bundle-exercise.md)
 - Project 1 (`drip-coffee/`): its own [CLAUDE.md](../drip-coffee/CLAUDE.md) and [README.md](../drip-coffee/README.md). Not covered by this bundle.
+- Project 2 (`taste-map/`): its own [CLAUDE.md](../taste-map/CLAUDE.md) and [README.md](../taste-map/README.md). Not covered by this bundle.

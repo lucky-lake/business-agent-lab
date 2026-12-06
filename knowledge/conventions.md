@@ -15,3 +15,4 @@ description: Rules that apply across the lab exercises, each linked to the file 
 - **Verify outputs by hand.** Check a model's currency answer against amount × rate ([week-05/README.md](../week-05/README.md)); check each campaign report against a hand calculation ([week-06/README.md](../week-06/README.md)).
 - **Synthetic or fictional data only** in the week exercises ([week-06/README.md](../week-06/README.md), [week-07/README.md](../week-07/README.md)).
 - **`drip-coffee/` has its own rules** (no external LLM APIs, sourced constants, etc.); read [drip-coffee/CLAUDE.md](../drip-coffee/CLAUDE.md) before working there.
+- **`taste-map/` has its own rules** (sources checked before use, thresholds in one file, saved Jev answers, etc.); read [taste-map/CLAUDE.md](../taste-map/CLAUDE.md) before working there.

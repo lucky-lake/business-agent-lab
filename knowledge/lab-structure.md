@@ -15,6 +15,7 @@ The repository root is `business-agent-lab/`. Agents and commands start there ([
 | `week-07/` | Context and retrieval (RAG) exercise, plus this bundle's exercise | [week-07/README.md](../week-07/README.md) |
 | `.claude/skills/` | Project skills: `campaign-review` (made in Week 06) and `caveman` | [week-06/README.md](../week-06/README.md) |
 | `drip-coffee/` | Project 1, a separate hand-drip coffee tool with its own instructions | [drip-coffee/CLAUDE.md](../drip-coffee/CLAUDE.md) |
+| `taste-map/` | Project 2, a separate taste-map agent (finds the name of a user's taste) with its own instructions | [taste-map/CLAUDE.md](../taste-map/CLAUDE.md) |
 | `knowledge/` | This bundle | [index.md](index.md) |
 
 The root [README.md](../README.md) says the week folders are class exercises and `drip-coffee/` is Project 1 (its commits start at `086abfd`).

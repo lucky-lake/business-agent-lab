@@ -1,0 +1,34 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Dependencies
+.venv/
+venv/
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Obsidian app settings (differ per device)
+.obsidian/
+.trash/
+
+# App working data and raw user-test responses (not committed)
+data/local/
+
+# Video files (submitted to LMS, not GitHub)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
