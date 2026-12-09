@@ -1,0 +1,9 @@
+Read REQUIREMENTS.md.
+Plan the first build of the maze game.
+The plan must have three parts.
+First, one acceptance criterion for each numbered row, written so that a test or a person can apply it.
+Second, the files you will create.
+Third, the Python functions that tests can call, with their inputs and outputs.
+Keep the game logic in Python so that unittest can test it.
+When I approve the plan, save it as PLAN.md and stop.
+Do not write any code yet.

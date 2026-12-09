@@ -1,0 +1,1 @@
+Read REQUIREMENTS.md and PLAN.md. Write the tests in tests/ and nothing else. Do not write the game. Take every expected result from REQUIREMENTS.md, not from running code. Then run the tests once to show that they fail.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>MAZE</h1>
+
+    <div class="hud">
+      <span>TIME <span id="timer">0.0</span></span>
+      <span id="status" role="status">Loading...</span>
+    </div>
+
+    <canvas id="maze" width="120" height="120" aria-label="Maze"></canvas>
+
+    <form id="seed-form" class="controls" autocomplete="off">
+      <label for="seed">SEED</label>
+      <input id="seed" name="seed" type="text" inputmode="numeric" maxlength="12" spellcheck="false">
+      <button type="submit">Enter</button>
+    </form>
+
+    <div class="controls">
+      <button type="button" id="new-maze">New maze</button>
+      <a id="record" href="#" download>Download record</a>
+    </div>
+
+    <p class="help">Arrow keys move. R returns to the start.</p>
+  </main>
+  <script src="/static/game.js"></script>
+</body>
+</html>

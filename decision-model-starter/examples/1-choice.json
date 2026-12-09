@@ -1,0 +1,17 @@
+{
+  "state": {
+    "customer_message": "My headphones (ORD-5520) arrived with the box crushed on one side. The headphones themselves seem fine but I am not happy with this and want my money back."
+  },
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should answer the message in `customer_message`?",
+      "criteria": {
+        "refunds": "The customer asks for money back.",
+        "delivery": "The customer asks where an order is or asks for a new delivery, and does not ask for money back.",
+        "technical": "The product does not work, or the customer needs help to use the product.",
+        "other": "The message fits none of the other teams."
+      }
+    }
+  }
+}

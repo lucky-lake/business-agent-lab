@@ -1,0 +1,16 @@
+{
+  "state": {
+    "customer_message": "My headphones (ORD-5520) arrived with the box crushed on one side. The headphones themselves seem fine but I am not happy with this and want my money back."
+  },
+  "questions": {
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is the message in `customer_message`?",
+      "criteria": [
+        "The customer does not wait for an answer.",
+        "The customer waits for an answer, and a delay of one day causes no loss.",
+        "The customer loses money or cannot use the product until the answer arrives."
+      ]
+    }
+  }
+}

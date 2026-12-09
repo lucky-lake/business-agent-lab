@@ -1,0 +1,1 @@
+Read REQUIREMENTS.md and PLAN.md. Build the game. Do not change anything in tests/. Run the tests. Stop when every test passes, or when you cannot make a test pass, and say which.
