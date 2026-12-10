@@ -47,6 +47,8 @@ def same_title(mine: str, theirs: str) -> bool:
         return False
     if a == b or norm(_main_title(mine)) == b or a == norm(_main_title(theirs)):
         return True
+    if a.replace(" ", "") == b.replace(" ", ""):  # 등록된 제목에서 태그 앞의 띄어쓰기가 빠진 경우
+        return True
     wa, wb = set(a.split()), set(b.split())
     return len(wa & wb) / len(wa | wb) >= TITLE_OVERLAP
 

@@ -67,6 +67,13 @@ def test_verify_ignores_tags_in_the_registered_title():
     assert sources.verify(META, fake_fetch(record=record))[0] == sources.PASS
 
 
+def test_verify_accepts_title_whose_tag_swallowed_a_space():
+    # 등록 정보에는 "Park's<i>Quiet Rooms</i>"처럼 태그 앞의 띄어쓰기가 빠진 제목이 있다
+    meta = {**META, "title": "Reading Park's Quiet Rooms"}
+    record = {**RECORD, "title": "Reading Park's<i>Quiet Rooms</i>", "subtitle": []}
+    assert sources.verify(meta, fake_fetch(record=record))[0] == sources.PASS
+
+
 def test_verify_fails_on_wrong_title_year_or_author():
     assert sources.verify(META, fake_fetch(record={**RECORD, "title": "Something Else", "subtitle": []}))[0] == sources.FAIL
     assert sources.verify(META, fake_fetch(record={**RECORD, "issued": {"date-parts": [[2009]]}}))[0] == sources.FAIL
