@@ -28,7 +28,10 @@ Business Agent Design (Fall 2026) Project 2 개인 과제. 마감 2026-12-20 23:
 - 나무위키와 위키피디아는 이름을 찾는 데만 쓰고, 노트의 출처로는 쓰지 않는다.
 - 이름 후보(`data/name_candidates.csv`, 설명은 `docs/name-candidates.md`)는 고르기 위한 재료이고 지도가 아니다. 후보에 적힌 자료는 전부 '미확인'이다.
 - 노트마다 분야를 하나 적는다. "더 찾아보려면"은 3개 이내로, 확인한 출처에 나오는 작가·작품·용어만 적는다.
-- 여러 에이전트(자료 조사, 출처 검사)는 지도를 만들 때만 쓴다.
+- 여러 에이전트(자료 조사, 출처 검사)는 지도를 만들 때만 쓴다. 정의는 `.claude/agents/`에 있다.
+  - 순서: 자료 조사가 출처 후보를 찾음 → 출처 검사가 서지 정보만 받아 따로 확인함 → `tools/check_sources.py`로 자동 확인 → 내가 읽음.
+  - 두 에이전트는 보고만 하고 파일을 고치지 않는다. 노트의 내용은 내가 읽고 적는다.
+  - 이 정의는 Claude Code의 작업 폴더가 `taste-map/`일 때 잡힌다. 다른 폴더에서 시작했다면 작업 폴더를 `taste-map/`으로 옮긴다.
 
 에이전트
 
@@ -63,6 +66,7 @@ Jev
   - `vault/`: 취향지도(옵시디언 보관함). `tastes/` 취향 노트, `sources/` 출처 노트, `_templates/` 노트 양식
   - `tastemap/`: 에이전트와 지도 읽기 코드
   - `tools/`: 합격 기준 확인 도구
+  - `.claude/agents/`: 지도를 만들 때 쓰는 에이전트 정의(`source-researcher`, `source-checker`)
   - `data/`: 이름 후보(`name_candidates.csv`), 지도에 넣을 이름(`map_names.csv`), 유사도 쌍, Jev 답 저장본(`jev_cache/`), 확인 결과(`results/`)
   - `tests/`, `docs/`(WORKLOG, ACCEPTANCE, name-candidates)
 - OpenRouter 키는 저장소 루트의 `.env`에 둔다(수업 실습과 같은 파일, 커밋하지 않음). 에이전트는 `.env`를 열지 않는다.
