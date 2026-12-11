@@ -9,8 +9,8 @@ url: https://doi.org/10.1080/20419112.2019.1671652
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: DOI 등록 정보와 제목·연도·저자가 맞음
-read_date:
-read_scope:
+read_date: 2026-12-11
+read_scope: 초록과 서론
 ---
 
 ## 읽기 전 메모

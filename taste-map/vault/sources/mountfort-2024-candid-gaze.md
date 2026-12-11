@@ -9,8 +9,8 @@ url: https://openrepository.aut.ac.nz/bitstreams/2f53d381-8ebb-410c-a7c7-c683d75
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: DOI 등록 정보와 제목·연도·저자가 맞음
-read_date:
-read_scope:
+read_date: 2026-12-11
+read_scope: 초록과 서론
 ---
 
 ## 읽기 전 메모

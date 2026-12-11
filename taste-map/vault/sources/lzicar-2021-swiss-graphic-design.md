@@ -9,8 +9,8 @@ url: https://arbor.bfh.ch/server/api/core/bitstreams/7de2369d-bc01-4f80-be17-2a0
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: DOI 등록 정보와 제목·연도·저자가 맞음
-read_date:
-read_scope:
+read_date: 2026-12-10
+read_scope: 초록과 서론
 ---
 
 ## 읽기 전 메모

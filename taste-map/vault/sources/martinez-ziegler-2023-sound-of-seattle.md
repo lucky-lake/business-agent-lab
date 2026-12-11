@@ -9,8 +9,8 @@ url: https://widerscreen.fi/numerot/1-2023-widerscreen-26-1/the-sound-of-seattle
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: 주소의 페이지에 제목이 있음(DOI 없음)
-read_date:
-read_scope:
+read_date: 2026-12-11
+read_scope: 초록과 서론
 ---
 
 ## 읽기 전 메모

@@ -9,8 +9,8 @@ url: https://plato.stanford.edu/entries/japanese-aesthetics/
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: 주소의 페이지에 제목이 있음(DOI 없음)
-read_date:
-read_scope:
+read_date: 2026-12-10
+read_scope: 읽기 전 메모에 적은 읽을 곳
 ---
 
 ## 읽기 전 메모

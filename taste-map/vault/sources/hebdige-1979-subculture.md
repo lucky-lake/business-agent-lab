@@ -9,7 +9,7 @@ url: https://www.routledge.com/Subculture-The-Meaning-of-Style/Hebdige/p/book/97
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: 주소의 페이지에 제목이 있음(DOI 없음)
-read_date:
+read_date: 2026-12-11
 read_scope:
 ---
 

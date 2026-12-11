@@ -9,7 +9,7 @@ url: https://www.bu.edu/partisanreview/books/PR1964V31N4/HTML/files/assets/basic
 auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: 주소의 페이지에 제목이 있음(DOI 없음)
-read_date:
+read_date: 2026-12-11
 read_scope:
 ---
 
