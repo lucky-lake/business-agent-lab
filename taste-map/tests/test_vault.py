@@ -92,3 +92,96 @@ def test_list_notes_skips_templates_and_hidden_files(tmp_path):
     write(tmp_path, NOTE, "_draft.md")
     write(tmp_path, NOTE, ".hidden.md")
     assert [n.name for n in vault.list_notes(tmp_path)] == ["a", "b"]
+
+
+# --- 취향 노트. 내용은 시험용으로 지어낸 것이다.
+
+TASTE = """---
+name_ko: 조용한 방
+name_en: Quiet Room
+field: 음악
+status: 초안
+---
+
+%%
+양식 설명 [[주석 안의 링크]]
+%%
+
+## 한 줄 설명
+
+배경처럼 흐르는 느린 음악이다. [[fernandez-2020-quiet-rooms]] 3쪽
+
+## 특징
+
+- 소리가 작고 변화가 느리다. [[fernandez-2020-quiet-rooms]] 5쪽, [[kim-2019-slow-songs]] 초록
+- 가사가 거의 없다. [[kim-2019-slow-songs]] 12쪽
+
+## 뿌리
+
+1970년대 실험 음악에서 나왔다. [[fernandez-2020-quiet-rooms]] 7쪽
+
+뒤에 전자음악과 섞였다. [[kim-2019-slow-songs]] 2쪽
+
+## 대표 예
+
+%% 확인한 출처에 나오는 것만 적는다. %%
+
+- 아나 페르난데스, 『방』(1978) [[fernandez-2020-quiet-rooms]] 9쪽
+
+## 이웃 취향
+
+%% Jev 유사도로 채운다. 손으로 고치지 않는다. %%
+
+## 더 찾아보려면
+
+- 테이프 루프 [[fernandez-2020-quiet-rooms]] 8쪽
+
+## 쓸 수 있는 출처
+
+- [[lee-2021-unused]] (논문)
+
+## 출처
+
+- [[fernandez-2020-quiet-rooms]]
+- [[kim-2019-slow-songs]]
+"""
+
+
+def test_read_taste_strips_citations_and_comments(tmp_path):
+    taste = vault.read_taste(write(tmp_path, TASTE, "조용한 방.md"), group="고요")
+    assert (taste.name, taste.name_en, taste.field, taste.group) == ("조용한 방", "Quiet Room", "음악", "고요")
+    assert taste.summary == "배경처럼 흐르는 느린 음악이다."
+    assert taste.features == ["소리가 작고 변화가 느리다.", "가사가 거의 없다."]
+    assert taste.roots == ["1970년대 실험 음악에서 나왔다.", "뒤에 전자음악과 섞였다."]
+    assert taste.examples == ["아나 페르난데스, 『방』(1978)"]
+    assert taste.more == ["테이프 루프"]
+    assert taste.neighbors == []
+    assert taste.sources == ["fernandez-2020-quiet-rooms", "kim-2019-slow-songs"]
+    assert taste.description == "배경처럼 흐르는 느린 음악이다. 소리가 작고 변화가 느리다. 가사가 거의 없다."
+
+
+def test_read_tastes_follows_the_map_order_and_skips_missing_notes(tmp_path):
+    (tmp_path / "tastes").mkdir()
+    write(tmp_path / "tastes", TASTE, "조용한 방.md")
+    write(tmp_path / "tastes", TASTE.replace("조용한 방", "시끄러운 방"), "시끄러운 방.md")
+    names = tmp_path / "map_names.csv"
+    names.write_text("group,name_ko,name_en,field\n소란,시끄러운 방,Loud Room,음악\n없음,없는 노트,None,음악\n고요,조용한 방,Quiet Room,음악\n", encoding="utf-8")
+    tastes = vault.read_tastes(tmp_path, names)
+    assert [(t.name, t.group) for t in tastes] == [("시끄러운 방", "소란"), ("조용한 방", "고요")]
+
+
+def test_write_section_replaces_only_that_section(tmp_path):
+    path = write(tmp_path, TASTE.replace("\n", "\r\n"), "조용한 방.md")
+    vault.write_section(path, "이웃 취향", ["- [[느린 영화]] (영화)", "- [[빈 방]] (건축·공간)"])
+    raw = path.read_bytes().decode("utf-8")
+    assert "\r\n" in raw and "\n" not in raw.replace("\r\n", "")
+    taste = vault.read_taste(path)
+    assert taste.neighbors == ["느린 영화", "빈 방"]
+    assert "%% Jev 유사도로 채운다. 손으로 고치지 않는다. %%" in raw
+    assert taste.features == ["소리가 작고 변화가 느리다.", "가사가 거의 없다."]
+    assert taste.sources == ["fernandez-2020-quiet-rooms", "kim-2019-slow-songs"]
+
+    vault.write_section(path, "이웃 취향", ["- [[빈 방]] (건축·공간)"])
+    assert vault.read_taste(path).neighbors == ["빈 방"]
+    with pytest.raises(ValueError):
+        vault.write_section(path, "없는 칸", [])

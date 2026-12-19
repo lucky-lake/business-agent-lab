@@ -6,17 +6,21 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 from dataclasses import dataclass
+from dataclasses import field as _list_field
 from pathlib import Path
 
 VAULT = Path(__file__).resolve().parent.parent / "vault"
+MAP_NAMES = Path(__file__).resolve().parent.parent / "data" / "map_names.csv"
 
 _KEY_LINE = re.compile(r"^([^\s:#-][^\s:]*):(?:[ \t]+(.*))?$")
 _ITEM_LINE = re.compile(r"^[ \t]+-[ \t]+(.*)$")
 _LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 _COMMENT = re.compile(r"%%.*?%%", re.S)
+_CITATION = re.compile(r"\s*\[\[.*$")  # 문장 끝의 출처 표기: [[출처 노트]] 쪽
 _NEEDS_QUOTES = re.compile(r"""(: |\s#|^[\[\]{}#&*!|>'"%@`,\-?])""")
 
 
@@ -139,3 +143,93 @@ def links(text: str) -> list[str]:
         if name and name not in names:
             names.append(name)
     return names
+
+
+# --- 취향 노트
+
+
+@dataclass
+class Taste:
+    """취향 노트 하나. 문장 끝의 출처 표기는 떼고 담는다."""
+
+    name: str
+    name_en: str = ""
+    field: str = ""
+    group: str = ""  # 이름을 고를 때 쓴 감각 묶음(data/map_names.csv)
+    summary: str = ""  # 한 줄 설명
+    features: list[str] = _list_field(default_factory=list)
+    roots: list[str] = _list_field(default_factory=list)
+    examples: list[str] = _list_field(default_factory=list)
+    neighbors: list[str] = _list_field(default_factory=list)  # 이웃 취향의 이름
+    more: list[str] = _list_field(default_factory=list)  # 더 찾아보려면
+    sources: list[str] = _list_field(default_factory=list)  # 출처 노트 이름
+
+    @property
+    def description(self) -> str:
+        """Jev에게 보여 줄 설명: 한 줄 설명과 특징."""
+        return " ".join([self.summary, *self.features]).strip()
+
+
+def _sentences(text: str) -> list[str]:
+    """칸의 글을 줄마다 나누고, 주석과 목록 표시와 문장 끝의 출처 표기를 뗀다."""
+    found = []
+    for line in _COMMENT.sub("", text).split("\n"):
+        line = _CITATION.sub("", line).strip()
+        line = re.sub(r"^-\s*", "", line)
+        if line:
+            found.append(line)
+    return found
+
+
+def read_taste(path: Path, group: str = "") -> Taste:
+    note = read_note(path)
+    part = lambda title: section(note.body, title)  # noqa: E731
+    return Taste(
+        name=str(note.meta.get("name_ko") or note.name),
+        name_en=str(note.meta.get("name_en", "")),
+        field=str(note.meta.get("field", "")),
+        group=group,
+        summary=" ".join(_sentences(part("한 줄 설명"))),
+        features=_sentences(part("특징")),
+        roots=_sentences(part("뿌리")),
+        examples=_sentences(part("대표 예")),
+        neighbors=links(part("이웃 취향")),
+        more=_sentences(part("더 찾아보려면")),
+        sources=links(part("출처")),
+    )
+
+
+def map_rows(path: Path = MAP_NAMES) -> list[dict]:
+    """지도에 넣을 이름 목록. 줄마다 group, name_ko, name_en, field가 있다."""
+    with open(path, encoding="utf-8-sig", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def read_tastes(vault: Path = VAULT, names: Path = MAP_NAMES) -> list[Taste]:
+    """지도에 넣을 이름 순서대로 취향 노트를 읽는다. 노트가 없는 이름은 건너뛴다."""
+    tastes = []
+    for row in map_rows(names):
+        path = Path(vault) / "tastes" / f"{row['name_ko']}.md"
+        if path.exists():
+            tastes.append(read_taste(path, row.get("group", "")))
+    return tastes
+
+
+def write_section(path: Path, title: str, new_lines: list[str]) -> None:
+    """`## 제목` 칸의 글을 바꾼다. 칸의 주석(%% %%)과 다른 칸, 줄바꿈 방식은 그대로 둔다."""
+    path = Path(path)
+    text, newline = _read_text(path)
+    lines = text.split("\n")
+    try:
+        start = next(i for i, line in enumerate(lines) if line.startswith("## ") and line[3:].strip() == title)
+    except StopIteration:
+        raise ValueError(f"{path.name}: '{title}' 칸이 없습니다") from None
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    comments = [line for line in lines[start + 1 : end] if line.strip().startswith("%%")]
+    block = [""]
+    for comment in comments:
+        block += [comment, ""]
+    if new_lines:
+        block += [*new_lines, ""]
+    lines[start + 1 : end] = block
+    path.write_bytes("\n".join(lines).replace("\n", newline).encode("utf-8"))
