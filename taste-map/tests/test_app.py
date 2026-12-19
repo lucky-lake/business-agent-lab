@@ -1,4 +1,7 @@
-"""화면 전환 시험(합격 기준 5). 화면을 실제로 돌리되 Jev와 취향은 시험용으로 바꿔 넣는다."""
+"""화면 전환 시험(합격 기준 5). 화면을 실제로 돌리되 Jev와 취향은 시험용으로 바꿔 넣는다.
+
+질문과 답은 대화처럼 쌓이고, 끝나면 내 취향 페이지가 나온다.
+"""
 
 from pathlib import Path
 
@@ -57,12 +60,17 @@ def app(monkeypatch):
 
 
 def texts(app):
-    return "\n".join(item.value for kind in (app.caption, app.subheader, app.markdown, app.info) for item in kind)
+    kinds = (app.caption, app.subheader, app.markdown, app.info, app.text)
+    return "\n".join(item.value for kind in kinds for item in kind)
+
+
+def said(app):
+    """대화에 쌓인 말의 순서: 에이전트는 assistant, 사용자는 user."""
+    return [item.name for item in app.chat_message]
 
 
 def answer(app, text):
-    app.text_area(key="answer_text").set_value(text)
-    app.button[0].click()
+    app.chat_input(key="answer_text").set_value(text)
     return app.run()
 
 
@@ -70,6 +78,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert not app.exception
     assert f"**{agent.EXPLORE}**" in texts(app)
     assert questions.OPENING_TEXT in texts(app)
+    assert said(app) == ["assistant"]
 
     answer(app, "빨강 빛이 도는 것이 좋다")
     assert not app.exception
@@ -77,7 +86,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert "빨강 빛의 첫 특징" in texts(app) and "가람" not in texts(app)
 
     answer(app, "많이 끌린다")
-    assert "혹시 이 취향인가요?" in texts(app) and "## 가람 (Garam)" in texts(app)
+    assert "혹시 이 취향인가요?" in texts(app) and "**가람 (Garam)**" in texts(app)
 
     app.button(key="yes").click()
     app.run()
@@ -87,11 +96,43 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
         assert expected in shown
     assert "- 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
     assert "이 앱이 확인한 내용이 아닙니다" in shown
+    assert not app.chat_input  # 끝난 뒤에는 더 묻지 않는다
+
+
+def test_questions_and_answers_pile_up_as_a_conversation(app):
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    answer(app, "많이 끌린다")
+    assert said(app) == ["assistant", "user", "assistant", "user", "assistant"]
+    assert [item.value for item in app.text] == ["빨강 빛이 도는 것이 좋다", "많이 끌린다"]
+    assert questions.OPENING_TEXT in texts(app)  # 앞의 질문이 사라지지 않는다
+    assert [item.label for item in app.expander] == ["왜 이 질문인지", "왜 이 질문인지", "왜 이 이름인지"]
+
+    app.button(key="yes").click()
+    app.run()
+    assert said(app) == ["assistant", "user", "assistant", "user", "assistant", "user"]
+    assert [item.value for item in app.text][-1] == "맞다"
+    assert [item.label for item in app.expander] == ["나눈 대화", "에이전트의 결정 기록"]
+
+
+def test_reasons_hide_names_not_said_yet(app):
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    shown = texts(app)
+    assert "답 반영: Jev가 취향 3개의 확률을 줌. 가장 높은 것은 어떤 취향(0.90)." in shown
+    assert "질문: 가중치가 가장 높은 어떤 취향" in shown and "가람" not in shown
+
+    answer(app, "많이 끌린다")
+    assert "이름 말하기: " in texts(app) and "'가람'" in texts(app)  # 이름을 말한 뒤에는 가리지 않는다
+
+
+def test_user_text_is_shown_as_plain_text(app):
+    answer(app, "빨강 **굵게** [링크](http://example.org)")
+    assert [item.value for item in app.text] == ["빨강 **굵게** [링크](http://example.org)"]
+    assert all("example.org" not in item.value for item in app.markdown)
 
 
 def test_screen_says_unknown_when_nothing_crosses_the_line(app):
     for _ in range(10):
-        if not app.text_area:
+        if not app.chat_input:
             break
         answer(app, "잘 모르겠다")
     shown = texts(app)
@@ -104,14 +145,16 @@ def test_no_goes_back_to_asking(app):
     answer(app, "많이 끌린다")
     app.button(key="no").click()
     app.run()
-    assert "혹시 이 취향인가요?" not in texts(app)
-    assert app.text_area and "가람" not in "\n".join(item.value for item in app.markdown[:1])
+    assert said(app)[-2:] == ["user", "assistant"] and [item.value for item in app.text][-1] == "아니다"
+    assert app.chat_input and not app.button  # 다시 묻는다
+    assert "가람" not in app.chat_message[-1].markdown[0].value
+    assert f"**{agent.EXPLORE}**" in texts(app)
 
 
 def test_empty_answer_is_not_sent(app):
     answer(app, "   ")
     assert [item.value for item in app.warning] == ["답을 적어 주세요."]
-    assert f"**{agent.EXPLORE}**" in texts(app)
+    assert f"**{agent.EXPLORE}**" in texts(app) and said(app) == ["assistant"]
 
 
 def test_tells_the_user_where_the_text_goes(app):
@@ -147,4 +190,4 @@ def test_missing_key_stops_before_any_question(app, monkeypatch):
 
     monkeypatch.setattr(jev, "read_key", no_key)
     app.run()
-    assert not app.text_area and len(app.error) == 1 and "키가 없어" in app.error[0].value
+    assert not app.chat_input and len(app.error) == 1 and "키가 없어" in app.error[0].value
