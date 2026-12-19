@@ -4,13 +4,14 @@
 출처마다, 한 줄 설명·특징·뿌리의 문장이 그 자료의 어디를 참고했는지(노트에 적힌 위치)를 함께 담는다.
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
+맞다고 한 이름이 있든 없든, 결과 지도에 그릴 것(mapview)을 함께 담는다.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import config, links, vault
+from . import config, links, mapview, vault
 from .agent import Agent, Session
 
 
@@ -66,4 +67,4 @@ def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
                 "places": places(taste),  # 출처 노트 이름 → 참고한 곳
             }
         )
-    return {"unknown": not cards, "questions": len(session.turns), "cards": cards}
+    return {"unknown": not cards, "questions": len(session.turns), "cards": cards, "map": mapview.build(bot, session, cards)}

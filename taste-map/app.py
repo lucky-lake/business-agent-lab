@@ -17,7 +17,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from tastemap import agent, config, guard, jev, page, trace, vault
+from tastemap import agent, config, guard, jev, mapview, page, trace, vault
 
 APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
@@ -28,6 +28,13 @@ TITLE_BAR = (
     '<span class="tm-dot tm-green"></span><span class="tm-title">whats-my-taste — 취향의 이름 찾기</span></div>'
 )
 NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter를 거침)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
+
+# 결과 지도의 색. 바탕과 글자색은 화면 테마(.streamlit/config.toml, assets/terminal.css)와 같은 값이다.
+# 점의 세 색은 어두운 바탕에서 색각이 달라도 서로 구별되는지 검사한 값이고, 그 밖의 취향은 회색으로 둔다.
+MAP_SURFACE, MAP_INK, MAP_INK_SOFT, MAP_LINE = "#1b1b1e", "#e4e4e7", "#9c9c9c", "#4a4a52"
+MAP_COLORS = {mapview.MINE: "#e76624", mapview.NEAR: "#00a888", mapview.ASKED: "#338ced", mapview.REST: "#6f6f78"}
+MAP_SIZES = {mapview.MINE: 420, mapview.NEAR: 260, mapview.ASKED: 180, mapview.REST: 110}  # 점의 넓이
+MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monospace"
 
 
 def show_frame() -> None:
@@ -187,6 +194,101 @@ def guide(card: dict) -> str:
     return "\n".join(lines)
 
 
+def map_spec(data: dict) -> dict:
+    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 이름(테두리와 글자), 순서, 마우스를 올리는 자리를 겹친다."""
+    kinds = list(MAP_COLORS)
+    scale = {"domain": [-0.14, 1.14]}  # 가장자리의 점과 이름이 잘리지 않게 둘레를 비운다
+    at = {
+        "x": {"field": "x", "type": "quantitative", "axis": None, "scale": scale},
+        "y": {"field": "y", "type": "quantitative", "axis": None, "scale": scale},
+    }
+    nodes = data["nodes"]
+    return {
+        "height": 420,
+        "background": "transparent",
+        "config": {"view": {"stroke": None}, "font": MAP_FONT},
+        "layer": [
+            {
+                "data": {"values": data["edges"]},
+                "mark": {"type": "rule", "color": MAP_LINE, "strokeWidth": 1},
+                "encoding": {**at, "x2": {"field": "x2"}, "y2": {"field": "y2"}},
+            },
+            {
+                "data": {"values": data["path"]},
+                "mark": {"type": "line", "color": MAP_INK_SOFT, "strokeWidth": 2, "strokeDash": [6, 4]},
+                "encoding": {**at, "order": {"field": "step", "type": "quantitative"}},
+            },
+            {
+                "data": {"values": nodes},
+                "mark": {"type": "circle", "opacity": 1, "stroke": MAP_SURFACE, "strokeWidth": 2},
+                "encoding": {
+                    **at,
+                    "color": {
+                        "field": "kind",
+                        "type": "nominal",
+                        "scale": {"domain": kinds, "range": [MAP_COLORS[kind] for kind in kinds]},
+                        "legend": {"title": None, "orient": "bottom", "direction": "horizontal", "labelColor": MAP_INK, "labelFontSize": 12},
+                    },
+                    "size": {
+                        "field": "kind",
+                        "type": "nominal",
+                        "scale": {"domain": kinds, "range": [MAP_SIZES[kind] for kind in kinds]},
+                        "legend": None,
+                    },
+                },
+            },
+            {
+                # 이름 뒤에 바탕색 테두리를 깔아, 선이나 다른 점과 겹쳐도 읽히게 한다
+                "data": {"values": [node for node in nodes if node["label"]]},
+                "mark": {"type": "text", "dy": -20, "fontSize": 13, "fontWeight": "bold", "color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5},
+                "encoding": {**at, "text": {"field": "label", "type": "nominal"}},
+            },
+            {
+                "data": {"values": [node for node in nodes if node["label"]]},
+                "mark": {"type": "text", "dy": -20, "color": MAP_INK, "fontSize": 13, "fontWeight": "bold"},
+                "encoding": {**at, "text": {"field": "label", "type": "nominal"}},
+            },
+            {
+                "data": {"values": [node for node in nodes if node["order"]]},
+                "mark": {"type": "text", "dx": 15, "dy": 13, "align": "left", "color": MAP_INK_SOFT, "fontSize": 11},
+                "encoding": {**at, "text": {"field": "order", "type": "nominal"}},
+            },
+            {
+                # 마우스를 올리는 자리는 점보다 넓게 잡는다. 보이지 않는 원이 설명을 띄운다
+                "data": {"values": nodes},
+                "mark": {"type": "circle", "opacity": 0, "size": 1100},
+                "encoding": {
+                    **at,
+                    "tooltip": [
+                        {"field": "title", "type": "nominal", "title": "이름"},
+                        {"field": "field", "type": "nominal", "title": "분야"},
+                        {"field": "summary", "type": "nominal", "title": "설명"},
+                        {"field": "note", "type": "nominal", "title": "이번 대화"},
+                    ],
+                },
+            },
+        ],
+    }
+
+
+def show_map(data: dict) -> None:
+    """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 마우스를 올리면 이름과 설명이 나온다."""
+    nodes = data["nodes"]
+    st.subheader("취향지도에서 보기")
+    st.caption(
+        f"지도에 있는 취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 취향을 살핀 순서입니다(전체를 묻는 첫 질문은 뺐습니다). "
+        "점에 마우스를 올리면 그 취향의 이름과 설명이 나옵니다."
+    )
+    mine = [node["name"] for node in nodes if node["kind"] == mapview.MINE]
+    alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 살핀 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
+    st.vega_lite_chart(spec=map_spec(data), width="stretch", theme=None, alt=alt)
+    with st.expander("지도의 취향을 글로 보기"):  # 마우스를 올릴 수 없는 화면에서도 같은 내용을 볼 수 있게 한다
+        for kind in mapview.KINDS:
+            for node in nodes:
+                if node["kind"] == kind:
+                    st.markdown(f"- {node['title']} · {node['field']} · {kind} · {node['note']}")
+
+
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
     data = page.build(bot, session)
     st.subheader("내 취향")
@@ -218,6 +320,7 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
                 used = card["places"].get(source["name"])
                 if used:
                     st.caption("참고한 곳: " + plain(" · ".join(used)))
+    show_map(data["map"])
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:

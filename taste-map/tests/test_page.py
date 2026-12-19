@@ -1,6 +1,6 @@
 """내 취향 페이지의 내용 시험(합격 기준 5). 취향, 출처, Jev의 답은 시험용으로 지어낸 것이다."""
 
-from tastemap import agent, config, jev, links, page, questions
+from tastemap import agent, config, jev, links, mapview, page, questions
 from tastemap.vault import Taste
 
 TASTES = [
@@ -102,3 +102,16 @@ def test_page_says_unknown_instead_of_forcing_a_name(tmp_path):
     data = page.build(bot, session, tmp_path)
     assert (data["unknown"], data["questions"], data["cards"]) == (True, 1, [])
 
+
+def test_page_carries_the_map_of_this_talk(tmp_path):
+    bot, session = talk()
+    data = page.build(bot, session, tmp_path)
+    assert data["map"] == mapview.build(bot, session, data["cards"])
+    kinds = {node["name"]: node["kind"] for node in data["map"]["nodes"]}
+    shown = {near["name"] for near in data["cards"][0]["neighbors"]}
+    assert kinds["가람"] == mapview.MINE and {name for name, kind in kinds.items() if kind == mapview.NEAR} == shown
+
+    bot, session = talk(confirm=False)  # 맞다고 한 이름이 없어도 지도는 나온다
+    data = page.build(bot, session, tmp_path)
+    assert data["unknown"] and len(data["map"]["nodes"]) == len(TASTES)
+    assert mapview.MINE not in {node["kind"] for node in data["map"]["nodes"]}

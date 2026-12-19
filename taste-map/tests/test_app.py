@@ -10,7 +10,7 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from tastemap import agent, config, guard, jev, questions, vault  # noqa: E402
+from tastemap import agent, config, guard, jev, mapview, questions, vault  # noqa: E402
 from tastemap.vault import Taste  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
@@ -70,6 +70,15 @@ def texts(app):
     return "\n".join(item.value for kind in kinds for item in kind)
 
 
+def map_spec(app):
+    """화면에 그린 결과 지도의 정의."""
+    import json
+
+    charts = app.get("vega_lite_chart")
+    assert len(charts) == 1
+    return json.loads(charts[0].proto.spec)
+
+
 def said(app):
     """대화에 쌓인 말의 순서: 에이전트는 assistant, 사용자는 user."""
     return [item.name for item in app.chat_message]
@@ -111,6 +120,16 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert "  - 가람 · [유튜브](https://www.youtube.com/results?search_query=" in shown
     assert "- 요즘 소식 (최근 한 달의 검색 결과)\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
     assert "**더 찾아보려면**" not in shown and "**웹에서 찾아보기**" not in shown
+    # 결과 지도: 내 취향과 이웃에는 이름을 적고, 그 밖의 취향은 마우스를 올리면 나오는 설명에 담는다
+    assert "취향지도에서 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown
+    spec = map_spec(app)
+    nodes = {node["name"]: node for node in spec["layer"][2]["data"]["values"]}
+    assert (nodes["가람"]["kind"], nodes["나래"]["kind"], nodes["다솜"]["kind"]) == (mapview.MINE, mapview.NEAR, mapview.REST)
+    assert [node["label"] for node in spec["layer"][4]["data"]["values"]] == ["가람", "나래"]
+    assert [point["name"] for point in spec["layer"][1]["data"]["values"]] == ["가람"]  # 살핀 순서. 답하지 않은 질문은 세지 않는다
+    assert nodes["가람"]["order"] == "1" and nodes["나래"]["order"] == ""
+    assert [item["field"] for item in spec["layer"][-1]["encoding"]["tooltip"]] == ["title", "field", "summary", "note"]
+    assert "- 다솜 (Dasom) · 사진 · 그 밖의 취향 · 따로 묻지 않음" in shown  # 지도를 글로도 볼 수 있다
     # 근거는 문장에 붙이지 않고, 접어 둔 '참고한 자료'에 출처와 참고한 곳만 보여준다
     assert "**특징**" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown
     assert "참고한 자료" in [item.label for item in app.expander]
@@ -138,7 +157,7 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
     app.button(key="finish").click()
     app.run()
     assert said(app)[-2:] == ["assistant", "user"] and [item.value for item in app.text][-1] == "지금 결과 보기"
-    assert [item.label for item in app.expander] == ["참고한 자료", "나눈 대화", "에이전트의 결정 기록"]
+    assert [item.label for item in app.expander] == ["참고한 자료", "지도의 취향을 글로 보기", "나눈 대화", "에이전트의 결정 기록"]
     assert "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다." in texts(app)
 
 
@@ -165,6 +184,10 @@ def test_screen_says_unknown_when_nothing_crosses_the_line(app):
         answer(app, "잘 모르겠다")
     shown = texts(app)
     assert f"**{agent.PAGE}**" in shown and "아직 모르겠습니다" in shown
+    # 이름을 찾지 못해도, 에이전트가 어디를 살폈는지는 지도에 나온다
+    spec = map_spec(app)
+    assert mapview.MINE not in {node["kind"] for node in spec["layer"][2]["data"]["values"]}
+    assert spec["layer"][1]["data"]["values"]
     assert "## " not in shown
 
 
