@@ -83,8 +83,10 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     app.run()
     shown = texts(app)
     assert f"**{agent.PAGE}**" in shown
-    for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "**출처**", "- kim-2020-test"):
+    for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "**출처**", "- kim-2020-test", "**웹에서 찾아보기**", "인스타그램 #garam"):
         assert expected in shown
+    assert "- 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
+    assert "이 앱이 확인한 내용이 아닙니다" in shown
 
 
 def test_screen_says_unknown_when_nothing_crosses_the_line(app):

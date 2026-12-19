@@ -1,0 +1,48 @@
+"""검색 링크 시험. 네트워크를 쓰지 않는다. 취향은 시험용으로 지어낸 것이다."""
+
+from urllib.parse import parse_qs, urlparse
+
+from tastemap import links
+from tastemap.vault import Taste
+
+SOUND = Taste("가람", name_en="Garam Pop", field="음악")
+LOOK = Taste("나래", name_en="Na-rae Style", field="사진")
+IDEA = Taste("다솜", name_en="dasom", field="미학 개념")
+
+
+def query(url):
+    values = parse_qs(urlparse(url).query)
+    return (values.get("q") or values.get("search_query"))[0]
+
+
+def test_head_drops_the_explanation_but_keeps_colons_inside_quotes_and_brackets():
+    assert links.head("바우하우스(Bauhaus): 이 양식과 함께 이름이 오르는 학교") == "바우하우스(Bauhaus)"
+    assert links.head('미술관 전시 "Punk: Chaos to Couture"(2013)') == '미술관 전시 "Punk: Chaos to Couture"(2013)'
+    assert links.head("『어떤 책: 부제』(2011): 이 전시를 다시 읽은 글 모음") == "『어떤 책: 부제』(2011)"
+    assert links.head("  일본 AOR ") == "일본 AOR"
+
+
+def test_item_links_search_for_the_item_and_the_taste_name():
+    found = links.for_item(SOUND, "뮤작(Muzak): 상업용 배경음악")
+    assert [link["label"] for link in found] == ["구글", "유튜브"]
+    assert found[0]["url"].startswith("https://www.google.com/search?q=")
+    assert found[1]["url"].startswith("https://www.youtube.com/results?search_query=")
+    assert query(found[0]["url"]) == query(found[1]["url"]) == "뮤작(Muzak) 가람"
+    assert "(" not in found[0]["url"] and " " not in found[0]["url"]  # 주소에 그대로 넣으면 안 되는 글자는 바꿔 적는다
+
+
+def test_link_kinds_follow_the_field():
+    assert [link["label"] for link in links.for_item(LOOK, "어떤 사진가")] == ["구글", "이미지"]
+    assert "tbm=isch" in links.for_item(LOOK, "어떤 사진가")[1]["url"]
+    assert [link["label"] for link in links.for_item(IDEA, "어떤 개념")] == ["구글"]
+
+    assert [link["label"] for link in links.for_taste(SOUND)] == ["유튜브", "구글", "인스타그램 #garampop"]
+    look = links.for_taste(LOOK)
+    assert [link["label"] for link in look] == ["전시 찾기", "이미지", "인스타그램 #naraestyle"]
+    assert query(look[0]["url"]) == "나래 전시"
+    assert look[2]["url"] == "https://www.instagram.com/explore/tags/naraestyle/"
+    assert [link["label"] for link in links.for_taste(IDEA)] == ["구글"]
+
+
+def test_no_instagram_link_without_an_english_name():
+    assert [link["label"] for link in links.for_taste(Taste("라온", field="음악"))] == ["유튜브", "구글"]

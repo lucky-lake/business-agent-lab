@@ -1,6 +1,6 @@
 """내 취향 페이지의 내용 시험(합격 기준 5). 취향, 출처, Jev의 답은 시험용으로 지어낸 것이다."""
 
-from tastemap import agent, config, jev, page, questions
+from tastemap import agent, config, jev, links, page, questions
 from tastemap.vault import Taste
 
 TASTES = [
@@ -55,7 +55,10 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
     card = data["cards"][0]
     assert (card["name"], card["name_en"], card["field"], card["summary"]) == ("가람", "Garam", "음악", "가람 설명")
     assert card["roots"] == ["가람의 뿌리 하나", "가람의 뿌리 둘"]
-    assert card["more"] == ["더 볼 것"]
+    assert card["more"] == [{"text": "더 볼 것", "links": links.for_item(TASTES[0], "더 볼 것")}]
+    assert [link["label"] for link in card["more"][0]["links"]] == ["구글", "유튜브"]
+    assert card["links"] == links.for_taste(TASTES[0])
+    assert [link["label"] for link in card["links"]] == ["유튜브", "구글", "인스타그램 #garam"]
     assert card["sources"] == [
         {"name": "kim-2020-test", "text": "Kim, Test (2020). Red Light: A Study", "url": "https://example.org/red"},
         {"name": "없는-출처", "text": "없는-출처", "url": ""},

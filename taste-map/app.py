@@ -110,6 +110,10 @@ def show_name(bot: agent.Agent, session: agent.Session, action: agent.Action) ->
         st.rerun()
 
 
+def link_line(found: list[dict]) -> str:
+    return " · ".join(f"[{link['label']}]({link['url']})" for link in found)
+
+
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
     data = page.build(bot, session)
     st.subheader("내 취향")
@@ -129,8 +133,11 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
             mark = " · 다른 분야" if near["other_field"] else ""
             st.markdown(f"- {near['name']} ({near['field']}{mark})")
         st.markdown("**더 찾아보려면**")
-        for line in card["more"]:
-            st.markdown(f"- {line}")
+        for item in card["more"]:
+            st.markdown(f"- {item['text']} · {link_line(item['links'])}")
+        st.markdown("**웹에서 찾아보기**")
+        st.markdown(link_line(card["links"]))
+        st.caption("링크를 누르면 그 서비스의 검색 결과가 새 창에서 열립니다. 검색 결과는 이 앱이 확인한 내용이 아닙니다.")
         st.markdown("**출처**")
         for source in card["sources"]:
             link = f" [{source['url']}]({source['url']})" if source["url"] else ""

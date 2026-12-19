@@ -1,6 +1,6 @@
 """내 취향 페이지에 보여줄 내용을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
 
-사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 뿌리, 이웃 취향, 더 찾아보려면, 출처를 담는다.
+사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 뿌리, 이웃 취향, 더 찾아보려면, 검색 링크, 출처를 담는다.
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
 """
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import config, vault
+from . import config, links, vault
 from .agent import Agent, Session
 
 
@@ -45,7 +45,8 @@ def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
                 "summary": taste.summary,
                 "roots": list(taste.roots),
                 "neighbors": near,
-                "more": list(taste.more),
+                "more": [{"text": item, "links": links.for_item(taste, item)} for item in taste.more],
+                "links": links.for_taste(taste),
                 "sources": [source_info(source, vault_dir) for source in taste.sources],
             }
         )
