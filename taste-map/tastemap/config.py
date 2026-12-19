@@ -39,6 +39,10 @@ PROBABILITY_FLOOR = 0.05  # Jev의 확률을 0.05~0.95 안으로 눌러, 답 한
 PROBE_FEATURES = 2  # 질문 하나에 보여주는 특징 문장 수
 PROBES_PER_TASTE = 2  # 취향 하나를 살피는 질문 수의 상한
 
+# 실제 사용자 화면의 안전장치
+MAX_ANSWER_CHARS = 500  # 답 하나의 글자 수 상한. 넘는 부분은 Jev에 보내지 않는다
+LIVE_CALLS_PER_HOUR = 200  # 앱 전체가 한 시간에 Jev를 부르는 횟수의 상한
+
 # 합격 기준 3: 질문 고르기(가상 사용자 테스트)
 SIM_USERS = 200  # 가상 사용자 수
 SIM_SEED = 1  # 가상 사용자를 뽑을 때 쓰는 값

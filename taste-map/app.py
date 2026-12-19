@@ -6,13 +6,16 @@ taste-map 폴더에서 실행한다.
 
 화면은 세 단계다: 탐색 → 좁히기 → 내 취향 페이지.
 사용자가 적은 글과 결정 기록은 이 화면에만 보여주고 파일로 남기지 않는다.
+답의 길이와 Jev를 부르는 횟수에는 상한이 있다(tastemap/guard.py).
 """
 
 from __future__ import annotations
 
+import sys
+
 import streamlit as st
 
-from tastemap import agent, config, jev, page, trace, vault
+from tastemap import agent, config, guard, jev, page, trace, vault
 
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
 
@@ -20,6 +23,15 @@ STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
 def reset() -> None:
     for key in ("bot", "session", "action"):
         st.session_state.pop(key, None)
+
+
+def key_ready() -> bool:
+    """Jev를 부를 키가 있는지 본다. 키의 값은 화면에 내보내지 않는다."""
+    try:
+        jev.read_key()
+    except jev.JevError:
+        return False
+    return True
 
 
 def setup() -> None:
@@ -51,18 +63,31 @@ def show_question(bot: agent.Agent, session: agent.Session, action: agent.Action
     st.subheader("질문")
     st.markdown(action.question.text.replace("\n", "  \n"))
     with st.form("answer", clear_on_submit=True):
-        text = st.text_area("답", key="answer_text", label_visibility="collapsed", placeholder="편하게 적어 주세요.")
+        text = st.text_area(
+            "답",
+            key="answer_text",
+            label_visibility="collapsed",
+            placeholder="편하게 적어 주세요.",
+            max_chars=config.MAX_ANSWER_CHARS,
+        )
         sent = st.form_submit_button("답하기")
+    st.caption("적은 글은 취향을 가늠하려고 Jev(OpenRouter를 거침)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요.")
     if not sent:
         return
-    if not text.strip():
+    text = guard.clean_answer(text)  # 화면의 글자 수 제한을 건너뛴 글도 여기서 잘린다
+    if not text:
         st.warning("답을 적어 주세요.")
+        return
+    if not guard.SHARED.allow():
+        st.warning("지금은 요청이 많아 잠시 쉬고 있습니다. 조금 뒤에 다시 답해 주세요.")
         return
     try:
         with st.spinner("Jev에게 묻는 중"):
-            bot.observe(session, action.question, text.strip())
+            bot.observe(session, action.question, text)
     except jev.JevError as error:
-        st.error(f"Jev에게 묻지 못했습니다. 잠시 뒤에 다시 답해 주세요. ({error})")
+        # 자세한 원인은 화면에 내보내지 않는다. 터미널에는 짧은 원인만 적는다.
+        print(f"Jev 오류: {guard.brief(error)}", file=sys.stderr)
+        st.error("Jev에게 묻지 못했습니다. 잠시 뒤에 다시 답해 주세요.")
         return
     st.session_state.action = None
     st.rerun()
@@ -119,6 +144,9 @@ def main() -> None:
     st.set_page_config(page_title="취향지도")
     st.title("취향지도")
     st.caption("좋아하는 것은 분명한데 뭐라고 부르는지 모를 때, 그 취향의 이름을 찾아줍니다.")
+    if not key_ready():
+        st.error("OpenRouter 키가 없어 질문을 시작할 수 없습니다. 저장소 루트의 .env에 키를 적은 뒤 다시 실행해 주세요.")
+        st.stop()
     setup()
     bot, session, action = st.session_state.bot, st.session_state.session, st.session_state.action
     show_stage(bot, session)

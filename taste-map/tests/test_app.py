@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from tastemap import agent, jev, questions, vault  # noqa: E402
+from tastemap import agent, config, guard, jev, questions, vault  # noqa: E402
 from tastemap.vault import Taste  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
@@ -28,8 +28,12 @@ TASTES = [
 ]
 
 
+SENT = []  # 가짜 Jev가 받은 요청
+
+
 def fake_call(request, transport=None):
     """빨강이 든 답이면 가람을 높게 본다. 가람을 묻는 질문에 끌린다고 하면 가람과 이웃 나래를 높게 본다."""
+    SENT.append(request)
     state = request["state"]
     opening = state["question"] == questions.OPENING_TEXT
     answers = {}
@@ -46,6 +50,9 @@ def fake_call(request, transport=None):
 def app(monkeypatch):
     monkeypatch.setattr(vault, "read_tastes", lambda *args, **kwargs: TASTES)
     monkeypatch.setattr(jev, "call", fake_call)
+    monkeypatch.setattr(jev, "read_key", lambda *args, **kwargs: "test")
+    monkeypatch.setattr(guard, "SHARED", guard.Budget(1000, 3600.0))
+    SENT.clear()
     return AppTest.from_file(APP, default_timeout=20).run()
 
 
@@ -103,3 +110,39 @@ def test_empty_answer_is_not_sent(app):
     answer(app, "   ")
     assert [item.value for item in app.warning] == ["답을 적어 주세요."]
     assert f"**{agent.EXPLORE}**" in texts(app)
+
+
+def test_tells_the_user_where_the_text_goes(app):
+    assert "이 앱은 저장하지 않습니다" in texts(app) and "개인정보는 적지 마세요" in texts(app)
+
+
+def test_long_answer_is_cut_before_it_goes_to_jev(app):
+    answer(app, "빨강 " + "가" * 5000)
+    assert len(SENT) == 1 and len(SENT[0]["state"]["answer"]) == config.MAX_ANSWER_CHARS
+
+
+def test_stops_calling_jev_when_the_hourly_limit_is_used_up(app, monkeypatch):
+    monkeypatch.setattr(guard, "SHARED", guard.Budget(0, 3600.0))
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    assert SENT == []
+    assert [item.value for item in app.warning] == ["지금은 요청이 많아 잠시 쉬고 있습니다. 조금 뒤에 다시 답해 주세요."]
+    assert f"**{agent.EXPLORE}**" in texts(app)
+
+
+def test_jev_error_is_shown_without_details(app, monkeypatch, capsys):
+    def broken(request, transport=None):
+        raise jev.JevError("요청이 실패했습니다 (HTTP 429): provider-detail-here")
+
+    monkeypatch.setattr(jev, "call", broken)
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    assert [item.value for item in app.error] == ["Jev에게 묻지 못했습니다. 잠시 뒤에 다시 답해 주세요."]
+    assert "provider-detail-here" not in capsys.readouterr().err
+
+
+def test_missing_key_stops_before_any_question(app, monkeypatch):
+    def no_key(*args, **kwargs):
+        raise jev.JevError("OpenRouter 키가 없습니다.")
+
+    monkeypatch.setattr(jev, "read_key", no_key)
+    app.run()
+    assert not app.text_area and len(app.error) == 1 and "키가 없어" in app.error[0].value

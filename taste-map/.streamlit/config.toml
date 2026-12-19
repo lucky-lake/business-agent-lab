@@ -1,0 +1,10 @@
+# 취향지도 앱의 Streamlit 설정. 비밀 값은 여기에 적지 않는다.
+
+[browser]
+# Streamlit에 사용 통계를 보내지 않는다.
+gatherUsageStats = false
+
+[client]
+# 오류가 나도 코드와 파일 경로를 화면에 보여주지 않는다.
+showErrorDetails = "none"
+toolbarMode = "minimal"
