@@ -10,7 +10,7 @@ auto_check: 통과
 auto_check_date: 2026-12-10
 auto_check_note: 주소의 페이지에 제목이 있음(DOI 없음)
 read_date: 2026-12-11
-read_scope:
+read_scope: 515쪽부터 캠프를 설명하는 부분
 ---
 
 ## 읽기 전 메모
