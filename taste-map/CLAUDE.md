@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Business Agent Design (Fall 2026) Project 2 개인 과제. 마감 2026-12-20 23:59 KST. Project 1(`drip-coffee/`)과는 별개인 새 프로젝트이며, 그 코드와 데이터는 쓰지 않는다.
+Business Agent Design (Fall 2026) Project 2 개인 과제. 마감 2026-12-21(월)까지(2026-12-20 23:59 KST에서 늘어남). Project 1(`drip-coffee/`)과는 별개인 새 프로젝트이며, 그 코드와 데이터는 쓰지 않는다.
 
 ## 프로젝트: 취향지도
 
