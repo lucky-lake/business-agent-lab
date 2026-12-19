@@ -1,8 +1,9 @@
 """내 취향 페이지에 붙이는 검색 링크를 만드는 코드.
 
 링크는 구글, 유튜브, 인스타그램의 검색 결과로 가는 주소일 뿐이다. 이 앱은 그 결과를 가져오지 않는다.
-검색어는 취향 노트에 적힌 이름과 "더 찾아보려면" 항목으로만 만든다. 사용자가 적은 글은 넣지 않는다.
-어떤 링크를 붙일지는 취향의 분야로 정한다: 보는 분야는 이미지와 전시, 듣고 보는 분야는 유튜브.
+검색어는 취향 노트에 적힌 이름, 대표 예, "더 찾아보려면" 항목으로만 만든다. 사용자가 적은 글은 넣지 않는다.
+어떤 링크를 붙일지는 취향의 분야로 정한다: 보는 분야는 이미지, 듣고 보는 분야는 유튜브.
+전시나 공연처럼 요즘 열리는 것은 최근 한 달의 검색 결과로 가는 링크로 따로 준다.
 """
 
 from __future__ import annotations
@@ -14,6 +15,9 @@ from .vault import Taste
 
 VISUAL = ("건축·공간", "디자인", "사진", "미술", "패션·하위문화")  # 이미지와 전시로 찾는 분야
 WATCH = ("음악", "영화")  # 유튜브로 찾는 분야
+EVENTS = {"음악": ("공연", "전시"), "영화": ("상영", "영화제")}  # 분야마다 요즘 열리는 것으로 찾을 말
+OTHER_EVENTS = ("전시", "행사")  # 그 밖의 분야
+RECENT = "tbs=qdr:m"  # 구글 검색 결과를 최근 한 달로 거르는 값
 _OPEN, _CLOSE = "(『「“", ")』」”"
 
 
@@ -27,6 +31,16 @@ def images(query: str) -> str:
 
 def youtube(query: str) -> str:
     return f"https://www.youtube.com/results?search_query={quote_plus(query)}"
+
+
+def google_recent(query: str) -> str:
+    """최근 한 달의 구글 검색 결과."""
+    return f"https://www.google.com/search?{RECENT}&q={quote_plus(query)}"
+
+
+def news_recent(query: str) -> str:
+    """최근 한 달의 구글 뉴스 검색 결과."""
+    return f"https://www.google.com/search?tbm=nws&{RECENT}&q={quote_plus(query)}"
 
 
 def tag(taste: Taste) -> str:
@@ -55,7 +69,11 @@ def _link(label: str, url: str) -> dict:
 
 def for_item(taste: Taste, item: str) -> list[dict]:
     """"더 찾아보려면" 항목 하나에 붙이는 링크. 검색어는 항목의 앞부분과 취향 이름이다."""
-    query = f"{head(item)} {taste.name}"
+    return _by_field(taste, f"{head(item)} {taste.name}")
+
+
+def _by_field(taste: Taste, query: str) -> list[dict]:
+    """검색어 하나에 붙이는 링크. 구글은 늘 붙이고, 분야에 따라 이미지나 유튜브를 더한다."""
     found = [_link("구글", google(query))]
     if taste.field in VISUAL:
         found.append(_link("이미지", images(query)))
@@ -64,12 +82,23 @@ def for_item(taste: Taste, item: str) -> list[dict]:
     return found
 
 
+def for_example(taste: Taste, item: str) -> list[dict]:
+    """대표 예 하나에 붙이는 링크. 대표 예에는 작가와 작품 이름이 들어 있어 취향 이름을 덧붙이지 않는다."""
+    return _by_field(taste, head(item))
+
+
+def recent(taste: Taste) -> list[dict]:
+    """요즘 열리는 것을 찾는 링크. 검색어는 취향 이름과 분야에 맞는 말(전시, 공연 등)이고, 결과는 최근 한 달로 거른다."""
+    kinds = EVENTS.get(taste.field, OTHER_EVENTS)
+    return [*(_link(kind, google_recent(f"{taste.name} {kind}")) for kind in kinds), _link("새 소식", news_recent(taste.name))]
+
+
 def for_taste(taste: Taste) -> list[dict]:
-    """취향 이름으로 찾는 링크. 분야에 따라 전시, 이미지, 유튜브, 인스타그램을 고른다."""
+    """취향 이름으로 찾는 링크. 분야에 따라 이미지, 유튜브, 인스타그램을 고른다."""
     hashtag = tag(taste)
     instagram = [_link(f"인스타그램 #{hashtag}", f"https://www.instagram.com/explore/tags/{hashtag}/")] if hashtag else []
     if taste.field in VISUAL:
-        return [_link("전시 찾기", google(f"{taste.name} 전시")), _link("이미지", images(taste.name)), *instagram]
+        return [_link("이미지", images(taste.name)), _link("구글", google(taste.name)), *instagram]
     if taste.field in WATCH:
         return [_link("유튜브", youtube(taste.name)), _link("구글", google(taste.name)), *instagram]
     return [_link("구글", google(taste.name))]

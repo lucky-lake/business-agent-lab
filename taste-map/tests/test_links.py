@@ -38,10 +38,29 @@ def test_link_kinds_follow_the_field():
 
     assert [link["label"] for link in links.for_taste(SOUND)] == ["유튜브", "구글", "인스타그램 #garampop"]
     look = links.for_taste(LOOK)
-    assert [link["label"] for link in look] == ["전시 찾기", "이미지", "인스타그램 #naraestyle"]
-    assert query(look[0]["url"]) == "나래 전시"
+    assert [link["label"] for link in look] == ["이미지", "구글", "인스타그램 #naraestyle"]
+    assert query(look[0]["url"]) == query(look[1]["url"]) == "나래"
     assert look[2]["url"] == "https://www.instagram.com/explore/tags/naraestyle/"
     assert [link["label"] for link in links.for_taste(IDEA)] == ["구글"]
+
+
+def test_example_links_search_for_the_example_itself():
+    found = links.for_example(SOUND, "어떤 가수(某歌手), 『어떤 음반』(1981)")
+    assert [link["label"] for link in found] == ["구글", "유튜브"]
+    assert query(found[0]["url"]) == query(found[1]["url"]) == "어떤 가수(某歌手), 『어떤 음반』(1981)"  # 취향 이름을 덧붙이지 않는다
+    assert [link["label"] for link in links.for_example(LOOK, "어떤 사진가")] == ["구글", "이미지"]
+    assert [link["label"] for link in links.for_example(IDEA, "어떤 책")] == ["구글"]
+
+
+def test_recent_links_search_the_last_month_with_words_that_fit_the_field():
+    sound, look, idea = links.recent(SOUND), links.recent(LOOK), links.recent(IDEA)
+    assert [link["label"] for link in sound] == ["공연", "전시", "새 소식"]
+    assert [link["label"] for link in links.recent(Taste("마루", field="영화"))] == ["상영", "영화제", "새 소식"]
+    assert [link["label"] for link in look] == [link["label"] for link in idea] == ["전시", "행사", "새 소식"]
+    assert [query(link["url"]) for link in sound] == ["가람 공연", "가람 전시", "가람"]
+    for link in [*sound, *look, *idea]:
+        assert link["url"].startswith("https://www.google.com/search?") and "tbs=qdr:m" in link["url"]  # 최근 한 달
+    assert "tbm=nws" in sound[2]["url"] and "tbm=nws" not in sound[0]["url"]
 
 
 def test_no_instagram_link_without_an_english_name():

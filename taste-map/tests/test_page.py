@@ -11,6 +11,7 @@ TASTES = [
         summary="가람 설명",
         features=["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"],
         roots=["가람의 뿌리 하나", "가람의 뿌리 둘"],
+        examples=["첫째 예", "둘째 예", "셋째 예", "넷째 예"],
         neighbors=["나래", "다솜", "라온"],
         more=["더 볼 것"],
         sources=["kim-2020-test", "없는-출처"],
@@ -64,6 +65,10 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
     assert [link["label"] for link in card["more"][0]["links"]] == ["구글", "유튜브"]
     assert card["links"] == links.for_taste(TASTES[0])
     assert [link["label"] for link in card["links"]] == ["유튜브", "구글", "인스타그램 #garam"]
+    # 더 알아가기: 대표 예는 정해 둔 수만큼만, 요즘 소식은 최근 한 달의 검색 결과로
+    assert config.PAGE_EXAMPLES == 3
+    assert card["examples"] == [{"text": item, "links": links.for_example(TASTES[0], item)} for item in ("첫째 예", "둘째 예", "셋째 예")]
+    assert card["recent"] == links.recent(TASTES[0]) and [link["label"] for link in card["recent"]] == ["공연", "전시", "새 소식"]
     assert card["sources"] == [
         {"name": "kim-2020-test", "text": "Kim, Test (2020). Red Light: A Study", "url": "https://example.org/red"},
         {"name": "없는-출처", "text": "없는-출처", "url": ""},
@@ -94,4 +99,6 @@ def test_neighbors_appear_only_above_the_line(tmp_path):
 
 def test_page_says_unknown_instead_of_forcing_a_name(tmp_path):
     bot, session = talk(confirm=False, reject=["가람"])
-    assert page.build(bot, session, tmp_path) == {"unknown": True, "questions": 1, "cards": []}
+    data = page.build(bot, session, tmp_path)
+    assert (data["unknown"], data["questions"], data["cards"]) == (True, 1, [])
+

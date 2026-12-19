@@ -168,6 +168,25 @@ def link_line(found: list[dict]) -> str:
     return " · ".join(f"[{link['label']}]({link['url']})" for link in found)
 
 
+def plain(text: str) -> str:
+    """노트의 글을 글자 그대로 보이게 한다. 물결표 둘 사이의 글은 취소선으로 읽히기 때문이다(1958~1965 … 1959~1960)."""
+    return text.replace("~", "\\~")
+
+
+def guide(card: dict) -> str:
+    """더 알아가기: 대표 예, 찾아볼 말, 요즘 소식을 한 묶음으로 적는다. 링크는 모두 검색 결과로 간다."""
+    lines = []
+    if card["examples"]:
+        lines.append("- 대표적인 것")
+        lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["examples"]]
+    lines.append("- 이런 말로 찾아보세요")
+    lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["more"]]
+    lines.append(f"  - {card['name']} · {link_line(card['links'])}")
+    lines.append("- 요즘 소식 (최근 한 달의 검색 결과)")
+    lines.append(f"  - {link_line(card['recent'])}")
+    return "\n".join(lines)
+
+
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
     data = page.build(bot, session)
     st.subheader("내 취향")
@@ -176,24 +195,21 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
     for card in data["cards"]:
         st.markdown(f"## {card['name']} ({card['name_en']})")
         st.caption(card["field"])
-        st.write(card["summary"])
+        st.markdown(plain(card["summary"]))
         st.markdown("**특징**")
         for line in card["features"]:
-            st.markdown(f"- {line}")
+            st.markdown(f"- {plain(line)}")
         st.markdown("**뿌리**")
         for line in card["roots"]:
-            st.markdown(f"- {line}")
+            st.markdown(f"- {plain(line)}")
         st.markdown("**이웃 취향**")
         if not card["neighbors"]:
             st.markdown("- 기준을 넘는 이웃이 없습니다.")
         for near in card["neighbors"]:
             mark = " · 다른 분야" if near["other_field"] else ""
             st.markdown(f"- {near['name']} ({near['field']}{mark})")
-        st.markdown("**더 찾아보려면**")
-        for item in card["more"]:
-            st.markdown(f"- {item['text']} · {link_line(item['links'])}")
-        st.markdown("**웹에서 찾아보기**")
-        st.markdown(link_line(card["links"]))
+        st.markdown("**더 알아가기**")
+        st.markdown(guide(card))
         st.caption("링크를 누르면 그 서비스의 검색 결과가 새 창에서 열립니다. 검색 결과는 이 앱이 확인한 내용이 아닙니다.")
         with st.expander("참고한 자료"):  # 근거는 글 사이에 넣지 않고, 눌러야 보이게 접어 둔다
             for source in card["sources"]:
@@ -201,8 +217,7 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
                 st.markdown(f"- {source['text']}{link}")
                 used = card["places"].get(source["name"])
                 if used:
-                    # 물결표 둘 사이의 글은 취소선으로 읽히므로 글자 그대로 보이게 한다(6~7쪽 · 8~9쪽)
-                    st.caption("참고한 곳: " + " · ".join(used).replace("~", "\\~"))
+                    st.caption("참고한 곳: " + plain(" · ".join(used)))
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:

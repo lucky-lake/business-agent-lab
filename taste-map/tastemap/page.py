@@ -1,6 +1,6 @@
 """내 취향 페이지에 보여줄 내용을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
 
-사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 특징, 뿌리, 이웃 취향, 더 찾아보려면, 검색 링크, 출처를 담는다.
+사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 특징, 뿌리, 이웃 취향, 더 알아가기(대표 예, 찾아볼 말, 요즘 소식), 출처를 담는다.
 출처마다, 한 줄 설명·특징·뿌리의 문장이 그 자료의 어디를 참고했는지(노트에 적힌 위치)를 함께 담는다.
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
@@ -57,8 +57,11 @@ def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
                 "features": list(taste.features),
                 "roots": list(taste.roots),
                 "neighbors": near,
+                # 더 알아가기: 대표 예, 찾아볼 말(더 찾아보려면과 이름), 요즘 소식(최근 한 달의 검색 결과)
+                "examples": [{"text": item, "links": links.for_example(taste, item)} for item in taste.examples[: config.PAGE_EXAMPLES]],
                 "more": [{"text": item, "links": links.for_item(taste, item)} for item in taste.more],
                 "links": links.for_taste(taste),
+                "recent": links.recent(taste),
                 "sources": [source_info(source, vault_dir) for source in taste.sources],
                 "places": places(taste),  # 출처 노트 이름 → 참고한 곳
             }
