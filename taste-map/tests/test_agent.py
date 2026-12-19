@@ -1,0 +1,188 @@
+"""에이전트 시험. 네트워크를 쓰지 않는다. 취향과 Jev의 답은 시험용으로 지어낸 것이다."""
+
+import random
+
+import pytest
+
+from tastemap import agent, config, jev, questions, trace
+from tastemap.vault import Taste
+
+
+def taste(name, neighbors=(), group=""):
+    return Taste(
+        name,
+        name_en=f"{name}-en",
+        field="음악",
+        group=group,
+        summary=f"{name} 설명",
+        features=[f"{name[0]}의 첫 특징", f"{name[0]}의 둘째 특징", f"{name[0]}의 셋째 특징"],
+        examples=[f"{name[0]} 작가의 작품"],
+        neighbors=list(neighbors),
+    )
+
+
+TASTES = [taste("가람", ["나래"]), taste("나래", ["가람"]), taste("다솜"), taste("라온")]
+
+
+class Mind:
+    """가짜 Jev. rule(글, 취향 이름)이 주는 값을 그 취향의 확률로 답한다."""
+
+    def __init__(self, rule):
+        self.rule, self.requests = rule, []
+
+    def __call__(self, request):
+        self.requests.append(request)
+        return {"answers": {name: {"noul": self.rule(request["state"], name)} for name in request["questions"]}}
+
+
+def make(rule, strategy=agent.AGENT, rng=None):
+    mind = Mind(rule)
+    return agent.Agent(TASTES, jev.Jev(transport=mind), strategy, rng), mind
+
+
+def likes(target, p=0.9):
+    """target 취향만 p로, 나머지는 0.5(알 수 없음)로 답하게 한다."""
+    return lambda state, name: p if name == target else 0.5
+
+
+def test_probe_question_hides_the_name_and_uses_features():
+    question = questions.probe(TASTES[0])
+    assert question.id == "probe:가람" and question.taste == "가람"
+    assert "가람" not in question.text and "가의 첫 특징" in question.text and "가의 둘째 특징" in question.text
+    assert "가의 셋째 특징" not in question.text
+    assert "예: 가 작가의 작품" in question.text
+    named = Taste("펑크", name_en="Punk", features=["펑크는 빠르다.", "Punk rock은 시끄럽다."])
+    assert questions.probe(named) is None
+    assert [q.id for q in questions.bank(TASTES)] == ["opening", "probe:가람", "probe:나래", "probe:다솜", "probe:라온"]
+
+
+def test_starts_in_explore_with_the_opening_question():
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    assert bot.stage(session) == agent.EXPLORE
+    assert bot.weights(session)["가람"] == pytest.approx(config.PRIOR_WEIGHT)
+    action = bot.next(session)
+    assert action.kind == agent.ASK and action.question.id == "opening"
+    assert session.records[-1].reason == action.reason
+
+
+def test_opening_asks_about_every_taste_and_a_probe_about_the_taste_and_its_neighbors():
+    bot, mind = make(likes("가람"))
+    session = bot.start()
+    bot.observe(session, questions.opening(), "가람 같은 것이 좋다")
+    bot.observe(session, questions.probe(TASTES[0]), "끌린다")
+    assert list(mind.requests[0]["questions"]) == ["가람", "나래", "다솜", "라온"]
+    assert list(mind.requests[1]["questions"]) == ["가람", "나래"]
+    assert mind.requests[1]["state"]["tastes"] == {"가람": TASTES[0].description, "나래": TASTES[1].description}
+    assert mind.requests[1]["state"]["answer"] == "끌린다"
+
+
+def test_weights_cross_the_lines_and_the_stage_follows():
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    first = bot.next(session)
+    bot.observe(session, first.question, "가람 같은 것이 좋다")
+    weights = bot.weights(session)
+    assert config.NARROW_WEIGHT <= weights["가람"] < config.NAME_WEIGHT
+    assert weights["다솜"] == pytest.approx(config.PRIOR_WEIGHT)
+    assert bot.stage(session) == agent.NARROW
+
+    second = bot.next(session)
+    assert second.kind == agent.ASK and second.question.taste == "가람" and "직접 확인" in second.reason
+    bot.observe(session, second.question, "많이 끌린다")
+    assert bot.weights(session)["가람"] >= config.NAME_WEIGHT
+
+    third = bot.next(session)
+    assert third.kind == agent.NAME and third.name == "가람"
+    bot.judge(session, "가람", True)
+    last = bot.next(session)
+    assert last.kind == agent.FINISH
+    assert bot.stage(session) == agent.PAGE
+    assert session.confirmed == ["가람"] and len(session.turns) == 2
+
+
+def test_no_is_an_observation_and_the_agent_narrows_again():
+    bot, _ = make(lambda state, name: 0.95 if name == "가람" and state["question"] == questions.OPENING_TEXT else 0.5)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "글")
+    assert bot.next(session).name == "가람"
+    before = bot.weights(session)["가람"]
+    bot.judge(session, "가람", False)
+    assert bot.weights(session)["가람"] < before
+    assert session.rejected == ["가람"]
+    action = bot.next(session)
+    assert action.kind == agent.ASK and action.question.taste != "가람"
+    assert bot.stage(session) == agent.EXPLORE
+    assert "아니라고" in session.records[-2].reason
+
+
+def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
+    bot, _ = make(lambda state, name: 0.9 if name == "가람" and state["question"] == questions.OPENING_TEXT else 0.5)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "글")
+    bot.observe(session, bot.next(session).question, "글쎄요")
+    action = bot.next(session)
+    assert action.question.taste == "나래" and "이웃" in action.reason
+
+
+def test_explores_an_area_not_covered_yet_when_nothing_stands_out():
+    bot, _ = make(lambda state, name: 0.5)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "잘 모르겠다")
+    first = bot.next(session)
+    assert first.question.taste == "가람" and "살피지 않은 영역" in first.reason
+    bot.observe(session, first.question, "별로")
+    second = bot.next(session)
+    assert second.question.taste == "다솜"  # 가람의 이웃인 나래는 건너뛴다
+
+
+def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
+    monkeypatch.setattr(config, "MAX_QUESTIONS", 3)
+    bot, _ = make(lambda state, name: 0.5)
+    session = bot.start()
+    for _ in range(10):
+        action = bot.next(session)
+        if action.kind == agent.FINISH:
+            break
+        bot.observe(session, action.question, "잘 모르겠다")
+    assert action.kind == agent.FINISH and len(session.turns) == 3
+    assert session.named == [] and bot.stage(session) == agent.PAGE
+
+
+def test_says_at_most_three_names():
+    bot, _ = make(lambda state, name: 0.95)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "다 좋다")
+    for _ in range(5):
+        action = bot.next(session)
+        if action.kind != agent.NAME:
+            break
+        bot.judge(session, action.name, False)
+    assert action.kind == agent.FINISH and len(session.named) == config.MAX_NAMES
+
+
+def test_random_strategy_picks_any_question_left():
+    bot, _ = make(lambda state, name: 0.5, agent.RANDOM, random.Random(3))
+    session = bot.start()
+    seen = []
+    for _ in range(5):
+        action = bot.next(session)
+        seen.append(action.question.id)
+        bot.observe(session, action.question, "글")
+    assert sorted(seen) == sorted(q.id for q in bot.bank)
+    assert seen != [q.id for q in bot.bank]
+    assert "무작위" in session.records[0].reason
+
+
+def test_trace_keeps_what_was_seen_and_can_hide_names():
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "글")
+    bot.next(session)
+    record = session.records[-1]
+    assert record.action == trace.ASK and record.step == 1 and record.stage == agent.NARROW
+    assert record.top[0][0] == "가람"
+    assert "'가람'" in record.reason
+    hidden = trace.masked(record, bot.names, shown=[])
+    assert "가람" not in hidden and "어떤 취향" in hidden
+    assert trace.masked(record, bot.names, shown=["가람"]) == record.reason
