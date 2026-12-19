@@ -4,11 +4,11 @@
  "seed": 1,
  "summary": {
   "users": 200,
-  "agent_mean_questions": 5.705,
-  "random_mean_questions": 10.94,
-  "reduction": 0.4785,
-  "agent_hit_rate": 0.74,
-  "random_hit_rate": 0.285,
+  "agent_mean_questions": 5.695,
+  "random_mean_questions": 10.815,
+  "reduction": 0.4734,
+  "agent_hit_rate": 0.745,
+  "random_hit_rate": 0.3,
   "needed_reduction": 0.25,
   "needed_hit_rate": 0.8,
   "passed": false
@@ -250,8 +250,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "가와이"
     ]
@@ -461,8 +461,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -519,10 +519,12 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스트리트 사진"
+    ]
    },
    "random": {
     "found": false,
@@ -622,10 +624,12 @@
     "names": []
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스위스 스타일"
+    ]
    }
   },
   {
@@ -979,12 +983,10 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
+    "names": []
    },
    "random": {
     "found": false,
@@ -1037,8 +1039,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -1113,8 +1115,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "가와이"
     ]
@@ -1132,8 +1134,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -1673,10 +1675,12 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스트리트 사진"
+    ]
    },
    "random": {
     "found": false,
@@ -1691,8 +1695,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "가와이"
     ]
@@ -1712,8 +1716,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -1812,12 +1816,10 @@
     ]
    },
    "random": {
-    "found": true,
-    "asked": 7,
-    "questions": 7,
-    "names": [
-     "앰비언트"
-    ]
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
    }
   },
   {
@@ -1831,12 +1833,10 @@
     "names": []
    },
    "random": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "슬로 시네마"
-    ]
+    "names": []
    }
   },
   {
@@ -1844,12 +1844,10 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
+    "names": []
    },
    "random": {
     "found": false,
@@ -1911,10 +1909,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "미드센추리 모던"
+    ]
    }
   },
   {
@@ -1966,10 +1966,12 @@
     ]
    },
    "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "스트리트 사진"
+    ]
    }
   },
   {
@@ -1995,8 +1997,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -2127,12 +2129,10 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
+    "names": []
    },
    "random": {
     "found": false,
@@ -2183,8 +2183,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -2243,10 +2243,12 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스트리트 사진"
+    ]
    },
    "random": {
     "found": false,
@@ -2261,8 +2263,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "가와이"
     ]
@@ -2472,8 +2474,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -2526,16 +2528,20 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스트리트 사진"
+    ]
    },
    "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 8,
+    "questions": 8,
+    "names": [
+     "스트리트 사진"
+    ]
    }
   },
   {
@@ -2755,8 +2761,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -2850,8 +2856,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -3036,8 +3042,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "미드센추리 모던"
     ]
@@ -3055,8 +3061,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 8,
-    "questions": 8,
+    "asked": 7,
+    "questions": 7,
     "names": [
      "그런지"
     ]
@@ -3102,10 +3108,12 @@
     ]
    },
    "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "스트리트 사진"
+    ]
    }
   },
   {
@@ -3114,8 +3122,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "가와이"
     ]
@@ -3256,12 +3264,10 @@
     ]
    },
    "random": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "슬로 시네마"
-    ]
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
    }
   },
   {
@@ -3348,8 +3354,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 8,
-    "questions": 8,
+    "asked": 7,
+    "questions": 7,
     "names": [
      "그런지"
     ]
@@ -3392,8 +3398,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 5,
+    "questions": 5,
     "names": [
      "스트리트 사진"
     ]
@@ -3424,8 +3430,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -3617,10 +3623,12 @@
     ]
    },
    "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "미드센추리 모던"
+    ]
    }
   },
   {
@@ -3629,8 +3637,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 8,
-    "questions": 8,
+    "asked": 7,
+    "questions": 7,
     "names": [
      "그런지"
     ]
@@ -3675,8 +3683,8 @@
    },
    "random": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "스트리트 사진"
     ]
@@ -3705,8 +3713,8 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "캠프"
     ]
@@ -3912,7 +3920,7 @@
      ],
      "action": "답 반영",
      "target": "probe:국제주의 양식:1",
-     "reason": "Jev가 취향 2개의 확률을 줌. 가장 높은 것은 '국제주의 양식'(0.99)."
+     "reason": "Jev가 취향 3개의 확률을 줌. 가장 높은 것은 '국제주의 양식'(1.00)."
     },
     {
      "step": 2,
@@ -4176,7 +4184,7 @@
      ],
      "action": "답 반영",
      "target": "probe:뉴 토포그래픽스:1",
-     "reason": "Jev가 취향 2개의 확률을 줌. 가장 높은 것은 '뉴 토포그래픽스'(1.00)."
+     "reason": "Jev가 취향 3개의 확률을 줌. 가장 높은 것은 '뉴 토포그래픽스'(1.00)."
     },
     {
      "step": 2,
