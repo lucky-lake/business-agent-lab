@@ -5,10 +5,10 @@
  "summary": {
   "users": 200,
   "agent_mean_questions": 5.245,
-  "random_mean_questions": 10.73,
-  "reduction": 0.5112,
+  "random_mean_questions": 10.7,
+  "reduction": 0.5098,
   "agent_hit_rate": 0.84,
-  "random_hit_rate": 0.575,
+  "random_hit_rate": 0.675,
   "needed_reduction": 0.25,
   "needed_hit_rate": 0.8,
   "passed": true
@@ -74,7 +74,8 @@
     "questions": 12,
     "names": [
      "미드센추리 모던",
-     "스트리트 사진"
+     "스트리트 사진",
+     "팝아트"
     ]
    }
   },
@@ -91,10 +92,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "앰비언트"
+    ]
    }
   },
   {
@@ -114,7 +117,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "미드센추리 모던",
+     "스트리트 사진"
     ]
    }
   },
@@ -152,10 +156,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "시티팝"
+    ]
    }
   },
   {
@@ -364,7 +370,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "미드센추리 모던",
+     "가와이"
     ]
    }
   },
@@ -400,12 +407,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
      "미드센추리 모던",
-     "스트리트 사진"
+     "앰비언트"
     ]
    }
   },
@@ -486,7 +493,9 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "가와이"
+    ]
    }
   },
   {
@@ -707,10 +716,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "앰비언트"
+    ]
    }
   },
   {
@@ -726,11 +737,11 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "슬로 시네마"
     ]
    }
   },
@@ -1029,10 +1040,12 @@
     "names": []
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -1052,6 +1065,7 @@
     "asked": 12,
     "questions": 12,
     "names": [
+     "가와이",
      "스트리트 사진"
     ]
    }
@@ -1073,7 +1087,6 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
      "시티팝"
     ]
    }
@@ -1297,10 +1310,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "뉴 토포그래픽스"
+    ]
    }
   },
   {
@@ -1316,10 +1331,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "앰비언트"
+    ]
    }
   },
   {
@@ -1633,10 +1650,12 @@
     "names": []
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -1676,7 +1695,9 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "팝아트"
+    ]
    }
   },
   {
@@ -1898,10 +1919,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "뉴 토포그래픽스"
+    ]
    }
   },
   {
@@ -1918,8 +1941,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 7,
+    "questions": 7,
     "names": [
      "앰비언트"
     ]
@@ -1982,7 +2005,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "스트리트 사진"
+     "스트리트 사진",
+     "가와이"
     ]
    }
   },
@@ -2225,12 +2249,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
      "미드센추리 모던",
-     "스트리트 사진"
+     "앰비언트"
     ]
    }
   },
@@ -2248,7 +2272,9 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "가와이"
+    ]
    }
   },
   {
@@ -2289,7 +2315,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "스트리트 사진"
+     "스트리트 사진",
+     "팝아트"
     ]
    }
   },
@@ -2413,10 +2440,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "가와이"
+    ]
    }
   },
   {
@@ -2458,7 +2487,6 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
      "팝아트"
     ]
    }
@@ -2556,10 +2584,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -2857,10 +2887,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -3074,12 +3106,12 @@
     "names": []
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
      "미드센추리 모던",
-     "스트리트 사진"
+     "국제주의 양식"
     ]
    }
   },
@@ -3134,10 +3166,12 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "앰비언트"
+    ]
    }
   },
   {
@@ -3178,7 +3212,6 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
      "모노노아와레"
     ]
    }
@@ -3200,7 +3233,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "미드센추리 모던",
+     "팝아트"
     ]
    }
   },
@@ -3405,7 +3439,9 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "미드센추리 모던"
+    ]
    }
   },
   {
@@ -3464,8 +3500,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 11,
+    "questions": 11,
     "names": [
      "슬로 시네마"
     ]
@@ -3729,7 +3765,9 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "팝아트"
+    ]
    }
   },
   {
@@ -3745,11 +3783,11 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "스트리트 사진"
+     "앰비언트"
     ]
    }
   },
@@ -3933,11 +3971,11 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "스트리트 사진"
+     "가와이"
     ]
    }
   },
@@ -4032,11 +4070,11 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "뉴 토포그래픽스"
     ]
    }
   },
@@ -4053,12 +4091,11 @@
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
-     "스트리트 사진"
+     "앰비언트"
     ]
    }
   },
@@ -4157,11 +4194,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "스위스 스타일",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
@@ -4178,11 +4215,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "스위스 스타일",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
@@ -4199,11 +4236,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "스위스 스타일",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
@@ -4289,11 +4326,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "국제주의 양식",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
@@ -4310,11 +4347,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "국제주의 양식",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
@@ -4331,11 +4368,11 @@
        0.953
       ],
       [
-       "뉴 토포그래픽스",
+       "국제주의 양식",
        0.2
       ],
       [
-       "앰비언트",
+       "뉴 토포그래픽스",
        0.2
       ]
      ],
