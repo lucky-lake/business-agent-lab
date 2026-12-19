@@ -4,7 +4,8 @@
 가중치와 지도(노트의 이웃 취향)를 보고 세 가지를 스스로 정한다.
 
   다음 질문        가중치가 높은 취향과 그 이웃을 확인할지, 아직 살피지 않은 먼 영역을 볼지
-  이름을 말할 시점  기준값을 넘은 취향이 있으면 이름을 말하고, 없으면 계속 묻는다
+  이름을 말할 시점  기준값을 넘은 취향이 있으면 이름을 말하고, 없으면 계속 묻는다.
+                  더 물을 수 없는 취향은 낮은 기준값을 넘으면 확신이 낮다고 밝히고 이름을 묻는다
   화면 단계        탐색 → 좁히기 → 내 취향 페이지
 
 기준값은 config.py에만 있다. 결정할 때마다 이유를 trace에 남긴다.
@@ -39,6 +40,7 @@ class Action:
     reason: str
     question: Question | None = None
     name: str | None = None
+    weak: bool = False  # 이름을 말하는 기준에는 못 미쳐, 확신이 낮다고 밝히고 묻는 이름
 
 
 @dataclass
@@ -110,10 +112,18 @@ class Agent:
         asked = {turn.question.id for turn in session.turns}
         left = [question for question in self.bank if question.id not in asked and question.taste not in session.named]
 
-        if ranked and weights[ranked[0]] >= config.NAME_WEIGHT and len(session.named) < config.MAX_NAMES:
+        can_name = bool(ranked) and len(session.named) < config.MAX_NAMES
+        if can_name and weights[ranked[0]] >= config.NAME_WEIGHT:
             name = ranked[0]
             reason = f"'{name}'의 가중치가 {weights[name]:.2f}로 기준 {config.NAME_WEIGHT}을 넘어 이름을 말한다."
             action = Action(NAME, reason, name=name)
+        elif can_name and not session.confirmed and weights[ranked[0]] >= config.WEAK_NAME_WEIGHT and self._stuck(session, ranked[0], left):
+            name = ranked[0]
+            reason = (
+                f"'{name}'은 {self._stuck(session, name, left)} 더 물을 수 없다. 가중치 {weights[name]:.2f}는 기준 {config.NAME_WEIGHT}에 못 미치지만 "
+                f"낮은 기준 {config.WEAK_NAME_WEIGHT}은 넘어, 확신이 낮다고 밝히고 이름을 묻는다."
+            )
+            action = Action(NAME, reason, name=name, weak=True)
         elif len(session.named) >= config.MAX_NAMES:
             action = Action(FINISH, f"이름을 {config.MAX_NAMES}개 말했으므로 끝낸다.")
         elif len(session.turns) >= config.MAX_QUESTIONS:
@@ -130,6 +140,14 @@ class Agent:
             session.done = True
         self._record(session, action.kind, action.name or (action.question.id if action.question else ""), action.reason)
         return action
+
+    def _stuck(self, session: Session, name: str, left: list[Question]) -> str:
+        """이 취향을 더 물을 수 없는 까닭. 더 물을 수 있으면 빈 글을 준다."""
+        if len(session.turns) >= config.MAX_QUESTIONS:
+            return f"질문 {config.MAX_QUESTIONS}개를 다 써서"
+        if all(question.taste != name for question in left):
+            return "살피는 질문을 다 해서"
+        return ""
 
     def _choose(self, session: Session, weights: dict[str, float], ranked: list[str], left: list[Question]) -> tuple[Question, str]:
         if self.strategy == RANDOM:

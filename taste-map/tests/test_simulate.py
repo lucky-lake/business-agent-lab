@@ -70,6 +70,13 @@ def test_run_stops_when_the_target_is_found():
     assert records[-1]["reason"] == "사용자가 '다솜'이 맞다고 답함."
 
 
+def test_a_lukewarm_user_is_found_by_asking_the_name_with_low_confidence():
+    bot = agent.Agent(TASTES, jev.Jev(transport=mind))
+    row, records = simulate.run(bot, simulate.User("다솜", "모름", simulate.VAGUE, False))
+    assert row["found"] is True and row["names"] == ["다솜"]
+    assert any("확신이 낮다고" in record["reason"] for record in records)
+
+
 def test_a_user_never_found_counts_as_the_maximum(monkeypatch):
     monkeypatch.setattr(config, "MAX_QUESTIONS", 4)
     never = jev.Jev(transport=lambda request: {"answers": {name: {"noul": 0.5} for name in request["questions"]}})

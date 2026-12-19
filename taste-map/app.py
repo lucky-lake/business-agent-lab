@@ -59,7 +59,8 @@ def message(bot: agent.Agent, action: agent.Action) -> str:
     if action.kind == agent.ASK:
         return action.question.text.replace("\n", "  \n")
     taste = bot.tastes[action.name]
-    return f"혹시 이 취향인가요?\n\n**{taste.name} ({taste.name_en})**\n\n{taste.summary}"
+    lead = "더 물어볼 것이 남지 않았습니다. 확신은 낮지만, 혹시 이 취향인가요?" if action.weak else "혹시 이 취향인가요?"
+    return f"{lead}\n\n**{taste.name} ({taste.name_en})**\n\n{taste.summary}"
 
 
 def setup() -> None:

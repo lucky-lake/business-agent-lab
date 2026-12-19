@@ -132,7 +132,7 @@ def test_no_is_an_observation_and_the_agent_narrows_again():
     assert "아니라고" in session.records[-2].reason
 
 
-def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
+def test_asks_the_name_with_low_confidence_when_the_taste_has_no_question_left():
     bot, _ = make(lambda state, name: 0.9 if name == "가람" and state["question"] == questions.OPENING_TEXT else 0.5)
     session = bot.start()
     bot.observe(session, bot.next(session).question, "글")
@@ -140,8 +140,57 @@ def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
     again = bot.next(session)
     assert again.question.id == "probe:가람:2" and "한 번 더" in again.reason
     bot.observe(session, again.question, "글쎄요")
+    assert config.WEAK_NAME_WEIGHT <= bot.weights(session)["가람"] < config.NAME_WEIGHT
     action = bot.next(session)
-    assert action.question.taste == "나래" and "이웃" in action.reason
+    assert action.kind == agent.NAME and action.name == "가람" and action.weak
+    assert "살피는 질문을 다 해서" in action.reason and "확신이 낮다고" in action.reason
+    bot.judge(session, "가람", False)
+    after = bot.next(session)
+    assert after.kind == agent.ASK and after.question.taste != "가람"  # 아니라고 하면 다시 묻는다
+
+
+def test_asks_the_name_with_low_confidence_when_the_questions_run_out(monkeypatch):
+    monkeypatch.setattr(config, "MAX_QUESTIONS", 1)
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "가람 같은 것이 좋다")
+    action = bot.next(session)
+    assert action.kind == agent.NAME and action.name == "가람" and action.weak
+    assert "질문 1개를 다 써서" in action.reason
+    bot.judge(session, "가람", True)
+    assert bot.next(session).kind == agent.FINISH and session.confirmed == ["가람"]
+
+
+def test_a_sure_name_is_not_marked_as_low_confidence():
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "가람 같은 것이 좋다")
+    bot.observe(session, bot.next(session).question, "많이 끌린다")
+    action = bot.next(session)
+    assert action.kind == agent.NAME and not action.weak
+
+
+def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
+    """맞다고 한 이름이 있으면 낮은 확신으로 묻지 않고, 가중치가 높은 취향의 이웃을 확인한다."""
+
+    def rule(state, name):
+        if state["question"] == questions.OPENING_TEXT:
+            return {"다솜": 0.9, "가람": 0.88}.get(name, 0.5)
+        return 0.9 if name == "다솜" else 0.5
+
+    bot, _ = make(rule)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "글")
+    bot.observe(session, bot.next(session).question, "많이 끌린다")
+    assert bot.next(session).name == "다솜"
+    bot.judge(session, "다솜", True)
+    bot.observe(session, bot.next(session).question, "글쎄요")
+    again = bot.next(session)
+    assert again.question.id == "probe:가람:2" and "한 번 더" in again.reason
+    bot.observe(session, again.question, "글쎄요")
+    assert config.NARROW_WEIGHT <= bot.weights(session)["가람"] < config.NAME_WEIGHT
+    action = bot.next(session)
+    assert action.kind == agent.ASK and action.question.taste == "나래" and "이웃" in action.reason
 
 
 def test_explores_an_area_not_covered_yet_when_nothing_stands_out():
@@ -176,6 +225,7 @@ def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
             break
         bot.observe(session, action.question, "잘 모르겠다")
     assert action.kind == agent.FINISH and len(session.turns) == 3
+    assert max(bot.weights(session).values()) < config.WEAK_NAME_WEIGHT  # 낮은 기준에도 못 미치면 이름을 묻지 않는다
     assert session.named == [] and bot.stage(session) == agent.PAGE
 
 

@@ -36,7 +36,7 @@ Business Agent Design (Fall 2026) Project 2 개인 과제. 마감 2026-12-21(월
 에이전트
 
 - 이름은 지도에 있는 것만 말한다. 한 사람에게 최대 3개, 질문은 최대 12개.
-- 기준값을 넘는 취향이 없으면 억지로 고르지 않고 "아직 모르겠다"고 말한다. 다른 분야의 이웃도 기준값을 넘는 것만 보여준다.
+- 기준값을 넘는 취향이 없으면 억지로 고르지 않고 "아직 모르겠다"고 말한다. 다른 분야의 이웃도 기준값을 넘는 것만 보여준다. (2026-12-20부터 이름의 기준값은 둘이다: 이름을 말하는 기준, 그리고 더 물을 수 없는 취향에 확신이 낮다고 밝히고 이름을 묻는 낮은 기준.)
 - 질문은 글로 한다. 음악은 곡이나 아티스트 이름으로 묻고 음원과 영상은 재생하지 않는다. 사진은 자유 라이선스 자료만 출처와 함께 쓴다.
 - 기준값(이름을 말하는 기준, 질문과 이름의 개수, 화면 단계 기준, Jev 모델 이름)은 `tastemap/config.py`에만 둔다. 테스트 전에 정하고, 바꾸면 날짜와 이유를 WORKLOG에 적는다.
 - 질문할 때마다 무엇을 보고 왜 그 질문을 골랐는지 기록한다(`tastemap/trace.py`).
@@ -79,7 +79,7 @@ Jev
   - 출처 자동 확인: `python tools/check_sources.py --verify` (결과를 출처 노트에 적은 뒤 센다)
   - Jev 반복 확인: `python tools/check_jev_consistency.py` (Jev를 실제로 부른다. 결과는 `data/results/jev_consistency.json`)
   - 합격 기준 2 비교: `python tools/compare_similarity.py` (`data/similarity_pairs.csv`의 mine 칸을 먼저 채운다. 노트 연결은 `--link`, 저장된 답만 쓰려면 `--replay`. 비교가 기준에 못 미쳤을 때 나머지 쌍 목록은 `--make-rest`로 만들고, `data/similarity_pairs_rest.csv`의 mine 칸을 채운 뒤 `--link`. 매긴 모든 쌍을 Jev와 견주는 참고용 비교는 `--all`)
-  - 합격 기준 3 가상 사용자 테스트: `python tools/run_simulation.py` (저장된 답에 없는 것은 Jev를 부른다. 저장된 답만 쓰려면 `--replay`)
+  - 합격 기준 3 가상 사용자 테스트: `python tools/run_simulation.py` (저장된 답에 없는 것은 Jev를 부른다. 저장된 답만 쓰려면 `--replay`. 가상 사용자를 새로 뽑아 돌리려면 `--seed 2`, 결과는 `data/results/simulation_seed2.json`)
 
 ## 작업 방식
 

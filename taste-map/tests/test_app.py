@@ -140,6 +140,17 @@ def test_screen_says_unknown_when_nothing_crosses_the_line(app):
     assert "## " not in shown
 
 
+def test_screen_says_so_when_it_asks_a_name_with_low_confidence(app):
+    answer(app, "잘 모르겠다")
+    answer(app, "조금 끌린다")  # 가람을 살피는 질문은 하나뿐이라, 이 답으로는 이름을 말하는 기준에 닿지 못한다
+    shown = texts(app)
+    assert "확신은 낮지만, 혹시 이 취향인가요?" in shown and "**가람 (Garam)**" in shown
+    assert "확신이 낮다고 밝히고 이름을 묻는다" in shown
+    app.button(key="no").click()
+    app.run()
+    assert app.chat_input and not app.button  # 아니라고 하면 다시 묻는다
+
+
 def test_no_goes_back_to_asking(app):
     answer(app, "빨강 빛이 도는 것이 좋다")
     answer(app, "많이 끌린다")
