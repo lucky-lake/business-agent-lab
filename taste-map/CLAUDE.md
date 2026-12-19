@@ -77,6 +77,7 @@ Jev
   - 출처 자동 확인: `python tools/check_sources.py --verify` (결과를 출처 노트에 적은 뒤 센다)
   - Jev 반복 확인: `python tools/check_jev_consistency.py` (Jev를 실제로 부른다. 결과는 `data/results/jev_consistency.json`)
   - 합격 기준 2 비교: `python tools/compare_similarity.py` (`data/similarity_pairs.csv`의 mine 칸을 먼저 채운다. 노트 연결은 `--link`, 저장된 답만 쓰려면 `--replay`)
+  - 합격 기준 3 가상 사용자 테스트: `python tools/run_simulation.py` (저장된 답에 없는 것은 Jev를 부른다. 저장된 답만 쓰려면 `--replay`)
 
 ## 작업 방식
 
