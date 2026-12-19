@@ -38,19 +38,23 @@ def hides_name(taste: Taste, text: str) -> bool:
     return not any(name and name in lowered for name in names)
 
 
-def probe(taste: Taste) -> Question | None:
-    """취향 하나를 살피는 질문. 이름이 드러나지 않는 특징 문장이 없으면 만들지 않는다."""
-    lines = [line for line in taste.features if hides_name(taste, line)][: config.PROBE_FEATURES]
+def probe(taste: Taste, index: int = 0) -> Question | None:
+    """취향 하나를 살피는 index번째 질문. 질문마다 다른 특징 문장을 쓴다.
+
+    이름이 드러나지 않는 특징 문장이 남아 있지 않으면 만들지 않는다.
+    """
+    hidden = [line for line in taste.features if hides_name(taste, line)]
+    lines = hidden[index * config.PROBE_FEATURES : (index + 1) * config.PROBE_FEATURES]
     if not lines:
         return None
     text = PROBE_LEAD + "\n" + "\n".join(f"· {line}" for line in lines)
-    example = next((item for item in taste.examples if hides_name(taste, item)), None)
-    if example:
-        text += f"\n예: {example}"
-    return Question(f"probe:{taste.name}", text, taste.name)
+    examples = [item for item in taste.examples if hides_name(taste, item)]
+    if index < len(examples):
+        text += f"\n예: {examples[index]}"
+    return Question(f"probe:{taste.name}:{index + 1}", text, taste.name)
 
 
 def bank(tastes: list[Taste]) -> list[Question]:
-    """에이전트가 고를 수 있는 질문 전체: 여는 질문 하나와 취향마다 하나."""
-    probes = [probe(taste) for taste in tastes]
+    """에이전트가 고를 수 있는 질문 전체: 여는 질문 하나와 취향마다 PROBES_PER_TASTE개까지."""
+    probes = [probe(taste, index) for taste in tastes for index in range(config.PROBES_PER_TASTE)]
     return [opening(), *[question for question in probes if question]]

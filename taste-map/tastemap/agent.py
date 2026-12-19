@@ -137,21 +137,25 @@ class Agent:
         first = next((question for question in left if question.taste is None), None)
         if first and not session.turns:
             return first, "아직 아는 것이 없어, 모든 취향을 한 번에 살필 수 있는 여는 질문을 한다."
-        probes = {question.taste: question for question in left if question.taste}
+        probes: dict[str, Question] = {}  # 취향마다 아직 하지 않은 첫 질문
+        for question in left:
+            if question.taste and question.taste not in probes:
+                probes[question.taste] = question
         candidates = [name for name in ranked if name in probes]
         if not candidates:
             return first, "취향을 살피는 질문이 남지 않아 여는 질문을 한다."
+        probed = [turn.question.taste for turn in session.turns if turn.question.taste]
 
         top = ranked[0]
         if weights[top] >= config.NARROW_WEIGHT:
             if top in probes:
-                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f})을 직접 확인한다."
+                how = "다른 특징으로 한 번 더 확인한다." if top in probed else "직접 확인한다."
+                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f})을 {how}"
             near = [name for name in self.neighbors(top) if name in probes and name not in session.named]
             if near:
                 name = max(near, key=lambda item: weights[item])
                 return probes[name], f"'{top}'은 이미 물었으므로, 지도에서 이웃인 '{name}'을 확인한다."
 
-        probed = [turn.question.taste for turn in session.turns if turn.question.taste]
         covered = set(probed) | {other for name in probed for other in self.neighbors(name)}
         far = [name for name in candidates if name not in covered]
         if far:
@@ -161,7 +165,11 @@ class Agent:
         return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다."
 
     def observe(self, session: Session, question: Question, answer: str) -> dict[str, float]:
-        """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다."""
+        """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다.
+
+        여는 질문의 답은 가중치를 올리기만 한다. 자유롭게 적은 글에 어떤 취향이 나오지 않았다고 해서
+        그 취향이 아니라고 볼 수는 없기 때문이다.
+        """
         if question.taste is None:
             targets = self.names
         else:
@@ -178,7 +186,8 @@ class Agent:
         for name in targets:
             p = float(result.answers[name].value)
             seen[name] = p
-            session.evidence[name] += logit(min(max(p, low), high))
+            change = logit(min(max(p, low), high))
+            session.evidence[name] += max(change, 0.0) if question.taste is None else change
         session.turns.append(Turn(question, answer, seen))
         best = max(seen, key=seen.get)
         self._record(session, trace.ANSWER, question.id, f"Jev가 취향 {len(seen)}개의 확률을 줌. 가장 높은 것은 '{best}'({seen[best]:.2f}).")

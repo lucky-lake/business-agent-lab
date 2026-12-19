@@ -47,13 +47,17 @@ def likes(target, p=0.9):
 
 def test_probe_question_hides_the_name_and_uses_features():
     question = questions.probe(TASTES[0])
-    assert question.id == "probe:가람" and question.taste == "가람"
+    assert question.id == "probe:가람:1" and question.taste == "가람"
     assert "가람" not in question.text and "가의 첫 특징" in question.text and "가의 둘째 특징" in question.text
     assert "가의 셋째 특징" not in question.text
     assert "예: 가 작가의 작품" in question.text
+    second = questions.probe(TASTES[0], 1)
+    assert second.id == "probe:가람:2" and "가의 셋째 특징" in second.text and "가의 첫 특징" not in second.text
+    assert questions.probe(TASTES[0], 2) is None
     named = Taste("펑크", name_en="Punk", features=["펑크는 빠르다.", "Punk rock은 시끄럽다."])
     assert questions.probe(named) is None
-    assert [q.id for q in questions.bank(TASTES)] == ["opening", "probe:가람", "probe:나래", "probe:다솜", "probe:라온"]
+    assert [q.id for q in questions.bank(TASTES)][:4] == ["opening", "probe:가람:1", "probe:가람:2", "probe:나래:1"]
+    assert len(questions.bank(TASTES)) == 1 + 4 * config.PROBES_PER_TASTE
 
 
 def test_starts_in_explore_with_the_opening_question():
@@ -121,6 +125,9 @@ def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
     session = bot.start()
     bot.observe(session, bot.next(session).question, "글")
     bot.observe(session, bot.next(session).question, "글쎄요")
+    again = bot.next(session)
+    assert again.question.id == "probe:가람:2" and "한 번 더" in again.reason
+    bot.observe(session, again.question, "글쎄요")
     action = bot.next(session)
     assert action.question.taste == "나래" and "이웃" in action.reason
 
@@ -134,6 +141,17 @@ def test_explores_an_area_not_covered_yet_when_nothing_stands_out():
     bot.observe(session, first.question, "별로")
     second = bot.next(session)
     assert second.question.taste == "다솜"  # 가람의 이웃인 나래는 건너뛴다
+
+
+def test_opening_answer_only_raises_weights():
+    bot, _ = make(lambda state, name: 0.9 if name == "가람" else 0.1)
+    session = bot.start()
+    bot.observe(session, questions.opening(), "가람 같은 것만 좋다")
+    weights = bot.weights(session)
+    assert weights["가람"] > config.PRIOR_WEIGHT
+    assert weights["다솜"] == pytest.approx(config.PRIOR_WEIGHT)
+    bot.observe(session, questions.probe(TASTES[2]), "끌리지 않는다")
+    assert bot.weights(session)["다솜"] < config.PRIOR_WEIGHT
 
 
 def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
@@ -165,7 +183,7 @@ def test_random_strategy_picks_any_question_left():
     bot, _ = make(lambda state, name: 0.5, agent.RANDOM, random.Random(3))
     session = bot.start()
     seen = []
-    for _ in range(5):
+    for _ in range(len(bot.bank)):
         action = bot.next(session)
         seen.append(action.question.id)
         bot.observe(session, action.question, "글")
