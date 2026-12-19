@@ -39,6 +39,12 @@ def pick_pairs(tastes: list[Taste], count: int, seed: int = PAIR_SEED) -> list[P
     return inside + random.Random(seed).sample(across, min(count - len(inside), len(across)))
 
 
+def rest_pairs(names: list[str], rated: list[Pair]) -> list[Pair]:
+    """아직 매기지 않은 쌍. 순서가 뒤집혀 적힌 쌍도 매긴 것으로 본다."""
+    done = {frozenset(pair) for pair in rated}
+    return [pair for pair in all_pairs(names) if frozenset(pair) not in done]
+
+
 def write_pairs(path: Path, pairs: list[Pair]) -> None:
     """쌍 목록을 적는다. mine 칸은 비워 두고 내가 0, 1, 2로 채운다."""
     with open(path, "w", encoding="utf-8-sig", newline="") as file:

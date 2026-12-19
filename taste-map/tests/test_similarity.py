@@ -42,6 +42,12 @@ def test_pick_pairs_takes_every_pair_inside_a_group_first():
     assert len(similarity.pick_pairs(TASTES, 99)) == 10
 
 
+def test_rest_pairs_leaves_out_rated_pairs_in_either_order():
+    rest = similarity.rest_pairs(["가", "나", "다"], [("나", "가")])
+
+    assert rest == [("가", "다"), ("나", "다")]
+
+
 def test_pairs_file_round_trip_and_bad_value(tmp_path):
     path = tmp_path / "pairs.csv"
     similarity.write_pairs(path, [("가", "나"), ("가", "다")])
