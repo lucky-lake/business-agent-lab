@@ -72,6 +72,7 @@ Jev
 - OpenRouter 키는 저장소 루트의 `.env`에 둔다(수업 실습과 같은 파일, 커밋하지 않음). 에이전트는 `.env`를 열지 않는다.
 - 실행은 WSL Ubuntu에서 한다(가상환경은 저장소 루트의 `.venv`). 실행 명령은 앱을 만들 때 이 문서와 README에 적는다.
 - 명령은 `taste-map/` 폴더에서 실행한다.
+  - 앱 실행: `streamlit run app.py` (Jev를 실제로 부른다. 키가 있어야 한다)
   - 테스트: `python -m pytest`
   - 합격 기준 1 세기: `python tools/check_sources.py`
   - 출처 자동 확인: `python tools/check_sources.py --verify` (결과를 출처 노트에 적은 뒤 센다)

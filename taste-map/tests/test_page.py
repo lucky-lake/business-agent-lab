@@ -1,0 +1,80 @@
+"""내 취향 페이지의 내용 시험(합격 기준 5). 취향, 출처, Jev의 답은 시험용으로 지어낸 것이다."""
+
+from tastemap import agent, config, jev, page, questions
+from tastemap.vault import Taste
+
+TASTES = [
+    Taste(
+        "가람",
+        name_en="Garam",
+        field="음악",
+        summary="가람 설명",
+        features=["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"],
+        roots=["가람의 뿌리 하나", "가람의 뿌리 둘"],
+        neighbors=["나래", "다솜", "라온"],
+        more=["더 볼 것"],
+        sources=["kim-2020-test", "없는-출처"],
+    ),
+    Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"]),
+    Taste("다솜", name_en="Dasom", field="음악", summary="다솜 설명", features=["노랑 빛의 특징"]),
+    Taste("라온", name_en="Raon", field="사진", summary="라온 설명", features=["초록 빛의 특징"]),
+]
+SOURCE = """---
+title: "Red Light: A Study"
+authors: Kim, Test
+year: 2020
+url: https://example.org/red
+---
+
+## 이 자료가 말하는 것
+"""
+
+
+def mind(request):
+    seen = {"가람": 0.95, "나래": 0.8, "다솜": 0.5, "라온": 0.9}
+    return {"answers": {name: {"noul": seen[name]} for name in request["questions"]}}
+
+
+def talk(confirm=True, reject=()):
+    bot = agent.Agent(TASTES, jev.Jev(transport=mind))
+    session = bot.start()
+    bot.observe(session, questions.opening(), "빨강이 좋다")
+    for name in reject:
+        bot.judge(session, name, False)
+    if confirm:
+        bot.judge(session, "가람", True)
+    return bot, session
+
+
+def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "kim-2020-test.md").write_text(SOURCE, encoding="utf-8")
+    bot, session = talk()
+    data = page.build(bot, session, tmp_path)
+    assert data["unknown"] is False and data["questions"] == 1
+    card = data["cards"][0]
+    assert (card["name"], card["name_en"], card["field"], card["summary"]) == ("가람", "Garam", "음악", "가람 설명")
+    assert card["roots"] == ["가람의 뿌리 하나", "가람의 뿌리 둘"]
+    assert card["more"] == ["더 볼 것"]
+    assert card["sources"] == [
+        {"name": "kim-2020-test", "text": "Kim, Test (2020). Red Light: A Study", "url": "https://example.org/red"},
+        {"name": "없는-출처", "text": "없는-출처", "url": ""},
+    ]
+
+
+def test_neighbors_appear_only_above_the_line(tmp_path):
+    bot, session = talk()
+    weights = bot.weights(session)
+    assert weights["나래"] >= config.NEIGHBOR_WEIGHT > weights["다솜"]
+    near = page.build(bot, session, tmp_path)["cards"][0]["neighbors"]
+    assert [item["name"] for item in near] == ["나래", "라온"]
+    assert near[0] == {"name": "나래", "field": "영화", "other_field": True, "weight": round(weights["나래"], 3)}
+
+    bot, session = talk(reject=["라온"])
+    near = page.build(bot, session, tmp_path)["cards"][0]["neighbors"]
+    assert [item["name"] for item in near] == ["나래"]
+
+
+def test_page_says_unknown_instead_of_forcing_a_name(tmp_path):
+    bot, session = talk(confirm=False, reject=["가람"])
+    assert page.build(bot, session, tmp_path) == {"unknown": True, "questions": 1, "cards": []}

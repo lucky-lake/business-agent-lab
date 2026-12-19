@@ -1,0 +1,52 @@
+"""내 취향 페이지에 보여줄 내용을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
+
+사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 뿌리, 이웃 취향, 더 찾아보려면, 출처를 담는다.
+맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
+이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from . import config, vault
+from .agent import Agent, Session
+
+
+def source_info(name: str, vault_dir: Path = vault.VAULT) -> dict:
+    """출처 노트의 서지 정보를 한 줄로 만든다. 노트가 없으면 이름만 준다."""
+    path = Path(vault_dir) / "sources" / f"{name}.md"
+    if not path.exists():
+        return {"name": name, "text": name, "url": ""}
+    meta = vault.read_note(path).meta
+    authors = meta.get("authors", "")
+    if isinstance(authors, list):
+        authors = ", ".join(authors)
+    text = f"{authors} ({meta.get('year', '')}). {meta.get('title', '')}".strip()
+    return {"name": name, "text": text, "url": str(meta.get("url", ""))}
+
+
+def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
+    weights = bot.weights(session)
+    cards = []
+    for name in session.confirmed:
+        taste = bot.tastes[name]
+        near = []
+        for other in bot.neighbors(name):
+            if other in session.rejected or weights[other] < config.NEIGHBOR_WEIGHT:
+                continue
+            field = bot.tastes[other].field
+            near.append({"name": other, "field": field, "other_field": field != taste.field, "weight": round(weights[other], 3)})
+        cards.append(
+            {
+                "name": taste.name,
+                "name_en": taste.name_en,
+                "field": taste.field,
+                "summary": taste.summary,
+                "roots": list(taste.roots),
+                "neighbors": near,
+                "more": list(taste.more),
+                "sources": [source_info(source, vault_dir) for source in taste.sources],
+            }
+        )
+    return {"unknown": not cards, "questions": len(session.turns), "cards": cards}
