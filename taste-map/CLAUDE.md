@@ -69,6 +69,7 @@ Jev
   - `.claude/agents/`: 지도를 만들 때 쓰는 에이전트 정의(`source-researcher`, `source-checker`)
   - `data/`: 이름 후보(`name_candidates.csv`), 지도에 넣을 이름(`map_names.csv`), 유사도 쌍, Jev 답 저장본(`jev_cache/`), 확인 결과(`results/`)
   - `tests/`, `docs/`(WORKLOG, ACCEPTANCE, name-candidates)
+  - `assets/`, `.streamlit/`: 화면 스타일(`terminal.css`)과 Streamlit 설정(테마, 오류 표시, 사용 통계 끔)
 - OpenRouter 키는 저장소 루트의 `.env`에 둔다(수업 실습과 같은 파일, 커밋하지 않음). 에이전트는 `.env`를 열지 않는다.
 - 실행은 WSL Ubuntu에서 한다(가상환경은 저장소 루트의 `.venv`). 실행 명령은 앱을 만들 때 이 문서와 README에 적는다.
 - 명령은 `taste-map/` 폴더에서 실행한다.

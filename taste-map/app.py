@@ -13,6 +13,7 @@ taste-map 폴더에서 실행한다.
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import streamlit as st
 
@@ -20,7 +21,17 @@ from tastemap import agent, config, guard, jev, page, trace, vault
 
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
 WHY = {agent.ASK: "왜 이 질문인지", agent.NAME: "왜 이 이름인지"}
+STYLE = Path(__file__).resolve().parent / "assets" / "terminal.css"  # 맥의 터미널 창 느낌을 내는 스타일
+TITLE_BAR = (
+    '<div class="tm-titlebar"><span class="tm-dot tm-red"></span><span class="tm-dot tm-yellow"></span>'
+    '<span class="tm-dot tm-green"></span><span class="tm-title">taste-map — 취향지도</span></div>'
+)
 NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter를 거침)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
+
+
+def show_frame() -> None:
+    """창 머리와 스타일을 넣는다. 정해 둔 글자만 넣고 사용자가 적은 글은 넣지 않는다."""
+    st.html(f"<style>{STYLE.read_text(encoding='utf-8')}</style>{TITLE_BAR}")
 
 
 def reset() -> None:
@@ -188,6 +199,7 @@ def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) 
 
 def main() -> None:
     st.set_page_config(page_title="취향지도")
+    show_frame()
     st.title("취향지도")
     st.caption("좋아하는 것은 분명한데 뭐라고 부르는지 모를 때, 그 취향의 이름을 찾아줍니다.")
     if not key_ready():

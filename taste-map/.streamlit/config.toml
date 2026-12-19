@@ -8,3 +8,15 @@ gatherUsageStats = false
 # 오류가 나도 코드와 파일 경로를 화면에 보여주지 않는다.
 showErrorDetails = "none"
 toolbarMode = "minimal"
+
+[theme]
+# 맥의 터미널 창 느낌: 어두운 바탕에 고정폭 글꼴. 창과 대화 줄의 모양은 assets/terminal.css에 있다.
+base = "dark"
+primaryColor = "#d9895b"
+backgroundColor = "#101012"
+secondaryBackgroundColor = "#232326"
+textColor = "#e4e4e7"
+borderColor = "#3a3a3f"
+# 영문과 숫자는 고정폭 글꼴로, 한글은 읽기 편한 글꼴로 보여준다.
+font = "SF Mono, Menlo, Consolas, Source Code Pro, Apple SD Gothic Neo, Malgun Gothic, monospace"
+baseFontSize = 15
