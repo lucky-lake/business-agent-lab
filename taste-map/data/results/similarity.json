@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-20",
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "pairs": [
+    {
+      "a": "국제주의 양식",
+      "b": "스위스 스타일",
+      "mine": 2,
+      "jev": 2,
+      "jev_score": 1.964,
+      "same": true
+    },
+    {
+      "a": "국제주의 양식",
+      "b": "뉴 토포그래픽스",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 1.338,
+      "same": true
+    },
+    {
+      "a": "스위스 스타일",
+      "b": "뉴 토포그래픽스",
+      "mine": 1,
+      "jev": 2,
+      "jev_score": 1.753,
+      "same": false
+    },
+    {
+      "a": "앰비언트",
+      "b": "슬로 시네마",
+      "mine": 2,
+      "jev": 2,
+      "jev_score": 1.792,
+      "same": true
+    },
+    {
+      "a": "앰비언트",
+      "b": "모노노아와레",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 0.961,
+      "same": false
+    },
+    {
+      "a": "슬로 시네마",
+      "b": "모노노아와레",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 0.986,
+      "same": false
+    },
+    {
+      "a": "시티팝",
+      "b": "베이퍼웨이브",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 1.407,
+      "same": false
+    },
+    {
+      "a": "시티팝",
+      "b": "미드센추리 모던",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.944,
+      "same": true
+    },
+    {
+      "a": "베이퍼웨이브",
+      "b": "미드센추리 모던",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.754,
+      "same": true
+    },
+    {
+      "a": "그런지",
+      "b": "펑크",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 1.099,
+      "same": false
+    },
+    {
+      "a": "그런지",
+      "b": "스트리트 사진",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.953,
+      "same": true
+    },
+    {
+      "a": "펑크",
+      "b": "스트리트 사진",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.899,
+      "same": true
+    },
+    {
+      "a": "가와이",
+      "b": "캠프",
+      "mine": 1,
+      "jev": 0,
+      "jev_score": 0.406,
+      "same": false
+    },
+    {
+      "a": "가와이",
+      "b": "팝아트",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 0.814,
+      "same": false
+    },
+    {
+      "a": "캠프",
+      "b": "팝아트",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 1.468,
+      "same": false
+    },
+    {
+      "a": "스위스 스타일",
+      "b": "미드센추리 모던",
+      "mine": 2,
+      "jev": 2,
+      "jev_score": 1.85,
+      "same": true
+    },
+    {
+      "a": "베이퍼웨이브",
+      "b": "가와이",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 0.995,
+      "same": false
+    },
+    {
+      "a": "국제주의 양식",
+      "b": "스트리트 사진",
+      "mine": 0,
+      "jev": 1,
+      "jev_score": 0.673,
+      "same": false
+    },
+    {
+      "a": "뉴 토포그래픽스",
+      "b": "스트리트 사진",
+      "mine": 2,
+      "jev": 1,
+      "jev_score": 0.972,
+      "same": false
+    },
+    {
+      "a": "스위스 스타일",
+      "b": "시티팝",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.455,
+      "same": true
+    },
+    {
+      "a": "시티팝",
+      "b": "그런지",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.274,
+      "same": true
+    },
+    {
+      "a": "모노노아와레",
+      "b": "그런지",
+      "mine": 0,
+      "jev": 1,
+      "jev_score": 0.748,
+      "same": false
+    },
+    {
+      "a": "모노노아와레",
+      "b": "가와이",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.875,
+      "same": true
+    },
+    {
+      "a": "그런지",
+      "b": "팝아트",
+      "mine": 0,
+      "jev": 1,
+      "jev_score": 0.834,
+      "same": false
+    },
+    {
+      "a": "슬로 시네마",
+      "b": "그런지",
+      "mine": 0,
+      "jev": 1,
+      "jev_score": 0.578,
+      "same": false
+    },
+    {
+      "a": "뉴 토포그래픽스",
+      "b": "모노노아와레",
+      "mine": 1,
+      "jev": 0,
+      "jev_score": 0.247,
+      "same": false
+    },
+    {
+      "a": "스위스 스타일",
+      "b": "앰비언트",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 0.969,
+      "same": true
+    },
+    {
+      "a": "모노노아와레",
+      "b": "팝아트",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.202,
+      "same": true
+    },
+    {
+      "a": "국제주의 양식",
+      "b": "시티팝",
+      "mine": 0,
+      "jev": 1,
+      "jev_score": 0.568,
+      "same": false
+    },
+    {
+      "a": "슬로 시네마",
+      "b": "펑크",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.139,
+      "same": true
+    }
+  ],
+  "rated": 30,
+  "agree": 14,
+  "ratio": 0.4667,
+  "needed": 0.7,
+  "passed": false
+}
