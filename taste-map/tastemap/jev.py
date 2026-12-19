@@ -11,12 +11,25 @@ Jev는 글을 쓰지 않는다. 주어진 글(state)에 대한 질문에 확률�
 
 from __future__ import annotations
 
+import json
+import os
+import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
 
 from . import config
 
 NOUL, CHOICE, SCORE = "noul", "choice", "score"
 KINDS = (NOUL, CHOICE, SCORE)
+
+KEY_NAME = "OPENROUTER_API_KEY"
+ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"  # 저장소 루트의 .env
+
+# 요청(dict)을 받아 응답(dict)을 주는 함수. 시험에서는 가짜를 넣는다.
+Transport = Callable[[dict], dict]
 
 
 class JevError(Exception):
@@ -116,3 +129,90 @@ def read_answers(questions: dict[str, dict], response: object) -> dict[str, Answ
             raise JevError(f"{name}: 답이 없습니다")
         read[name] = _read_answer(name, question, answers[name])
     return read
+
+
+@dataclass(frozen=True)
+class Result:
+    """요청 하나의 결과.
+
+    answers  질문 이름별 답
+    model    응답에 적힌 모델 이름
+    cost     응답에 적힌 비용(USD). 적혀 있지 않으면 None
+    seconds  걸린 시간. 부르지 않고 저장된 답을 썼으면 0
+    """
+
+    answers: dict[str, Answer]
+    model: str
+    cost: float | None
+    seconds: float
+
+
+def read_key(environ: dict | None = None, env_file: Path | None = None) -> str:
+    """OpenRouter 키를 환경 변수, 저장소 루트의 .env 순서로 찾는다.
+
+    키는 요청의 머리말에만 쓴다. 화면, 저장 파일, 오류 글에는 적지 않는다.
+    """
+    environ = os.environ if environ is None else environ
+    key = str(environ.get(KEY_NAME, "")).strip()
+    env_file = ROOT_ENV if env_file is None else Path(env_file)
+    if not key and env_file.exists():
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            if line.strip().startswith(KEY_NAME + "="):
+                key = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if not key or key.startswith("paste"):
+        raise JevError(f"OpenRouter 키가 없습니다. 저장소 루트의 .env에 {KEY_NAME}=... 줄을 적으세요.")
+    return key
+
+
+def post(request: dict, key: str, opener: Callable = urllib.request.urlopen) -> dict:
+    """요청 하나를 OpenRouter에 보내고 응답을 받는다."""
+    http = urllib.request.Request(
+        config.JEV_URL,
+        data=json.dumps(request).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    try:
+        with opener(http, timeout=config.JEV_TIMEOUT) as response:
+            text = response.read().decode("utf-8")
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", errors="replace")[:300].replace(key, "***")
+        raise JevError(f"요청이 실패했습니다 (HTTP {error.code}): {detail}") from None
+    except OSError as error:  # 접속 실패, 시간 초과
+        reason = str(getattr(error, "reason", error)).replace(key, "***")
+        raise JevError(f"OpenRouter에 닿지 못했습니다: {reason}") from None
+    try:
+        data = json.loads(text)
+    except ValueError:
+        raise JevError("응답이 JSON이 아닙니다") from None
+    if not isinstance(data, dict):
+        raise JevError("응답을 읽을 수 없습니다")
+    return data
+
+
+def call(request: dict, transport: Transport | None = None) -> tuple[dict, float]:
+    """Jev를 한 번 부른다. (응답, 걸린 시간)을 준다."""
+    if transport is None:
+        key = read_key()
+
+        def transport(body: dict) -> dict:
+            return post(body, key)
+
+    start = time.perf_counter()
+    response = transport(request)
+    return response, time.perf_counter() - start
+
+
+def to_result(request: dict, response: dict, seconds: float) -> Result:
+    answers = read_answers(request["questions"], response)
+    usage = response.get("usage")
+    cost = usage.get("cost") if isinstance(usage, dict) else None
+    if isinstance(cost, bool) or not isinstance(cost, (int, float)):
+        cost = None
+    return Result(answers, str(response.get("model") or request["model"]), cost, seconds)
+
+
+def ask(state: dict, questions: dict[str, dict], *, model: str | None = None, transport: Transport | None = None) -> Result:
+    """글(state)에 대한 질문들을 Jev에게 한 번 묻는다."""
+    request = build_request(state, questions, model)
+    response, seconds = call(request, transport)
+    return to_result(request, response, seconds)

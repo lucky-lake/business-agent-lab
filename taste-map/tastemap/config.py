@@ -11,3 +11,5 @@ MIN_ACADEMIC = 1  # 그중 논문이나 학술서 수
 # Jev
 # 모델 이름은 여기 한 곳에만 둔다. 같은 방식으로 부르는 다른 모델로 바꾸려면 이 줄만 고친다.
 JEV_MODEL = "perplexity/pplx-decider-v1.3:free"
+JEV_URL = "https://openrouter.ai/api/alpha/decisions"
+JEV_TIMEOUT = 60  # 응답을 기다리는 시간(초)
