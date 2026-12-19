@@ -105,10 +105,22 @@ def test_weights_cross_the_lines_and_the_stage_follows():
     assert session.confirmed == ["가람"] and len(session.turns) == 2
 
 
+def test_one_answer_is_not_enough_to_say_a_name():
+    bot, _ = make(lambda state, name: 0.999 if name == "가람" else 0.5)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "가람 그 자체가 좋다")
+    assert config.NARROW_WEIGHT <= bot.weights(session)["가람"] < config.NAME_WEIGHT
+    action = bot.next(session)
+    assert action.kind == agent.ASK and action.question.taste == "가람"  # 이름을 말하기 전에 한 번 확인한다
+    bot.observe(session, action.question, "많이 끌린다")
+    assert bot.next(session).kind == agent.NAME
+
+
 def test_no_is_an_observation_and_the_agent_narrows_again():
-    bot, _ = make(lambda state, name: 0.95 if name == "가람" and state["question"] == questions.OPENING_TEXT else 0.5)
+    bot, _ = make(lambda state, name: 0.95 if name == "가람" else 0.5)
     session = bot.start()
     bot.observe(session, bot.next(session).question, "글")
+    bot.observe(session, bot.next(session).question, "끌린다")
     assert bot.next(session).name == "가람"
     before = bot.weights(session)["가람"]
     bot.judge(session, "가람", False)
@@ -170,13 +182,16 @@ def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
 def test_says_at_most_three_names():
     bot, _ = make(lambda state, name: 0.95)
     session = bot.start()
-    bot.observe(session, bot.next(session).question, "다 좋다")
-    for _ in range(5):
+    for _ in range(30):
         action = bot.next(session)
-        if action.kind != agent.NAME:
+        if action.kind == agent.FINISH:
             break
-        bot.judge(session, action.name, False)
+        if action.kind == agent.ASK:
+            bot.observe(session, action.question, "다 좋다")
+        else:
+            bot.judge(session, action.name, False)
     assert action.kind == agent.FINISH and len(session.named) == config.MAX_NAMES
+    assert len(session.turns) <= config.MAX_QUESTIONS
 
 
 def test_random_strategy_picks_any_question_left():

@@ -35,7 +35,7 @@ PRIOR_WEIGHT = 0.2  # 아무것도 모를 때의 가중치(15개 중 3개까지 
 NAME_WEIGHT = 0.8  # 가중치가 이 값 이상이면 이름을 말한다
 NARROW_WEIGHT = 0.6  # 가중치가 이 값 이상인 취향이 생기면 탐색에서 좁히기로 넘어간다
 NEIGHBOR_WEIGHT = 0.5  # 내 취향 페이지에서 다른 분야의 이웃을 보여주는 기준
-PROBABILITY_FLOOR = 0.05  # Jev의 확률을 0.05~0.95 안으로 눌러, 답 한 번이 가중치를 굳히지 못하게 한다
+PROBABILITY_FLOOR = 0.1  # Jev의 확률을 0.1~0.9 안으로 눌러, 답 한 번으로는 이름을 말하는 기준을 넘지 못하게 한다
 PROBE_FEATURES = 2  # 질문 하나에 보여주는 특징 문장 수
 PROBES_PER_TASTE = 2  # 취향 하나를 살피는 질문 수의 상한
 
