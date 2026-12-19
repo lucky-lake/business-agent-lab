@@ -25,6 +25,7 @@ TASTES = [
         neighbors=["나래"],
         more=["더 볼 것"],
         sources=["kim-2020-test"],
+        cites={"가람의 뿌리": [("kim-2020-test", "3쪽")], "빨강 빛의 첫 특징": [("kim-2020-test", "초록"), ("lee-2021-test", "")]},
     ),
     Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"], neighbors=["가람"]),
     Taste("다솜", name_en="Dasom", field="사진", summary="다솜 설명", features=["노랑 빛의 특징"]),
@@ -100,6 +101,10 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "**출처**", "- kim-2020-test", "**웹에서 찾아보기**", "인스타그램 #garam"):
         assert expected in shown
     assert "- 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
+    # 문장마다 근거가 된 자료와 위치가 붙는다. 시험에는 출처 노트가 없어 노트 이름이 그대로 나온다
+    assert "- 가람의 뿌리 (kim-2020-test, 3쪽)" in shown
+    assert "**특징**" in shown and "- 빨강 빛의 첫 특징 (kim-2020-test, 초록; lee-2021-test)" in shown
+    assert "- 빨강 빛의 둘째 특징" in shown and "문장 끝의 괄호는 그 문장의 근거가 된 자료와 그 안의 위치입니다." in shown
     assert "이 앱이 확인한 내용이 아닙니다" in shown
     assert not app.chat_input  # 끝난 뒤에는 더 묻지 않는다
 

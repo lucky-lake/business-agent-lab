@@ -160,6 +160,21 @@ def test_read_taste_strips_citations_and_comments(tmp_path):
     assert taste.description == "배경처럼 흐르는 느린 음악이다. 소리가 작고 변화가 느리다. 가사가 거의 없다."
 
 
+def test_read_taste_keeps_where_each_sentence_comes_from(tmp_path):
+    taste = vault.read_taste(write(tmp_path, TASTE, "조용한 방.md"))
+    assert taste.cites["배경처럼 흐르는 느린 음악이다."] == [("fernandez-2020-quiet-rooms", "3쪽")]
+    assert taste.cites["소리가 작고 변화가 느리다."] == [("fernandez-2020-quiet-rooms", "5쪽"), ("kim-2019-slow-songs", "초록")]
+    assert taste.cites["뒤에 전자음악과 섞였다."] == [("kim-2019-slow-songs", "2쪽")]
+    assert taste.cites["아나 페르난데스, 『방』(1978)"] == [("fernandez-2020-quiet-rooms", "9쪽")]
+    assert "양식 설명" not in "".join(taste.cites)  # 주석 안의 링크는 근거로 읽지 않는다
+
+
+def test_a_place_with_a_comma_stays_whole(tmp_path):
+    text = TASTE.replace("[[fernandez-2020-quiet-rooms]] 7쪽", "[[fernandez-2020-quiet-rooms]] PDF 1, 9쪽")
+    taste = vault.read_taste(write(tmp_path, text, "조용한 방.md"))
+    assert taste.cites["1970년대 실험 음악에서 나왔다."] == [("fernandez-2020-quiet-rooms", "PDF 1, 9쪽")]
+
+
 def test_read_tastes_follows_the_map_order_and_skips_missing_notes(tmp_path):
     (tmp_path / "tastes").mkdir()
     write(tmp_path / "tastes", TASTE, "조용한 방.md")

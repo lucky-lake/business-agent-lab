@@ -150,7 +150,7 @@ def links(text: str) -> list[str]:
 
 @dataclass
 class Taste:
-    """취향 노트 하나. 문장 끝의 출처 표기는 떼고 담는다."""
+    """취향 노트 하나. 문장 끝의 출처 표기는 문장에서 떼어 cites에 따로 담는다."""
 
     name: str
     name_en: str = ""
@@ -163,6 +163,7 @@ class Taste:
     neighbors: list[str] = _list_field(default_factory=list)  # 이웃 취향의 이름
     more: list[str] = _list_field(default_factory=list)  # 더 찾아보려면
     sources: list[str] = _list_field(default_factory=list)  # 출처 노트 이름
+    cites: dict[str, list[tuple[str, str]]] = _list_field(default_factory=dict)  # 문장 → [(출처 노트 이름, 그 안의 위치)]
 
     @property
     def description(self) -> str:
@@ -181,21 +182,48 @@ def _sentences(text: str) -> list[str]:
     return found
 
 
+def _cited(text: str) -> dict[str, list[tuple[str, str]]]:
+    """칸의 글에서 문장마다 끝에 붙은 출처 표기를 읽는다: {문장: [(출처 노트 이름, 그 안의 위치)]}.
+
+    `문장 [[출처 노트]] 3쪽, [[다른 출처]] 초록`처럼 여럿이면 순서대로 담는다.
+    """
+    found: dict[str, list[tuple[str, str]]] = {}
+    for raw in _COMMENT.sub("", text).split("\n"):
+        line = re.sub(r"^-\s*", "", _CITATION.sub("", raw).strip())
+        marks = list(_LINK.finditer(raw))
+        if not line or not marks:
+            continue
+        cites = []
+        for index, mark in enumerate(marks):
+            end = marks[index + 1].start() if index + 1 < len(marks) else len(raw)
+            names = links(mark.group(0))
+            if names:
+                cites.append((names[0], raw[mark.end() : end].strip().strip(",;").strip()))
+        found[line] = cites
+    return found
+
+
 def read_taste(path: Path, group: str = "") -> Taste:
     note = read_note(path)
     part = lambda title: section(note.body, title)  # noqa: E731
+    summary = " ".join(_sentences(part("한 줄 설명")))
+    cites = {line: found for title in ("특징", "뿌리", "대표 예") for line, found in _cited(part(title)).items()}
+    summary_cites = [cite for found in _cited(part("한 줄 설명")).values() for cite in found]
+    if summary_cites:
+        cites[summary] = summary_cites
     return Taste(
         name=str(note.meta.get("name_ko") or note.name),
         name_en=str(note.meta.get("name_en", "")),
         field=str(note.meta.get("field", "")),
         group=group,
-        summary=" ".join(_sentences(part("한 줄 설명"))),
+        summary=summary,
         features=_sentences(part("특징")),
         roots=_sentences(part("뿌리")),
         examples=_sentences(part("대표 예")),
         neighbors=links(part("이웃 취향")),
         more=_sentences(part("더 찾아보려면")),
         sources=links(part("출처")),
+        cites=cites,
     )
 
 
