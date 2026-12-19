@@ -35,15 +35,6 @@ url: https://example.org/red
 """
 
 
-SOURCE_BY_MANY = """---
-title: "붉은 빛 연구"
-authors: 이하나 (Hana Lee); 박둘 (Dul Park)
-year: 2021
-url: https://example.org/lee
----
-"""
-
-
 def mind(request):
     seen = {"가람": 0.95, "나래": 0.8, "다솜": 0.5, "라온": 0.9}
     return {"answers": {name: {"noul": seen[name]} for name in request["questions"]}}
@@ -79,22 +70,13 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
     ]
 
 
-def test_page_keeps_the_source_and_place_of_each_sentence(tmp_path):
-    (tmp_path / "sources").mkdir()
-    (tmp_path / "sources" / "kim-2020-test.md").write_text(SOURCE, encoding="utf-8")
-    (tmp_path / "sources" / "lee-2021-test.md").write_text(SOURCE_BY_MANY, encoding="utf-8")
+def test_page_lists_the_places_used_in_each_source(tmp_path):
     bot, session = talk()
     card = page.build(bot, session, tmp_path)["cards"][0]
     assert card["features"] == ["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"]
-    assert card["cites"] == {
-        "가람 설명": [{"label": "Kim, Test 2020", "url": "https://example.org/red", "where": "초록"}],
-        "빨강 빛의 첫 특징": [
-            {"label": "이하나 외 2021", "url": "https://example.org/lee", "where": "PDF 1, 9쪽"},  # 로마자 표기는 떼고, 여럿이면 '외'
-            {"label": "없는-출처", "url": "", "where": ""},  # 출처 노트가 없으면 이름만
-        ],
-        "가람의 뿌리 하나": [{"label": "Kim, Test 2020", "url": "https://example.org/red", "where": "3쪽"}],
-    }
-    assert "가람의 뿌리 둘" not in card["cites"]  # 근거가 적히지 않은 문장에는 붙이지 않는다
+    # 출처마다 참고한 곳을 문장 순서대로 모은다. 위치가 적히지 않은 것은 뺀다
+    assert card["places"] == {"kim-2020-test": ["초록", "3쪽"], "lee-2021-test": ["PDF 1, 9쪽"]}
+    assert "초록" not in card["summary"] and all("쪽" not in line for line in card["roots"])  # 문장에는 넣지 않는다
 
 
 def test_neighbors_appear_only_above_the_line(tmp_path):

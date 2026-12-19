@@ -98,13 +98,13 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     app.run()
     shown = texts(app)
     assert f"**{agent.PAGE}**" in shown
-    for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "**출처**", "- kim-2020-test", "**웹에서 찾아보기**", "인스타그램 #garam"):
+    for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "- kim-2020-test", "**웹에서 찾아보기**", "인스타그램 #garam"):
         assert expected in shown
     assert "- 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
-    # 문장마다 근거가 된 자료와 위치가 붙는다. 시험에는 출처 노트가 없어 노트 이름이 그대로 나온다
-    assert "- 가람의 뿌리 (kim-2020-test, 3쪽)" in shown
-    assert "**특징**" in shown and "- 빨강 빛의 첫 특징 (kim-2020-test, 초록; lee-2021-test)" in shown
-    assert "- 빨강 빛의 둘째 특징" in shown and "문장 끝의 괄호는 그 문장의 근거가 된 자료와 그 안의 위치입니다." in shown
+    # 근거는 문장에 붙이지 않고, 접어 둔 '참고한 자료'에 출처와 참고한 곳만 보여준다
+    assert "**특징**" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown
+    assert "참고한 자료" in [item.label for item in app.expander]
+    assert "참고한 곳: 초록 · 3쪽" in shown
     assert "이 앱이 확인한 내용이 아닙니다" in shown
     assert not app.chat_input  # 끝난 뒤에는 더 묻지 않는다
 
@@ -128,7 +128,7 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
     app.button(key="finish").click()
     app.run()
     assert said(app)[-2:] == ["assistant", "user"] and [item.value for item in app.text][-1] == "지금 결과 보기"
-    assert [item.label for item in app.expander] == ["나눈 대화", "에이전트의 결정 기록"]
+    assert [item.label for item in app.expander] == ["참고한 자료", "나눈 대화", "에이전트의 결정 기록"]
     assert "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다." in texts(app)
 
 

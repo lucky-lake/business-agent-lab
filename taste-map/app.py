@@ -168,15 +168,6 @@ def link_line(found: list[dict]) -> str:
     return " · ".join(f"[{link['label']}]({link['url']})" for link in found)
 
 
-def cite_line(cites: list[dict]) -> str:
-    """문장 뒤에 붙이는 근거: 자료(첫 저자와 연도, 누르면 자료로 감)와 그 안의 위치."""
-    parts = []
-    for cite in cites:
-        label = f"[{cite['label']}]({cite['url']})" if cite["url"] else cite["label"]
-        parts.append(f"{label}, {cite['where']}" if cite["where"] else label)
-    return f" ({'; '.join(parts)})" if parts else ""
-
-
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
     data = page.build(bot, session)
     st.subheader("내 취향")
@@ -185,16 +176,13 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
     for card in data["cards"]:
         st.markdown(f"## {card['name']} ({card['name_en']})")
         st.caption(card["field"])
-        cited = lambda line: line + cite_line(card["cites"].get(line, []))  # noqa: E731
-        st.markdown(cited(card["summary"]))
-        if card["cites"]:
-            st.caption("문장 끝의 괄호는 그 문장의 근거가 된 자료와 그 안의 위치입니다.")
+        st.write(card["summary"])
         st.markdown("**특징**")
         for line in card["features"]:
-            st.markdown(f"- {cited(line)}")
+            st.markdown(f"- {line}")
         st.markdown("**뿌리**")
         for line in card["roots"]:
-            st.markdown(f"- {cited(line)}")
+            st.markdown(f"- {line}")
         st.markdown("**이웃 취향**")
         if not card["neighbors"]:
             st.markdown("- 기준을 넘는 이웃이 없습니다.")
@@ -207,10 +195,13 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
         st.markdown("**웹에서 찾아보기**")
         st.markdown(link_line(card["links"]))
         st.caption("링크를 누르면 그 서비스의 검색 결과가 새 창에서 열립니다. 검색 결과는 이 앱이 확인한 내용이 아닙니다.")
-        st.markdown("**출처**")
-        for source in card["sources"]:
-            link = f" [{source['url']}]({source['url']})" if source["url"] else ""
-            st.markdown(f"- {source['text']}{link}")
+        with st.expander("참고한 자료"):  # 근거는 글 사이에 넣지 않고, 눌러야 보이게 접어 둔다
+            for source in card["sources"]:
+                link = f" [{source['url']}]({source['url']})" if source["url"] else ""
+                st.markdown(f"- {source['text']}{link}")
+                used = card["places"].get(source["name"])
+                if used:
+                    st.caption("참고한 곳: " + " · ".join(used))
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
