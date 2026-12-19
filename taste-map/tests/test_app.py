@@ -90,6 +90,11 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
 
     app.button(key="yes").click()
     app.run()
+    assert "**가람**의 이웃 취향도 끌리는지 확인해 볼게요." in texts(app) and "파랑 빛의 특징" in texts(app)
+    assert f"**{agent.NARROW}**" in texts(app)
+
+    app.button(key="finish").click()  # 이웃을 더 확인하지 않고 결과를 본다
+    app.run()
     shown = texts(app)
     assert f"**{agent.PAGE}**" in shown
     for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "**출처**", "- kim-2020-test", "**웹에서 찾아보기**", "인스타그램 #garam"):
@@ -109,9 +114,17 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
 
     app.button(key="yes").click()
     app.run()
-    assert said(app) == ["assistant", "user", "assistant", "user", "assistant", "user"]
+    assert said(app) == ["assistant", "user", "assistant", "user", "assistant", "user", "assistant"]
     assert [item.value for item in app.text][-1] == "맞다"
+    assert [item.label for item in app.expander][-1] == "왜 이 질문인지"
+    # 이웃의 이름은 아직 말하지 않았으므로 이유에서 가린다
+    assert "'가람'이 맞다고 했으므로, 지도에서 이웃인 분야가 다른 어떤 취향도 끌리는지 확인한다." in texts(app)
+
+    app.button(key="finish").click()
+    app.run()
+    assert said(app)[-2:] == ["assistant", "user"] and [item.value for item in app.text][-1] == "지금 결과 보기"
     assert [item.label for item in app.expander] == ["나눈 대화", "에이전트의 결정 기록"]
+    assert "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다." in texts(app)
 
 
 def test_reasons_hide_names_not_said_yet(app):
@@ -149,6 +162,18 @@ def test_screen_says_so_when_it_asks_a_name_with_low_confidence(app):
     app.button(key="no").click()
     app.run()
     assert app.chat_input and not app.button  # 아니라고 하면 다시 묻는다
+
+
+def test_a_neighbor_asked_and_refused_is_not_on_the_page(app):
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    answer(app, "많이 끌린다")
+    app.button(key="yes").click()
+    app.run()
+    answer(app, "이건 별로다")  # 이웃 나래를 직접 묻는 질문에 아니라고 답한다
+    shown = texts(app)
+    assert f"**{agent.PAGE}**" in shown and "## 가람 (Garam)" in shown
+    assert "- 기준을 넘는 이웃이 없습니다." in shown and "- 나래 (영화" not in shown
+    assert not app.chat_input
 
 
 def test_no_goes_back_to_asking(app):

@@ -3,7 +3,8 @@
 사용자의 답을 Jev에 넘겨 취향마다 가까운 정도를 확률로 받고, 이를 쌓아 가중치로 쓴다.
 가중치와 지도(노트의 이웃 취향)를 보고 세 가지를 스스로 정한다.
 
-  다음 질문        가중치가 높은 취향과 그 이웃을 확인할지, 아직 살피지 않은 먼 영역을 볼지
+  다음 질문        가중치가 높은 취향을 확인할지, 아직 살피지 않은 먼 영역을 볼지,
+                  맞다고 한 이름의 이웃을 확인할지
   이름을 말할 시점  기준값을 넘은 취향이 있으면 이름을 말하고, 없으면 계속 묻는다.
                   더 물을 수 없는 취향은 낮은 기준값을 넘으면 확신이 낮다고 밝히고 이름을 묻는다
   화면 단계        탐색 → 좁히기 → 내 취향 페이지
@@ -41,6 +42,7 @@ class Action:
     question: Question | None = None
     name: str | None = None
     weak: bool = False  # 이름을 말하는 기준에는 못 미쳐, 확신이 낮다고 밝히고 묻는 이름
+    follows: str | None = None  # 맞다고 한 이름의 이웃을 확인하는 질문이면, 그 이름
 
 
 @dataclass
@@ -111,6 +113,7 @@ class Agent:
         ranked = sorted((name for name in self.names if name not in session.named), key=lambda name: -weights[name])
         asked = {turn.question.id for turn in session.turns}
         left = [question for question in self.bank if question.id not in asked and question.taste not in session.named]
+        check = self._near_to_check(session, weights, left) if self.strategy == AGENT else None
 
         can_name = bool(ranked) and len(session.named) < config.MAX_NAMES
         if can_name and weights[ranked[0]] >= config.NAME_WEIGHT:
@@ -130,11 +133,15 @@ class Agent:
             action = Action(FINISH, f"질문 {config.MAX_QUESTIONS}개를 다 썼으므로 끝낸다.")
         elif not left:
             action = Action(FINISH, "남은 질문이 없어 끝낸다.")
-        elif session.confirmed and (not ranked or weights[ranked[0]] < config.NARROW_WEIGHT):
-            action = Action(FINISH, f"맞다고 한 이름이 있고, 남은 취향 중 가중치가 {config.NARROW_WEIGHT}을 넘는 것이 없어 끝낸다.")
+        elif session.confirmed and (not ranked or weights[ranked[0]] < config.NARROW_WEIGHT) and not check:
+            action = Action(FINISH, f"맞다고 한 이름이 있고, 남은 취향 중 가중치가 {config.NARROW_WEIGHT}을 넘는 것도 더 확인할 이웃도 없어 끝낸다.")
         else:
-            question, reason = self._choose(session, weights, ranked, left)
-            action = Action(ASK, reason, question=question)
+            choice = self._choose(session, weights, ranked, left, check)
+            if choice is None:
+                action = Action(FINISH, "맞다고 한 이름이 있고, 가중치가 높은 취향과 그 이웃은 더 물을 것이 없어 끝낸다.")
+            else:
+                question, reason, follows = choice
+                action = Action(ASK, reason, question=question, follows=follows)
 
         if action.kind == FINISH:
             session.done = True
@@ -149,44 +156,78 @@ class Agent:
             return "살피는 질문을 다 해서"
         return ""
 
-    def _choose(self, session: Session, weights: dict[str, float], ranked: list[str], left: list[Question]) -> tuple[Question, str]:
+    def stop(self, session: Session) -> Action:
+        """사용자가 더 묻지 말고 결과를 보여 달라고 할 때 끝낸다."""
+        action = Action(FINISH, "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다.")
+        session.done = True
+        self._record(session, FINISH, "", action.reason)
+        return action
+
+    def _near_to_check(self, session: Session, weights: dict[str, float], left: list[Question]) -> tuple[str, str] | None:
+        """맞다고 한 이름의 지도 이웃 가운데 아직 직접 묻지 않은 것. (이웃, 맞다고 한 이름)을 준다.
+
+        가중치가 높은 것을 먼저, 같으면 분야가 다른 것을 먼저 고른다.
+        """
+        probed = {turn.question.taste for turn in session.turns}
+        ready = {question.taste for question in left}
+        found = [
+            (near, name)
+            for name in session.confirmed
+            for near in self.neighbors(name)
+            if near not in session.named and near not in probed and near in ready
+        ]
+        if not found:
+            return None
+        return max(found, key=lambda pair: (weights[pair[0]], self.tastes[pair[0]].field != self.tastes[pair[1]].field))
+
+    def _choose(
+        self, session: Session, weights: dict[str, float], ranked: list[str], left: list[Question], check: tuple[str, str] | None
+    ) -> tuple[Question, str, str | None] | None:
+        """다음 질문을 고른다. (질문, 이유, 이웃 확인이면 맞다고 한 이름)을 준다. 물을 것이 없으면 None."""
         if self.strategy == RANDOM:
-            return self.rng.choice(left), "비교용: 남은 질문 중 하나를 무작위로 고른다."
+            return self.rng.choice(left), "비교용: 남은 질문 중 하나를 무작위로 고른다.", None
         first = next((question for question in left if question.taste is None), None)
         if first and not session.turns:
-            return first, "아직 아는 것이 없어, 모든 취향을 한 번에 살필 수 있는 여는 질문을 한다."
+            return first, "아직 아는 것이 없어, 모든 취향을 한 번에 살필 수 있는 여는 질문을 한다.", None
         probes: dict[str, Question] = {}  # 취향마다 아직 하지 않은 첫 질문
         for question in left:
             if question.taste and question.taste not in probes:
                 probes[question.taste] = question
         candidates = [name for name in ranked if name in probes]
         if not candidates:
-            return first, "취향을 살피는 질문이 남지 않아 여는 질문을 한다."
+            return first, "취향을 살피는 질문이 남지 않아 여는 질문을 한다.", None
         probed = [turn.question.taste for turn in session.turns if turn.question.taste]
 
         top = ranked[0]
         if weights[top] >= config.NARROW_WEIGHT:
             if top in probes:
                 how = "다른 특징으로 한 번 더 확인한다." if top in probed else "직접 확인한다."
-                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f})을 {how}"
+                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f})을 {how}", None
             near = [name for name in self.neighbors(top) if name in probes and name not in session.named]
             if near:
                 name = max(near, key=lambda item: weights[item])
-                return probes[name], f"'{top}'은 이미 물었으므로, 지도에서 이웃인 '{name}'을 확인한다."
+                return probes[name], f"'{top}'은 이미 물었으므로, 지도에서 이웃인 '{name}'을 확인한다.", None
+
+        if check:
+            name, of = check
+            other = " 분야가 다른" if self.tastes[name].field != self.tastes[of].field else ""
+            return probes[name], f"'{of}'이 맞다고 했으므로, 지도에서 이웃인{other} '{name}'도 끌리는지 확인한다.", of
+        if session.confirmed:
+            return None  # 맞다고 한 이름이 있으면 먼 영역은 더 살피지 않는다
 
         covered = set(probed) | {other for name in probed for other in self.neighbors(name)}
         far = [name for name in candidates if name not in covered]
         if far:
             name = far[0]
-            return probes[name], f"기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다."
+            return probes[name], f"기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다.", None
         name = candidates[0]
-        return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다."
+        return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다.", None
 
     def observe(self, session: Session, question: Question, answer: str) -> dict[str, float]:
         """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다.
 
         여는 질문의 답은 가중치를 올리기만 한다. 자유롭게 적은 글에 어떤 취향이 나오지 않았다고 해서
-        그 취향이 아니라고 볼 수는 없기 때문이다.
+        그 취향이 아니라고 볼 수는 없기 때문이다. 한 취향을 묻는 질문에서 그 이웃에 대한 답도 같은 까닭으로 올리기만 한다.
         """
         if question.taste is None:
             targets = self.names
@@ -205,7 +246,8 @@ class Agent:
             p = float(result.answers[name].value)
             seen[name] = p
             change = logit(min(max(p, low), high))
-            session.evidence[name] += max(change, 0.0) if question.taste is None else change
+            asked_directly = name == question.taste  # 이 질문이 바로 이 취향을 물었는지
+            session.evidence[name] += change if asked_directly else max(change, 0.0)
         session.turns.append(Turn(question, answer, seen))
         best = max(seen, key=seen.get)
         self._record(session, trace.ANSWER, question.id, f"Jev가 취향 {len(seen)}개의 확률을 줌. 가장 높은 것은 '{best}'({seen[best]:.2f}).")

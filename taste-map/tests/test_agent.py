@@ -99,10 +99,14 @@ def test_weights_cross_the_lines_and_the_stage_follows():
     third = bot.next(session)
     assert third.kind == agent.NAME and third.name == "가람"
     bot.judge(session, "가람", True)
+    near = bot.next(session)  # 맞다고 한 이름의 이웃을 확인한다
+    assert near.kind == agent.ASK and near.question.taste == "나래" and near.follows == "가람"
+    assert "맞다고 했으므로" in near.reason and bot.stage(session) == agent.NARROW
+    bot.observe(session, near.question, "별로")
     last = bot.next(session)
     assert last.kind == agent.FINISH
     assert bot.stage(session) == agent.PAGE
-    assert session.confirmed == ["가람"] and len(session.turns) == 2
+    assert session.confirmed == ["가람"] and len(session.turns) == 3
 
 
 def test_one_answer_is_not_enough_to_say_a_name():
@@ -191,6 +195,59 @@ def test_checks_a_neighbor_on_the_map_when_the_top_taste_was_already_asked():
     assert config.NARROW_WEIGHT <= bot.weights(session)["가람"] < config.NAME_WEIGHT
     action = bot.next(session)
     assert action.kind == agent.ASK and action.question.taste == "나래" and "이웃" in action.reason
+
+
+def test_an_answer_about_one_taste_does_not_lower_its_neighbors():
+    """가람을 묻는 질문의 답으로는 이웃 나래를 깎지 않는다. 나래를 직접 물은 답은 깎는다."""
+    bot, _ = make(lambda state, name: 0.9 if name == "가람" else 0.05)
+    session = bot.start()
+    seen = bot.observe(session, questions.probe(TASTES[0]), "많이 끌린다")
+    assert seen["나래"] == 0.05 and bot.weights(session)["나래"] == pytest.approx(config.PRIOR_WEIGHT)
+    assert bot.weights(session)["가람"] > config.PRIOR_WEIGHT
+    bot.observe(session, questions.probe(TASTES[1]), "끌리지 않는다")
+    assert bot.weights(session)["나래"] < config.PRIOR_WEIGHT
+
+
+def test_a_liked_neighbor_is_named_too_and_the_chain_stops_at_the_limits():
+    """맞다고 한 이름의 이웃도 끌린다고 하면 한 번 더 확인한 뒤 그 이름도 말한다."""
+    # 가람은 늘 높게, 나래는 나래를 직접 묻는 질문에서만 높게 답한다
+    bot, _ = make(lambda state, name: 0.9 if name == "가람" or (name == "나래" and "나의" in state["question"]) else 0.5)
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "가람 같은 것이 좋다")
+    bot.observe(session, bot.next(session).question, "많이 끌린다")
+    assert bot.next(session).name == "가람"
+    bot.judge(session, "가람", True)
+    near = bot.next(session)
+    assert near.question.taste == "나래" and near.follows == "가람"
+    bot.observe(session, near.question, "이것도 끌린다")
+    assert bot.weights(session)["나래"] >= config.NEIGHBOR_WEIGHT  # 한 번 끌린다고 하면 내 취향 페이지의 이웃으로 나온다
+    again = bot.next(session)
+    assert again.kind == agent.ASK and again.question.taste == "나래" and "한 번 더" in again.reason
+    bot.observe(session, again.question, "많이 끌린다")
+    assert bot.next(session).name == "나래"
+    bot.judge(session, "나래", True)
+    assert bot.next(session).kind == agent.FINISH
+    assert session.confirmed == ["가람", "나래"] and len(session.turns) <= config.MAX_QUESTIONS
+
+
+def test_the_user_can_stop_and_see_the_result():
+    bot, _ = make(likes("가람"))
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "가람 같은 것이 좋다")
+    bot.observe(session, bot.next(session).question, "많이 끌린다")
+    bot.judge(session, bot.next(session).name, True)
+    action = bot.stop(session)
+    assert action.kind == agent.FINISH and bot.stage(session) == agent.PAGE
+    assert "결과를 보겠다고" in session.records[-1].reason
+
+
+def test_random_asking_does_not_check_neighbors():
+    bot, _ = make(likes("가람", 0.95), agent.RANDOM, random.Random(3))
+    session = bot.start()
+    session.evidence["가람"] = agent.logit(0.9)
+    assert bot.next(session).name == "가람"
+    bot.judge(session, "가람", True)
+    assert bot.next(session).kind == agent.FINISH
 
 
 def test_explores_an_area_not_covered_yet_when_nothing_stands_out():

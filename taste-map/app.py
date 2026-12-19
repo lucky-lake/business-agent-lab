@@ -57,7 +57,10 @@ def say(role: str, text: str, **more) -> None:
 def message(bot: agent.Agent, action: agent.Action) -> str:
     """에이전트가 고른 행동을 대화에 적을 글로 바꾼다."""
     if action.kind == agent.ASK:
-        return action.question.text.replace("\n", "  \n")
+        text = action.question.text.replace("\n", "  \n")
+        if action.follows:  # 맞다고 한 이름의 이웃을 확인하는 질문
+            return f"**{action.follows}**의 이웃 취향도 끌리는지 확인해 볼게요. 그만 보려면 아래의 '지금 결과 보기'를 누르세요.\n\n{text}"
+        return text
     taste = bot.tastes[action.name]
     lead = "더 물어볼 것이 남지 않았습니다. 확신은 낮지만, 혹시 이 취향인가요?" if action.weak else "혹시 이 취향인가요?"
     return f"{lead}\n\n**{taste.name} ({taste.name_en})**\n\n{taste.summary}"
@@ -123,6 +126,14 @@ def judge_name(bot: agent.Agent, session: agent.Session, action: agent.Action) -
         bot.judge(session, action.name, picked)
         say("user", "맞다" if picked else "아니다")
         st.session_state.action = None
+        st.rerun()
+
+
+def offer_stop(bot: agent.Agent, session: agent.Session) -> None:
+    """맞다고 한 이름이 있으면, 더 묻지 않고 바로 결과를 볼 수 있게 한다."""
+    if session.confirmed and st.button("지금 결과 보기", key="finish"):
+        say("user", "지금 결과 보기")
+        st.session_state.action = bot.stop(session)
         st.rerun()
 
 
@@ -216,6 +227,7 @@ def main() -> None:
         return
     show_chat(bot, session, action, live=True)
     if action.kind == agent.ASK:
+        offer_stop(bot, session)
         take_answer(bot, session, action)
 
 
