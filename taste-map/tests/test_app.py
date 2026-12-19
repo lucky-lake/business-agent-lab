@@ -125,7 +125,8 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     spec = map_spec(app)
     nodes = {node["name"]: node for node in spec["layer"][2]["data"]["values"]}
     assert (nodes["가람"]["kind"], nodes["나래"]["kind"], nodes["다솜"]["kind"]) == (mapview.MINE, mapview.NEAR, mapview.REST)
-    assert [node["label"] for node in spec["layer"][4]["data"]["values"]] == ["가람", "나래"]
+    assert [node["label"] for node in spec["layer"][6]["data"]["values"]] == ["가람", "나래"]
+    assert [node["order"] for node in spec["layer"][4]["data"]["values"]] == ["1"]
     assert [point["name"] for point in spec["layer"][1]["data"]["values"]] == ["가람"]  # 살핀 순서. 답하지 않은 질문은 세지 않는다
     assert nodes["가람"]["order"] == "1" and nodes["나래"]["order"] == ""
     assert [item["field"] for item in spec["layer"][-1]["encoding"]["tooltip"]] == ["title", "field", "summary", "note"]

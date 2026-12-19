@@ -195,7 +195,10 @@ def guide(card: dict) -> str:
 
 
 def map_spec(data: dict) -> dict:
-    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 이름(테두리와 글자), 순서, 마우스를 올리는 자리를 겹친다."""
+    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 순서, 이름, 마우스를 올리는 자리를 겹친다.
+
+    이름과 순서는 바탕색 테두리와 글자, 두 겹으로 그린다.
+    """
     kinds = list(MAP_COLORS)
     scale = {"domain": [-0.14, 1.14]}  # 가장자리의 점과 이름이 잘리지 않게 둘레를 비운다
     at = {
@@ -203,8 +206,16 @@ def map_spec(data: dict) -> dict:
         "y": {"field": "y", "type": "quantitative", "axis": None, "scale": scale},
     }
     nodes = data["nodes"]
+    named = [node for node in nodes if node["label"]]
+    asked = [node for node in nodes if node["order"]]
+    # 이름이 그림 밖으로 나갈 때만 안쪽으로 붙인다(좁은 화면의 양쪽 끝 점). 글자 하나의 폭을 13픽셀로 어림한다
+    half = "6.5 * length(datum.label)"
+    edge = f"scale('x', datum.x) + {half} > width ? 'right' : scale('x', datum.x) - {half} < 0 ? 'left' : 'center'"
+    name_mark = {"type": "text", "dy": -20, "fontSize": 13, "fontWeight": "bold", "align": {"expr": edge}}
+    order_mark = {"type": "text", "dx": 15, "dy": 13, "align": "left", "fontSize": 11}
+    halo = {"color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5}  # 글자 뒤에 까는 바탕색 테두리. 선이나 점과 겹쳐도 읽힌다
     return {
-        "height": 420,
+        "height": 440,
         "background": "transparent",
         "config": {"view": {"stroke": None}, "font": MAP_FONT},
         "layer": [
@@ -227,7 +238,8 @@ def map_spec(data: dict) -> dict:
                         "field": "kind",
                         "type": "nominal",
                         "scale": {"domain": kinds, "range": [MAP_COLORS[kind] for kind in kinds]},
-                        "legend": {"title": None, "orient": "bottom", "direction": "horizontal", "labelColor": MAP_INK, "labelFontSize": 12},
+                        # 범례는 두 줄로 나눠, 좁은 화면에서도 잘리지 않게 한다
+                        "legend": {"title": None, "orient": "bottom", "columns": 2, "labelColor": MAP_INK, "labelFontSize": 12},
                     },
                     "size": {
                         "field": "kind",
@@ -237,22 +249,11 @@ def map_spec(data: dict) -> dict:
                     },
                 },
             },
-            {
-                # 이름 뒤에 바탕색 테두리를 깔아, 선이나 다른 점과 겹쳐도 읽히게 한다
-                "data": {"values": [node for node in nodes if node["label"]]},
-                "mark": {"type": "text", "dy": -20, "fontSize": 13, "fontWeight": "bold", "color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5},
-                "encoding": {**at, "text": {"field": "label", "type": "nominal"}},
-            },
-            {
-                "data": {"values": [node for node in nodes if node["label"]]},
-                "mark": {"type": "text", "dy": -20, "color": MAP_INK, "fontSize": 13, "fontWeight": "bold"},
-                "encoding": {**at, "text": {"field": "label", "type": "nominal"}},
-            },
-            {
-                "data": {"values": [node for node in nodes if node["order"]]},
-                "mark": {"type": "text", "dx": 15, "dy": 13, "align": "left", "color": MAP_INK_SOFT, "fontSize": 11},
-                "encoding": {**at, "text": {"field": "order", "type": "nominal"}},
-            },
+            # 순서를 먼저, 이름을 나중에 그린다. 둘이 겹치면 이름이 보인다
+            {"data": {"values": asked}, "mark": {**order_mark, **halo}, "encoding": {**at, "text": {"field": "order", "type": "nominal"}}},
+            {"data": {"values": asked}, "mark": {**order_mark, "color": MAP_INK}, "encoding": {**at, "text": {"field": "order", "type": "nominal"}}},
+            {"data": {"values": named}, "mark": {**name_mark, **halo}, "encoding": {**at, "text": {"field": "label", "type": "nominal"}}},
+            {"data": {"values": named}, "mark": {**name_mark, "color": MAP_INK}, "encoding": {**at, "text": {"field": "label", "type": "nominal"}}},
             {
                 # 마우스를 올리는 자리는 점보다 넓게 잡는다. 보이지 않는 원이 설명을 띄운다
                 "data": {"values": nodes},
