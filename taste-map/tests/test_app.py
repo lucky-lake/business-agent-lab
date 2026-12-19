@@ -25,7 +25,11 @@ TASTES = [
         neighbors=["나래"],
         more=["더 볼 것"],
         sources=["kim-2020-test"],
-        cites={"가람의 뿌리": [("kim-2020-test", "3쪽")], "빨강 빛의 첫 특징": [("kim-2020-test", "초록"), ("lee-2021-test", "")]},
+        cites={
+            "가람의 뿌리": [("kim-2020-test", "8~9쪽")],
+            "빨강 빛의 첫 특징": [("kim-2020-test", "초록"), ("lee-2021-test", "")],
+            "빨강 빛의 둘째 특징": [("kim-2020-test", "6~7쪽")],
+        },
     ),
     Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"], neighbors=["가람"]),
     Taste("다솜", name_en="Dasom", field="사진", summary="다솜 설명", features=["노랑 빛의 특징"]),
@@ -104,7 +108,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     # 근거는 문장에 붙이지 않고, 접어 둔 '참고한 자료'에 출처와 참고한 곳만 보여준다
     assert "**특징**" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown
     assert "참고한 자료" in [item.label for item in app.expander]
-    assert "참고한 곳: 초록 · 3쪽" in shown
+    assert "참고한 곳: 초록 · 6\\~7쪽 · 8\\~9쪽" in shown  # 물결표는 취소선으로 읽히지 않게 막는다
     assert "이 앱이 확인한 내용이 아닙니다" in shown
     assert not app.chat_input  # 끝난 뒤에는 더 묻지 않는다
 

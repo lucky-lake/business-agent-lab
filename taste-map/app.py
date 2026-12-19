@@ -201,7 +201,8 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
                 st.markdown(f"- {source['text']}{link}")
                 used = card["places"].get(source["name"])
                 if used:
-                    st.caption("참고한 곳: " + " · ".join(used))
+                    # 물결표 둘 사이의 글은 취소선으로 읽히므로 글자 그대로 보이게 한다(6~7쪽 · 8~9쪽)
+                    st.caption("참고한 곳: " + " · ".join(used).replace("~", "\\~"))
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
