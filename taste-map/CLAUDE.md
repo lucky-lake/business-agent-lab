@@ -75,6 +75,7 @@ Jev
   - 테스트: `python -m pytest`
   - 합격 기준 1 세기: `python tools/check_sources.py`
   - 출처 자동 확인: `python tools/check_sources.py --verify` (결과를 출처 노트에 적은 뒤 센다)
+  - Jev 반복 확인: `python tools/check_jev_consistency.py` (Jev를 실제로 부른다. 결과는 `data/results/jev_consistency.json`)
 
 ## 작업 방식
 
