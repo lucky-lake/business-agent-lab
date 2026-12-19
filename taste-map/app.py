@@ -1,4 +1,4 @@
-"""취향지도 웹 앱. 좋아하는 것을 적으면 에이전트가 질문을 골라 취향의 이름을 찾아준다.
+"""What's My Taste: 취향지도 프로젝트의 웹 앱. 좋아하는 것을 적으면 에이전트가 질문을 골라 취향의 이름을 찾아준다.
 
 taste-map 폴더에서 실행한다.
 
@@ -19,12 +19,13 @@ import streamlit as st
 
 from tastemap import agent, config, guard, jev, page, trace, vault
 
+APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
 WHY = {agent.ASK: "왜 이 질문인지", agent.NAME: "왜 이 이름인지"}
 STYLE = Path(__file__).resolve().parent / "assets" / "terminal.css"  # 맥의 터미널 창 느낌을 내는 스타일
 TITLE_BAR = (
     '<div class="tm-titlebar"><span class="tm-dot tm-red"></span><span class="tm-dot tm-yellow"></span>'
-    '<span class="tm-dot tm-green"></span><span class="tm-title">taste-map — 취향지도</span></div>'
+    '<span class="tm-dot tm-green"></span><span class="tm-title">whats-my-taste — 취향의 이름 찾기</span></div>'
 )
 NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter를 거침)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
 
@@ -198,9 +199,9 @@ def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) 
 
 
 def main() -> None:
-    st.set_page_config(page_title="취향지도")
+    st.set_page_config(page_title=APP_NAME)
     show_frame()
-    st.title("취향지도")
+    st.title(APP_NAME)
     st.caption("좋아하는 것은 분명한데 뭐라고 부르는지 모를 때, 그 취향의 이름을 찾아줍니다.")
     if not key_ready():
         st.error("OpenRouter 키가 없어 질문을 시작할 수 없습니다. 저장소 루트의 .env에 키를 적은 뒤 다시 실행해 주세요.")
