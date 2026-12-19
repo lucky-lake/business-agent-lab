@@ -7,3 +7,7 @@
 MIN_NOTES = 15  # 취향 노트 수
 MIN_SOURCES = 2  # 노트 하나에 필요한 확인된 출처 수
 MIN_ACADEMIC = 1  # 그중 논문이나 학술서 수
+
+# Jev
+# 모델 이름은 여기 한 곳에만 둔다. 같은 방식으로 부르는 다른 모델로 바꾸려면 이 줄만 고친다.
+JEV_MODEL = "perplexity/pplx-decider-v1.3:free"
