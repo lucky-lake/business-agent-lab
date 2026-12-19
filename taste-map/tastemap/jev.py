@@ -276,7 +276,15 @@ class Jev:
     calls는 이 객체가 Jev를 실제로 부른 횟수다.
     """
 
-    def __init__(self, mode: str = LIVE, cache_file: Path | None = None, transport: Transport | None = None, model: str | None = None):
+    def __init__(
+        self,
+        mode: str = LIVE,
+        cache_file: Path | None = None,
+        transport: Transport | None = None,
+        model: str | None = None,
+        pause: float = 0.0,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
         if mode not in (LIVE, RECORD, REPLAY):
             raise ValueError(f"알 수 없는 방식입니다: {mode}")
         if mode == LIVE and cache_file is not None:
@@ -287,6 +295,7 @@ class Jev:
         self.model = model or config.JEV_MODEL
         self.transport = transport
         self.cache_file = None if cache_file is None else Path(cache_file)
+        self.pause, self._sleep = pause, sleep  # 실제로 이어서 부를 때 사이에 쉬는 시간(초)
         self.calls = 0
         self._known = {} if self.cache_file is None else load_cache(self.cache_file)
 
@@ -297,6 +306,8 @@ class Jev:
             return to_result(request, self._known[key], 0.0)
         if self.mode == REPLAY:
             raise JevError(f"저장본에 없는 질문입니다 ({self.cache_file.name}): {', '.join(questions)}")
+        if self.calls and self.pause:
+            self._sleep(self.pause)
         response, seconds = call(request, self.transport)
         self.calls += 1
         result = to_result(request, response, seconds)  # 읽을 수 없는 답은 여기서 오류가 나고 저장되지 않는다

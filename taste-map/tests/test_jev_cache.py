@@ -125,3 +125,13 @@ def test_broken_cache_line_is_an_error(tmp_path):
     path.write_text('{"key": "a", "response": {}}\n{잘린 줄\n', encoding="utf-8")
     with pytest.raises(jev.JevError):
         jev.Jev(jev.REPLAY, path)
+
+
+def test_pause_comes_only_between_real_calls():
+    naps = []
+    asker = jev.Jev(transport=Counter(), pause=3.0, sleep=naps.append)
+    asker.ask(STATE, QUESTIONS)
+    asker.ask(STATE, QUESTIONS)  # 기억한 답이라 부르지 않는다
+    assert naps == []
+    asker.ask({"user_text": "다른 글"}, QUESTIONS)
+    assert naps == [3.0]

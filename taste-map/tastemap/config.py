@@ -18,3 +18,12 @@ JEV_PAUSE = 3.0  # 실제로 이어서 부를 때 사이에 쉬는 시간(초)
 # Jev 반복 확인: 같은 질문을 여러 번 물어 답이 같은지 본다
 JEV_REPEATS = 3  # 같은 질문을 묻는 횟수
 JEV_SPREAD_LIMIT = 0.05  # 같은 항목의 확률이 이만큼 안에서만 달라지면 같은 답으로 본다
+
+# 합격 기준 2: Jev 유사도 검증
+SIMILARITY_PAIRS = 30  # 내가 먼저 단계를 매기는 취향 쌍 수
+SIMILARITY_AGREEMENT = 0.7  # 내가 매긴 단계와 Jev의 단계가 같아야 하는 비율
+SIMILARITY_BATCH = 15  # 한 요청에 담는 쌍 수
+
+# 노트 연결(이웃 취향)
+LINK_SCORE = 1.5  # 유사도 위치(0~2)가 이 값 이상이면 이웃으로 잇는다
+MAX_NEIGHBORS = 4  # 노트 하나에 적는 이웃 수의 상한
