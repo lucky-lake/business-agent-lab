@@ -5,6 +5,11 @@ from pathlib import Path
 from tastemap import agent, config, jev, links, mapview, page, pictures, questions
 from tastemap.vault import Taste
 
+def asked(lines):
+    """노트의 문장마다 그 아래에 적어 둔 묻는 말(시험용)."""
+    return {line: f"{line}에 끌리나요?" for line in lines}
+
+
 TASTES = [
     Taste(
         "가람",
@@ -12,6 +17,7 @@ TASTES = [
         field="음악",
         summary="가람 설명",
         features=["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"],
+        asks=asked(["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"]),
         roots=["가람의 뿌리 하나", "가람의 뿌리 둘"],
         examples=["첫째 예", "둘째 예", "셋째 예", "넷째 예"],
         neighbors=["나래", "다솜", "라온"],
@@ -22,9 +28,9 @@ TASTES = [
             "가람의 뿌리 하나": [("kim-2020-test", "3쪽")],
         },
     ),
-    Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"]),
-    Taste("다솜", name_en="Dasom", field="음악", summary="다솜 설명", features=["노랑 빛의 특징"]),
-    Taste("라온", name_en="Raon", field="사진", summary="라온 설명", features=["초록 빛의 특징"]),
+    Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"], asks={"파랑 빛의 특징": "파랑 빛의 특징에 끌리나요?"}),
+    Taste("다솜", name_en="Dasom", field="음악", summary="다솜 설명", features=["노랑 빛의 특징"], asks={"노랑 빛의 특징": "노랑 빛의 특징에 끌리나요?"}),
+    Taste("라온", name_en="Raon", field="사진", summary="라온 설명", features=["초록 빛의 특징"], asks={"초록 빛의 특징": "초록 빛의 특징에 끌리나요?"}),
 ]
 SOURCE = """---
 title: "Red Light: A Study"
@@ -102,7 +108,7 @@ def test_page_tells_which_answer_the_name_was_read_from(tmp_path):
     # 올린 크기가 같으면 이 취향을 바로 물은 질문의 답을 고르고, 그 질문이 물은 특징을 함께 준다
     bot.observe(session, questions.probe(TASTES[0]), "이런 빨강에 끌린다")
     read = page.build(bot, session, tmp_path)["cards"][0]["read"]
-    assert read == {"answer": "이런 빨강에 끌린다", "asked": "가람", "features": ["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"], "less": []}
+    assert read == {"answer": "이런 빨강에 끌린다", "asked": "가람", "features": ["빨강 빛의 첫 특징"], "less": []}  # 질문은 요소 하나를 물었다
 
 
 def test_read_from_a_neighbor_question_or_from_no_answer(tmp_path):
@@ -116,9 +122,10 @@ def test_read_from_a_neighbor_question_or_from_no_answer(tmp_path):
     assert cards["다솜"]["read"] is None  # 확률 0.5는 가중치를 올리지 않으므로, 읽은 답이 없다
 
 
-def test_read_from_also_tells_the_side_the_user_was_less_drawn_to(tmp_path):
-    assert config.PROBE_FEATURES == 2
-    wide = Taste("마루", name_en="Maru", field="음악", summary="마루 설명", features=["첫 줄", "둘째 줄", "셋째 줄", "넷째 줄"])
+def test_read_from_also_tells_the_side_the_user_was_less_drawn_to(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "PROBE_FEATURES", 2)  # 질문 하나에 요소 둘을 물은 경우
+    lines = ["첫 줄", "둘째 줄", "셋째 줄", "넷째 줄"]
+    wide = Taste("마루", name_en="Maru", field="음악", summary="마루 설명", features=lines, asks=asked(lines))
 
     def drawn(request):
         p = 0.9 if "끌린다" in request["state"]["answer"] else 0.2

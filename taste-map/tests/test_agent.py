@@ -8,16 +8,23 @@ from tastemap import agent, config, jev, questions, trace
 from tastemap.vault import Taste
 
 
+def asked(lines):
+    """노트의 문장마다 그 아래에 적어 둔 묻는 말(시험용)."""
+    return {line: f"{line}에 끌리나요?" for line in lines}
+
+
 def taste(name, neighbors=(), group=""):
+    features = [f"{name[0]}의 첫 특징", f"{name[0]}의 둘째 특징", f"{name[0]}의 셋째 특징"]
     return Taste(
         name,
         name_en=f"{name}-en",
         field="음악",
         group=group,
         summary=f"{name} 설명",
-        features=[f"{name[0]}의 첫 특징", f"{name[0]}의 둘째 특징", f"{name[0]}의 셋째 특징"],
+        features=features,
         examples=[f"{name[0]} 작가의 작품"],
         neighbors=list(neighbors),
+        asks=asked(features[:2]),  # 셋째 특징과 대표 예에는 묻는 말을 적지 않았다
     )
 
 
@@ -45,25 +52,34 @@ def likes(target, p=0.9):
     return lambda state, name: p if name == target else 0.5
 
 
-def test_probe_question_hides_the_name_and_uses_features():
+def test_probe_question_hides_the_name_and_asks_one_written_line():
     question = questions.probe(TASTES[0])
     assert question.id == "probe:가람:1" and question.taste == "가람"
-    assert "가람" not in question.text and "가의 첫 특징" in question.text and "가의 둘째 특징" in question.text
-    assert "가의 셋째 특징" not in question.text
-    assert "예: 가 작가의 작품" in question.text
+    assert question.text == "가의 첫 특징에 끌리나요?"  # 노트의 문장을 그대로 내보이지 않고, 적어 둔 묻는 말 하나만 묻는다
     second = questions.probe(TASTES[0], 1)
-    assert second.id == "probe:가람:2" and "가의 셋째 특징" in second.text and "가의 첫 특징" not in second.text
-    assert questions.probe(TASTES[0], 2) is None
-    named = Taste("펑크", name_en="Punk", features=["펑크는 빠르다.", "Punk rock은 시끄럽다."])
-    assert questions.probe(named) is None
+    assert second.id == "probe:가람:2" and second.text == "가의 둘째 특징에 끌리나요?"
+    assert questions.probe(TASTES[0], 2) is None  # 묻는 말을 적지 않은 문장은 묻지 않는다
+    named = Taste("펑크", name_en="Punk", features=["빠르다.", "시끄럽다."], asks={"빠르다.": "펑크처럼 빠른 것이 좋나요?", "시끄럽다.": "Punk rock이 좋나요?"})
+    assert questions.probe(named) is None  # 묻는 말에 이름이 드러나면 묻지 않는다
     assert [q.id for q in questions.bank(TASTES)][:4] == ["opening", "probe:가람:1", "probe:가람:2", "probe:나래:1"]
-    assert len(questions.bank(TASTES)) == 1 + 4 * config.PROBES_PER_TASTE
+    assert len(questions.bank(TASTES)) == 1 + 4 * 2
 
 
-def test_a_question_keeps_the_feature_lines_it_asks_about():
+def test_a_question_keeps_the_note_lines_it_is_based_on():
     assert questions.opening().lines == ()
-    assert questions.probe(TASTES[0]).lines == ("가의 첫 특징", "가의 둘째 특징")
-    assert questions.probe(TASTES[0], 1).lines == ("가의 셋째 특징",)
+    assert questions.probe(TASTES[0]).lines == ("가의 첫 특징",)
+    assert questions.probe(TASTES[0], 1).lines == ("가의 둘째 특징",)
+
+
+def test_examples_are_asked_after_features_up_to_the_limit(monkeypatch):
+    lines = ["첫 줄", "둘째 줄", "첫 예", "둘째 예"]
+    full = Taste("마루", features=lines[:2], examples=lines[2:], asks=dict(zip(lines, ["하나?", "둘?", "셋?", "넷?"])))
+    assert config.PROBE_FEATURES == 1 and config.PROBES_PER_TASTE == 3
+    assert [question.text for question in questions.bank([full])[1:]] == ["하나?", "둘?", "셋?"]  # 취향 하나에 세 번까지
+    assert questions.probe(full, 2).lines == ("첫 예",)  # 특징을 먼저, 대표 예를 다음에 묻는다
+    monkeypatch.setattr(config, "PROBE_FEATURES", 2)  # 질문 하나에 요소 둘을 묻게 할 수도 있다
+    assert questions.probe(full).text == "하나? 둘?" and questions.probe(full).lines == ("첫 줄", "둘째 줄")
+    assert questions.probe(full, 1).text == "셋? 넷?" and questions.probe(full, 2) is None
 
 
 def test_shift_lowers_only_the_taste_asked_directly():

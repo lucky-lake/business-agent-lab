@@ -1,6 +1,7 @@
 """에이전트가 사용자에게 하는 질문.
 
 질문은 글로만 한다. 취향 노트의 특징과 대표 예에서 만들고, 그 취향의 이름은 질문에 넣지 않는다.
+노트의 문장을 그대로 내보이지 않고, 그 문장 바로 아래에 적어 둔 묻는 말로 요소를 하나씩 묻는다.
 음악도 곡이나 아티스트의 이름으로만 묻는다.
 """
 
@@ -16,7 +17,7 @@ OPENING_TEXT = (
     "요즘 좋아하거나 자꾸 찾게 되는 것을 떠오르는 대로 적어 주세요. "
     "음악, 영화, 사진, 디자인, 공간 무엇이든 좋습니다. 왜 끌리는지도 한 줄 적어 주세요."
 )
-PROBE_LEAD = "아래와 같은 것에 끌리나요? 끌리는 정도와 이유를 편하게 적어 주세요."
+ANSWER_HINT = "끌리는 정도와 이유를 편하게 적어 주세요."  # 답을 적는 칸에 흐리게 보여주는 안내
 
 
 @dataclass(frozen=True)
@@ -24,7 +25,7 @@ class Question:
     id: str
     text: str
     taste: str | None  # 이 질문이 살피는 취향. 여는 질문은 None
-    lines: tuple[str, ...] = ()  # 이 질문이 물은 특징 문장. 여는 질문은 비어 있다
+    lines: tuple[str, ...] = ()  # 이 질문의 바탕이 된 노트 문장(특징, 대표 예). 여는 질문은 비어 있다
 
 
 def opening() -> Question:
@@ -39,20 +40,25 @@ def hides_name(taste: Taste, text: str) -> bool:
     return not any(name and name in lowered for name in names)
 
 
-def probe(taste: Taste, index: int = 0) -> Question | None:
-    """취향 하나를 살피는 index번째 질문. 질문마다 다른 특징 문장을 쓴다.
+def elements(taste: Taste) -> list[tuple[str, str]]:
+    """이 취향을 살필 때 물을 수 있는 것: (묻는 말, 그 바탕이 된 노트 문장). 특징을 먼저, 대표 예를 다음에 둔다.
 
-    이름이 드러나지 않는 특징 문장이 남아 있지 않으면 만들지 않는다.
+    묻는 말이 적히지 않은 문장은 묻지 않는다. 묻는 말에 이름이 드러나는 것도 뺀다.
     """
-    hidden = [line for line in taste.features if hides_name(taste, line)]
-    lines = hidden[index * config.PROBE_FEATURES : (index + 1) * config.PROBE_FEATURES]
-    if not lines:
+    found = [(taste.asks[line], line) for line in [*taste.features, *taste.examples] if line in taste.asks]
+    return [(ask, line) for ask, line in found if hides_name(taste, ask)]
+
+
+def probe(taste: Taste, index: int = 0) -> Question | None:
+    """취향 하나를 살피는 index번째 질문. 질문마다 다른 요소를 PROBE_FEATURES개씩 묻는다.
+
+    물을 요소가 남아 있지 않으면 만들지 않는다.
+    """
+    found = elements(taste)[index * config.PROBE_FEATURES : (index + 1) * config.PROBE_FEATURES]
+    if not found:
         return None
-    text = PROBE_LEAD + "\n" + "\n".join(f"· {line}" for line in lines)
-    examples = [item for item in taste.examples if hides_name(taste, item)]
-    if index < len(examples):
-        text += f"\n예: {examples[index]}"
-    return Question(f"probe:{taste.name}:{index + 1}", text, taste.name, tuple(lines))
+    text = " ".join(ask for ask, _ in found)
+    return Question(f"probe:{taste.name}:{index + 1}", text, taste.name, tuple(line for _, line in found))
 
 
 def bank(tastes: list[Taste]) -> list[Question]:

@@ -21,6 +21,7 @@ _ITEM_LINE = re.compile(r"^[ \t]+-[ \t]+(.*)$")
 _LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 _COMMENT = re.compile(r"%%.*?%%", re.S)
 _CITATION = re.compile(r"\s*\[\[.*$")  # 문장 끝의 출처 표기: [[출처 노트]] 쪽
+_ASK = re.compile(r"^\s*-\s*묻는 말\s*:\s*(.*)$")  # 문장 바로 아래에 적는 줄: `    - 묻는 말: …`
 _NEEDS_QUOTES = re.compile(r"""(: |\s#|^[\[\]{}#&*!|>'"%@`,\-?])""")
 
 
@@ -167,6 +168,7 @@ class Taste:
     more: list[str] = _list_field(default_factory=list)  # 더 찾아보려면
     sources: list[str] = _list_field(default_factory=list)  # 출처 노트 이름
     cites: dict[str, list[tuple[str, str]]] = _list_field(default_factory=dict)  # 문장 → [(출처 노트 이름, 그 안의 위치)]
+    asks: dict[str, str] = _list_field(default_factory=dict)  # 특징·대표 예의 문장 → 그 문장을 바탕으로 적어 둔 묻는 말
 
     @property
     def description(self) -> str:
@@ -181,9 +183,11 @@ class Taste:
 
 
 def _sentences(text: str) -> list[str]:
-    """칸의 글을 줄마다 나누고, 주석과 목록 표시와 문장 끝의 출처 표기를 뗀다."""
+    """칸의 글을 줄마다 나누고, 주석과 목록 표시와 문장 끝의 출처 표기를 뗀다. 묻는 말을 적은 줄은 문장이 아니다."""
     found = []
     for line in _COMMENT.sub("", text).split("\n"):
+        if _ASK.match(line):
+            continue
         line = _CITATION.sub("", line).strip()
         line = re.sub(r"^-\s*", "", line)
         if line:
@@ -200,7 +204,7 @@ def _cited(text: str) -> dict[str, list[tuple[str, str]]]:
     for raw in _COMMENT.sub("", text).split("\n"):
         line = re.sub(r"^-\s*", "", _CITATION.sub("", raw).strip())
         marks = list(_LINK.finditer(raw))
-        if not line or not marks:
+        if not line or not marks or _ASK.match(raw):
             continue
         cites = []
         for index, mark in enumerate(marks):
@@ -209,6 +213,22 @@ def _cited(text: str) -> dict[str, list[tuple[str, str]]]:
             if names:
                 cites.append((names[0], raw[mark.end() : end].strip().strip(",;").strip()))
         found[line] = cites
+    return found
+
+
+def _asks(text: str) -> dict[str, str]:
+    """칸의 글에서 문장 바로 아래에 적어 둔 묻는 말을 읽는다: {문장: 묻는 말}.
+
+    에이전트는 노트의 문장을 그대로 내보이지 않고 이 말로 묻는다. 한 문장에 여럿이면 첫 줄만 쓴다.
+    """
+    found: dict[str, str] = {}
+    above = ""
+    for raw in _COMMENT.sub("", text).split("\n"):
+        ask = _ASK.match(raw)
+        if not ask:
+            above = re.sub(r"^-\s*", "", _CITATION.sub("", raw).strip()) or above
+        elif above and ask.group(1).strip():
+            found.setdefault(above, ask.group(1).strip())
     return found
 
 
@@ -230,6 +250,7 @@ def read_taste(path: Path, group: str = "") -> Taste:
         more=_sentences(part("더 찾아보려면")),
         sources=links(part("출처")),
         cites=cites,
+        asks={**_asks(part("특징")), **_asks(part("대표 예"))},
     )
 
 

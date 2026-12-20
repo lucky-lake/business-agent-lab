@@ -17,7 +17,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from tastemap import agent, config, guard, jev, mapview, page, pictures, trace, vault
+from tastemap import agent, config, guard, jev, mapview, page, pictures, questions, trace, vault
 
 APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
@@ -155,7 +155,7 @@ def offer_stop(bot: agent.Agent, session: agent.Session) -> None:
 
 def take_answer(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
     st.caption(NOTICE)
-    text = st.chat_input("편하게 적어 주세요.", key="answer_text", max_chars=config.MAX_ANSWER_CHARS)
+    text = st.chat_input(questions.ANSWER_HINT, key="answer_text", max_chars=config.MAX_ANSWER_CHARS)
     if text is None:
         return
     text = guard.clean_answer(text)  # 화면의 글자 수 제한을 건너뛴 글도 여기서 잘린다

@@ -44,7 +44,7 @@ def opening_text(taste: Taste, kind: str) -> str:
             return f"요즘 이런 것을 자주 찾아요. {example}"
     if kind in ("대표 예", "특징"):
         hidden = [line for line in taste.features if questions.hides_name(taste, line)]
-        unused = hidden[config.PROBE_FEATURES :] or hidden[-1:]
+        unused = [line for line in hidden if line not in taste.asks] or hidden[-1:]  # 에이전트가 묻지 않는 특징을 먼저 쓴다
         if unused:
             return f"이런 것이 좋아요. {unused[0]}"
     return VAGUE

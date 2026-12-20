@@ -21,6 +21,7 @@ TASTES = [
         field="음악",
         summary="가람 설명",
         features=["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"],
+        asks={"빨강 빛의 첫 특징": "빨강 빛의 첫 특징에 끌리나요?"},  # 묻는 말은 첫 특징에만 적었다
         roots=["가람의 뿌리"],
         examples=["가람의 대표 예(1958~1965)"],
         neighbors=["나래"],
@@ -32,8 +33,8 @@ TASTES = [
             "빨강 빛의 둘째 특징": [("kim-2020-test", "6~7쪽")],
         },
     ),
-    Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"], neighbors=["가람"]),
-    Taste("다솜", name_en="Dasom", field="사진", summary="다솜 설명", features=["노랑 빛의 특징"]),
+    Taste("나래", name_en="Narae", field="영화", summary="나래 설명", features=["파랑 빛의 특징"], asks={"파랑 빛의 특징": "파랑 빛의 특징에 끌리나요?"}, neighbors=["가람"]),
+    Taste("다솜", name_en="Dasom", field="사진", summary="다솜 설명", features=["노랑 빛의 특징"], asks={"노랑 빛의 특징": "노랑 빛의 특징에 끌리나요?"}),
 ]
 
 

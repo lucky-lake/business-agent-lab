@@ -11,13 +11,15 @@ TOKENS = {"가람": "빨강", "나래": "파랑", "다솜": "노랑", "라온": 
 
 def taste(name, neighbors=()):
     token = TOKENS[name]
+    features = [f"{token} 빛의 첫 특징", f"{token} 빛의 둘째 특징", f"{token} 빛의 셋째 특징"]
     return Taste(
         name,
         name_en=f"{name}-en",
         summary=f"{name} 설명",
-        features=[f"{token} 빛의 첫 특징", f"{token} 빛의 둘째 특징", f"{token} 빛의 셋째 특징"],
+        features=features,
         examples=[f"{token} 화가의 그림"],
         neighbors=list(neighbors),
+        asks={line: f"{line}에 끌리나요?" for line in features[:2]},  # 셋째 특징에는 묻는 말을 적지 않았다
     )
 
 
@@ -44,7 +46,7 @@ def mind(request):
 def test_user_answers_from_the_note_without_the_name():
     by_example = simulate.User("가람", "대표 예", simulate.opening_text(TASTES[0], "대표 예"), True)
     assert by_example.opening == "요즘 이런 것을 자주 찾아요. 빨강 화가의 그림"
-    assert simulate.opening_text(TASTES[0], "특징") == "이런 것이 좋아요. 빨강 빛의 셋째 특징"
+    assert simulate.opening_text(TASTES[0], "특징") == "이런 것이 좋아요. 빨강 빛의 셋째 특징"  # 에이전트가 묻지 않는 특징
     assert simulate.opening_text(TASTES[0], "모름") == simulate.VAGUE
     assert by_example.answer(questions.opening()) == by_example.opening
     assert by_example.answer(questions.probe(TASTES[0])) == simulate.YES

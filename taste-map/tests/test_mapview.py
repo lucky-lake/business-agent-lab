@@ -6,11 +6,11 @@ from tastemap import agent, jev, mapview, questions, trace
 from tastemap.vault import Taste
 
 TASTES = [
-    Taste("가람", name_en="Garam", field="음악", group="하나", summary="가람 설명", features=["빨강 빛의 특징"], neighbors=["나래", "없는 취향"]),
-    Taste("나래", name_en="Narae", field="영화", group="하나", summary="나래 설명", features=["파랑 빛의 특징"], neighbors=["가람", "다솜"]),
-    Taste("다솜", field="사진", group="둘", summary="다솜 설명", features=["노랑 빛의 특징"], neighbors=["나래"]),
-    Taste("라온", name_en="Raon", field="사진", group="둘", summary="라온 설명", features=["초록 빛의 특징"], neighbors=["마루"]),
-    Taste("마루", name_en="Maru", field="미술", group="셋", summary="마루 설명", features=["보라 빛의 특징"], neighbors=["라온"]),
+    Taste("가람", name_en="Garam", field="음악", group="하나", summary="가람 설명", features=["빨강 빛의 특징"], asks={"빨강 빛의 특징": "빨강 빛의 특징에 끌리나요?"}, neighbors=["나래", "없는 취향"]),
+    Taste("나래", name_en="Narae", field="영화", group="하나", summary="나래 설명", features=["파랑 빛의 특징"], asks={"파랑 빛의 특징": "파랑 빛의 특징에 끌리나요?"}, neighbors=["가람", "다솜"]),
+    Taste("다솜", field="사진", group="둘", summary="다솜 설명", features=["노랑 빛의 특징"], asks={"노랑 빛의 특징": "노랑 빛의 특징에 끌리나요?"}, neighbors=["나래"]),
+    Taste("라온", name_en="Raon", field="사진", group="둘", summary="라온 설명", features=["초록 빛의 특징"], asks={"초록 빛의 특징": "초록 빛의 특징에 끌리나요?"}, neighbors=["마루"]),
+    Taste("마루", name_en="Maru", field="미술", group="셋", summary="마루 설명", features=["보라 빛의 특징"], asks={"보라 빛의 특징": "보라 빛의 특징에 끌리나요?"}, neighbors=["라온"]),
 ]
 BY_NAME = {taste.name: taste for taste in TASTES}
 

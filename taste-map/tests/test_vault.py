@@ -172,6 +172,23 @@ def test_read_taste_keeps_where_each_sentence_comes_from(tmp_path):
     assert "양식 설명" not in "".join(taste.cites)  # 주석 안의 링크는 근거로 읽지 않는다
 
 
+def test_read_taste_reads_the_question_written_under_a_sentence(tmp_path):
+    assert vault.read_taste(write(tmp_path, TASTE, "조용한 방.md")).asks == {}
+    feature = "- 가사가 거의 없다. [[kim-2019-slow-songs]] 12쪽"
+    example = "- 아나 페르난데스, 『방』(1978) [[fernandez-2020-quiet-rooms]] 9쪽"
+    text = TASTE.replace(feature, feature + "\n    - 묻는 말: 가사 없는 곡을 즐겨 듣나요?\n    - 묻는 말: 둘째 줄은 쓰지 않는다")
+    text = text.replace(example, example + "\n\t- 묻는 말: 아나 페르난데스의 『방』 같은 음반을 찾아 듣나요?")
+    taste = vault.read_taste(write(tmp_path, text, "조용한 방.md"))
+    assert taste.asks == {
+        "가사가 거의 없다.": "가사 없는 곡을 즐겨 듣나요?",
+        "아나 페르난데스, 『방』(1978)": "아나 페르난데스의 『방』 같은 음반을 찾아 듣나요?",
+    }
+    # 묻는 말은 노트의 문장이 아니다. 특징, 대표 예, Jev에 보여 주는 글, 근거에 섞이지 않는다
+    assert taste.features == ["소리가 작고 변화가 느리다.", "가사가 거의 없다."]
+    assert taste.examples == ["아나 페르난데스, 『방』(1978)"]
+    assert "묻는 말" not in taste.description and not any("묻는 말" in line for line in taste.cites)
+
+
 def test_a_place_with_a_comma_stays_whole(tmp_path):
     text = TASTE.replace("[[fernandez-2020-quiet-rooms]] 7쪽", "[[fernandez-2020-quiet-rooms]] PDF 1, 9쪽")
     taste = vault.read_taste(write(tmp_path, text, "조용한 방.md"))
