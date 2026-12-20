@@ -13,7 +13,7 @@ taste-map 폴더에서 실행한다.
 단계의 뜻은 tastemap/similarity.py의 LEVELS에 있다.
 비교가 기준을 넘으면 모든 쌍을 Jev에게 물어 연결하고, 넘지 못하면 내가 매긴 값으로 연결한다.
 넘지 못했을 때는 나머지 쌍도 내가 매겨야 모든 쌍을 따질 수 있다. 나머지 쌍 목록은 연결에만 쓰고 비교에는 쓰지 않는다.
-Jev에게 보내는 것은 취향 노트의 한 줄 설명과 특징뿐이다. 받은 답은 data/jev_cache/similarity.jsonl에 저장한다.
+Jev에게 보내는 것은 취향 노트의 설명과 특징뿐이다. 받은 답은 data/jev_cache/similarity.jsonl에 저장한다.
 """
 
 from __future__ import annotations

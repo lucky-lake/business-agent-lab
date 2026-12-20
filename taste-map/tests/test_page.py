@@ -16,7 +16,6 @@ TASTES = [
         more=["더 볼 것"],
         sources=["kim-2020-test", "없는-출처"],
         cites={
-            "가람 설명": [("kim-2020-test", "초록")],
             "빨강 빛의 첫 특징": [("lee-2021-test", "PDF 1, 9쪽"), ("없는-출처", "")],
             "가람의 뿌리 하나": [("kim-2020-test", "3쪽")],
         },
@@ -80,8 +79,8 @@ def test_page_lists_the_places_used_in_each_source(tmp_path):
     card = page.build(bot, session, tmp_path)["cards"][0]
     assert card["features"] == ["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"]
     # 출처마다 참고한 곳을 문장 순서대로 모은다. 위치가 적히지 않은 것은 뺀다
-    assert card["places"] == {"kim-2020-test": ["초록", "3쪽"], "lee-2021-test": ["PDF 1, 9쪽"]}
-    assert "초록" not in card["summary"] and all("쪽" not in line for line in card["roots"])  # 문장에는 넣지 않는다
+    assert card["places"] == {"kim-2020-test": ["3쪽"], "lee-2021-test": ["PDF 1, 9쪽"]}
+    assert all("쪽" not in line for line in card["roots"])  # 문장에는 넣지 않는다
 
 
 def test_page_tells_which_answer_the_name_was_read_from(tmp_path):

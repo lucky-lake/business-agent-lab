@@ -107,9 +107,11 @@ status: 초안
 양식 설명 [[주석 안의 링크]]
 %%
 
-## 한 줄 설명
+## 설명
 
-배경처럼 흐르는 느린 음악이다. [[fernandez-2020-quiet-rooms]] 3쪽
+%% 출처는 달지 않는다. %%
+
+배경처럼 흐르는 느린 음악이다. 아나 페르난데스의 『방』이 대표적인 예다.
 
 ## 특징
 
@@ -150,19 +152,20 @@ status: 초안
 def test_read_taste_strips_citations_and_comments(tmp_path):
     taste = vault.read_taste(write(tmp_path, TASTE, "조용한 방.md"), group="고요")
     assert (taste.name, taste.name_en, taste.field, taste.group) == ("조용한 방", "Quiet Room", "음악", "고요")
-    assert taste.summary == "배경처럼 흐르는 느린 음악이다."
+    assert taste.summary == "배경처럼 흐르는 느린 음악이다. 아나 페르난데스의 『방』이 대표적인 예다."
+    assert taste.lead == "배경처럼 흐르는 느린 음악이다."  # 좁은 자리에는 첫 문장만 쓴다
     assert taste.features == ["소리가 작고 변화가 느리다.", "가사가 거의 없다."]
     assert taste.roots == ["1970년대 실험 음악에서 나왔다.", "뒤에 전자음악과 섞였다."]
     assert taste.examples == ["아나 페르난데스, 『방』(1978)"]
     assert taste.more == ["테이프 루프"]
     assert taste.neighbors == []
     assert taste.sources == ["fernandez-2020-quiet-rooms", "kim-2019-slow-songs"]
-    assert taste.description == "배경처럼 흐르는 느린 음악이다. 소리가 작고 변화가 느리다. 가사가 거의 없다."
+    assert taste.description == "배경처럼 흐르는 느린 음악이다. 아나 페르난데스의 『방』이 대표적인 예다. 소리가 작고 변화가 느리다. 가사가 거의 없다."
 
 
 def test_read_taste_keeps_where_each_sentence_comes_from(tmp_path):
     taste = vault.read_taste(write(tmp_path, TASTE, "조용한 방.md"))
-    assert taste.cites["배경처럼 흐르는 느린 음악이다."] == [("fernandez-2020-quiet-rooms", "3쪽")]
+    assert taste.summary not in taste.cites  # 설명에는 출처를 달지 않는다
     assert taste.cites["소리가 작고 변화가 느리다."] == [("fernandez-2020-quiet-rooms", "5쪽"), ("kim-2019-slow-songs", "초록")]
     assert taste.cites["뒤에 전자음악과 섞였다."] == [("kim-2019-slow-songs", "2쪽")]
     assert taste.cites["아나 페르난데스, 『방』(1978)"] == [("fernandez-2020-quiet-rooms", "9쪽")]

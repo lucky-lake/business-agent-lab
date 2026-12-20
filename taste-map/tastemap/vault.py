@@ -150,13 +150,16 @@ def links(text: str) -> list[str]:
 
 @dataclass
 class Taste:
-    """취향 노트 하나. 문장 끝의 출처 표기는 문장에서 떼어 cites에 따로 담는다."""
+    """취향 노트 하나. 문장 끝의 출처 표기는 문장에서 떼어 cites에 따로 담는다.
+
+    설명은 특징·뿌리·대표 예의 문장을 간추린 글이라 출처 표기를 달지 않는다.
+    """
 
     name: str
     name_en: str = ""
     field: str = ""
     group: str = ""  # 이름을 고를 때 쓴 감각 묶음(data/map_names.csv)
-    summary: str = ""  # 한 줄 설명
+    summary: str = ""  # 설명(두세 문장)
     features: list[str] = _list_field(default_factory=list)
     roots: list[str] = _list_field(default_factory=list)
     examples: list[str] = _list_field(default_factory=list)
@@ -167,8 +170,14 @@ class Taste:
 
     @property
     def description(self) -> str:
-        """Jev에게 보여 줄 설명: 한 줄 설명과 특징."""
+        """Jev에게 보여 줄 글: 설명과 특징."""
         return " ".join([self.summary, *self.features]).strip()
+
+    @property
+    def lead(self) -> str:
+        """설명의 첫 문장. 지도의 말풍선처럼 자리가 좁은 곳에 쓴다."""
+        found = re.match(r".*?다\.(?=\s|$)", self.summary)
+        return found.group(0) if found else self.summary
 
 
 def _sentences(text: str) -> list[str]:
@@ -206,11 +215,8 @@ def _cited(text: str) -> dict[str, list[tuple[str, str]]]:
 def read_taste(path: Path, group: str = "") -> Taste:
     note = read_note(path)
     part = lambda title: section(note.body, title)  # noqa: E731
-    summary = " ".join(_sentences(part("한 줄 설명")))
+    summary = " ".join(_sentences(part("설명")))
     cites = {line: found for title in ("특징", "뿌리", "대표 예") for line, found in _cited(part(title)).items()}
-    summary_cites = [cite for found in _cited(part("한 줄 설명")).values() for cite in found]
-    if summary_cites:
-        cites[summary] = summary_cites
     return Taste(
         name=str(note.meta.get("name_ko") or note.name),
         name_en=str(note.meta.get("name_en", "")),

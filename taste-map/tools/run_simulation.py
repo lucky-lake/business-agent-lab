@@ -6,7 +6,7 @@ taste-map 폴더에서 실행한다.
     python tools/run_simulation.py --replay   Jev를 부르지 않고 저장된 답만 쓴다
     python tools/run_simulation.py --seed 2   가상 사용자를 새로 뽑아 돌린다. 결과는 simulation_seed2.json에 적는다
 
-Jev에게 보내는 것은 질문, 가상 사용자의 정해 둔 답, 취향 노트의 한 줄 설명과 특징이다.
+Jev에게 보내는 것은 질문, 가상 사용자의 정해 둔 답, 취향 노트의 설명과 특징이다.
 받은 답은 data/jev_cache/simulation.jsonl에 저장하고, 결과는 data/results/simulation.json에 적는다.
 중간에 멈춰도 저장된 답은 남으므로 다시 실행하면 이어서 한다.
 """

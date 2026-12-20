@@ -127,7 +127,7 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
                 "name": name,
                 "title": f"{name} ({taste.name_en})" if taste.name_en else name,
                 "field": taste.field,
-                "summary": taste.summary,
+                "summary": taste.lead,  # 말풍선은 좁아 설명의 첫 문장만 넣는다
                 "kind": kind,
                 "x": spot[name][0],
                 "y": spot[name][1],

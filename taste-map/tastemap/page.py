@@ -1,7 +1,7 @@
 """내 취향 페이지에 보여줄 내용을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
 
-사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 특징, 뿌리, 이웃 취향, 더 알아가기(대표 예, 찾아볼 말, 요즘 소식), 출처를 담는다.
-출처마다, 한 줄 설명·특징·뿌리의 문장이 그 자료의 어디를 참고했는지(노트에 적힌 위치)를 함께 담는다.
+사용자가 맞다고 한 이름마다 이름, 설명, 특징, 뿌리, 이웃 취향, 더 알아가기(대표 예, 찾아볼 말, 요즘 소식), 출처를 담는다.
+출처마다, 특징·뿌리의 문장이 그 자료의 어디를 참고했는지(노트에 적힌 위치)를 함께 담는다.
 이름마다, 사용자의 답 가운데 어느 답에서 그 이름을 읽었는지도 담는다. 답은 화면에 보여줄 뿐 파일에 남기지 않는다.
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
@@ -30,9 +30,9 @@ def source_info(name: str, vault_dir: Path = vault.VAULT) -> dict:
 
 
 def places(taste: vault.Taste) -> dict[str, list[str]]:
-    """출처마다 참고한 곳. 페이지에 보이는 문장(한 줄 설명, 특징, 뿌리)에 적힌 위치를 나온 순서대로 모은다."""
+    """출처마다 참고한 곳. 페이지에 보이는 문장(특징, 뿌리)에 적힌 위치를 나온 순서대로 모은다."""
     found: dict[str, list[str]] = {}
-    for line in [taste.summary, *taste.features, *taste.roots]:
+    for line in [*taste.features, *taste.roots]:
         for source, where in taste.cites.get(line, []):
             if where and where not in found.setdefault(source, []):
                 found[source].append(where)
