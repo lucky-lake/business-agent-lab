@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "model": "perplexity/pplx-decider-v1.3:free",
   "note": "참고용이다. 기준 2의 결과는 similarity.json이고, 나머지 쌍은 처음 쌍의 비교 결과를 본 뒤에 매겼다.",
   "rest_rated": 75,
-  "rest_agree": 54,
+  "rest_agree": 50,
   "pairs": [
     {
       "a": "국제주의 양식",
       "b": "스위스 스타일",
       "mine": 2,
       "jev": 2,
-      "jev_score": 1.964,
+      "jev_score": 1.966,
       "same": true
     },
     {
@@ -18,7 +18,7 @@
       "b": "뉴 토포그래픽스",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.338,
+      "jev_score": 1.468,
       "same": true
     },
     {
@@ -26,7 +26,7 @@
       "b": "뉴 토포그래픽스",
       "mine": 1,
       "jev": 2,
-      "jev_score": 1.753,
+      "jev_score": 1.758,
       "same": false
     },
     {
@@ -34,7 +34,7 @@
       "b": "슬로 시네마",
       "mine": 2,
       "jev": 2,
-      "jev_score": 1.792,
+      "jev_score": 1.702,
       "same": true
     },
     {
@@ -42,7 +42,7 @@
       "b": "모노노아와레",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.961,
+      "jev_score": 1.002,
       "same": false
     },
     {
@@ -50,23 +50,23 @@
       "b": "모노노아와레",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.986,
+      "jev_score": 1.026,
       "same": false
     },
     {
       "a": "시티팝",
       "b": "베이퍼웨이브",
       "mine": 2,
-      "jev": 1,
-      "jev_score": 1.407,
-      "same": false
+      "jev": 2,
+      "jev_score": 1.78,
+      "same": true
     },
     {
       "a": "시티팝",
       "b": "미드센추리 모던",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.944,
+      "jev_score": 0.969,
       "same": true
     },
     {
@@ -74,7 +74,7 @@
       "b": "미드센추리 모던",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.754,
+      "jev_score": 0.797,
       "same": true
     },
     {
@@ -82,7 +82,7 @@
       "b": "펑크",
       "mine": 2,
       "jev": 1,
-      "jev_score": 1.099,
+      "jev_score": 1.054,
       "same": false
     },
     {
@@ -90,7 +90,7 @@
       "b": "스트리트 사진",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.953,
+      "jev_score": 0.946,
       "same": true
     },
     {
@@ -98,7 +98,7 @@
       "b": "스트리트 사진",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.899,
+      "jev_score": 0.847,
       "same": true
     },
     {
@@ -106,7 +106,7 @@
       "b": "캠프",
       "mine": 1,
       "jev": 0,
-      "jev_score": 0.406,
+      "jev_score": 0.38,
       "same": false
     },
     {
@@ -114,7 +114,7 @@
       "b": "팝아트",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.814,
+      "jev_score": 0.81,
       "same": false
     },
     {
@@ -122,7 +122,7 @@
       "b": "팝아트",
       "mine": 2,
       "jev": 1,
-      "jev_score": 1.468,
+      "jev_score": 1.348,
       "same": false
     },
     {
@@ -130,7 +130,7 @@
       "b": "미드센추리 모던",
       "mine": 2,
       "jev": 2,
-      "jev_score": 1.85,
+      "jev_score": 1.865,
       "same": true
     },
     {
@@ -138,7 +138,7 @@
       "b": "가와이",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.995,
+      "jev_score": 1.01,
       "same": false
     },
     {
@@ -146,7 +146,7 @@
       "b": "스트리트 사진",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.673,
+      "jev_score": 0.543,
       "same": false
     },
     {
@@ -154,23 +154,23 @@
       "b": "스트리트 사진",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.972,
+      "jev_score": 0.941,
       "same": false
     },
     {
       "a": "스위스 스타일",
       "b": "시티팝",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.455,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.677,
+      "same": false
     },
     {
       "a": "시티팝",
       "b": "그런지",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.274,
+      "jev_score": 0.44,
       "same": true
     },
     {
@@ -178,7 +178,7 @@
       "b": "그런지",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.748,
+      "jev_score": 0.838,
       "same": false
     },
     {
@@ -186,7 +186,7 @@
       "b": "가와이",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.875,
+      "jev_score": 0.867,
       "same": true
     },
     {
@@ -194,7 +194,7 @@
       "b": "팝아트",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.834,
+      "jev_score": 0.759,
       "same": false
     },
     {
@@ -202,7 +202,7 @@
       "b": "그런지",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.578,
+      "jev_score": 0.689,
       "same": false
     },
     {
@@ -210,7 +210,7 @@
       "b": "모노노아와레",
       "mine": 1,
       "jev": 0,
-      "jev_score": 0.247,
+      "jev_score": 0.267,
       "same": false
     },
     {
@@ -218,7 +218,7 @@
       "b": "앰비언트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.969,
+      "jev_score": 0.938,
       "same": true
     },
     {
@@ -226,7 +226,7 @@
       "b": "팝아트",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.202,
+      "jev_score": 0.184,
       "same": true
     },
     {
@@ -234,7 +234,7 @@
       "b": "시티팝",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.568,
+      "jev_score": 0.647,
       "same": false
     },
     {
@@ -242,7 +242,7 @@
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.139,
+      "jev_score": 0.138,
       "same": true
     },
     {
@@ -250,7 +250,7 @@
       "b": "앰비언트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.881,
+      "jev_score": 0.898,
       "same": true
     },
     {
@@ -258,7 +258,7 @@
       "b": "슬로 시네마",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.892,
+      "jev_score": 0.87,
       "same": false
     },
     {
@@ -266,7 +266,7 @@
       "b": "모노노아와레",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.081,
+      "jev_score": 0.122,
       "same": true
     },
     {
@@ -274,7 +274,7 @@
       "b": "베이퍼웨이브",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.372,
+      "jev_score": 0.217,
       "same": true
     },
     {
@@ -282,23 +282,23 @@
       "b": "미드센추리 모던",
       "mine": 2,
       "jev": 2,
-      "jev_score": 1.908,
+      "jev_score": 1.91,
       "same": true
     },
     {
       "a": "국제주의 양식",
       "b": "그런지",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.459,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.638,
+      "same": false
     },
     {
       "a": "국제주의 양식",
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.178,
+      "jev_score": 0.161,
       "same": true
     },
     {
@@ -306,7 +306,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.354,
+      "jev_score": 0.204,
       "same": true
     },
     {
@@ -314,23 +314,23 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.051,
+      "jev_score": 0.04,
       "same": true
     },
     {
       "a": "국제주의 양식",
       "b": "팝아트",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.47,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.619,
+      "same": false
     },
     {
       "a": "스위스 스타일",
       "b": "슬로 시네마",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.934,
+      "jev_score": 0.931,
       "same": false
     },
     {
@@ -338,7 +338,7 @@
       "b": "모노노아와레",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.134,
+      "jev_score": 0.135,
       "same": true
     },
     {
@@ -346,23 +346,23 @@
       "b": "베이퍼웨이브",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.165,
+      "jev_score": 0.158,
       "same": true
     },
     {
       "a": "스위스 스타일",
       "b": "그런지",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.438,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.59,
+      "same": false
     },
     {
       "a": "스위스 스타일",
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.182,
+      "jev_score": 0.132,
       "same": true
     },
     {
@@ -370,7 +370,7 @@
       "b": "스트리트 사진",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.877,
+      "jev_score": 0.794,
       "same": false
     },
     {
@@ -378,7 +378,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.702,
+      "jev_score": 0.541,
       "same": false
     },
     {
@@ -386,7 +386,7 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.108,
+      "jev_score": 0.102,
       "same": true
     },
     {
@@ -394,7 +394,7 @@
       "b": "팝아트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.734,
+      "jev_score": 0.729,
       "same": true
     },
     {
@@ -402,7 +402,7 @@
       "b": "앰비언트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.051,
+      "jev_score": 1.053,
       "same": true
     },
     {
@@ -410,7 +410,7 @@
       "b": "슬로 시네마",
       "mine": 2,
       "jev": 1,
-      "jev_score": 1.345,
+      "jev_score": 1.135,
       "same": false
     },
     {
@@ -418,7 +418,7 @@
       "b": "시티팝",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.465,
+      "jev_score": 0.382,
       "same": true
     },
     {
@@ -426,7 +426,7 @@
       "b": "베이퍼웨이브",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.707,
+      "jev_score": 0.624,
       "same": false
     },
     {
@@ -434,7 +434,7 @@
       "b": "미드센추리 모던",
       "mine": 0,
       "jev": 1,
-      "jev_score": 1.126,
+      "jev_score": 1.161,
       "same": false
     },
     {
@@ -442,7 +442,7 @@
       "b": "그런지",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.796,
+      "jev_score": 0.757,
       "same": false
     },
     {
@@ -450,7 +450,7 @@
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.456,
+      "jev_score": 0.341,
       "same": true
     },
     {
@@ -458,7 +458,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.246,
+      "jev_score": 0.203,
       "same": true
     },
     {
@@ -466,7 +466,7 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.262,
+      "jev_score": 0.199,
       "same": true
     },
     {
@@ -474,7 +474,7 @@
       "b": "팝아트",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.836,
+      "jev_score": 0.7,
       "same": false
     },
     {
@@ -482,7 +482,7 @@
       "b": "시티팝",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.891,
+      "jev_score": 0.966,
       "same": true
     },
     {
@@ -490,7 +490,7 @@
       "b": "베이퍼웨이브",
       "mine": 2,
       "jev": 1,
-      "jev_score": 1.128,
+      "jev_score": 1.108,
       "same": false
     },
     {
@@ -498,7 +498,7 @@
       "b": "미드센추리 모던",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.97,
+      "jev_score": 0.954,
       "same": false
     },
     {
@@ -506,7 +506,7 @@
       "b": "그런지",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.326,
+      "jev_score": 0.306,
       "same": true
     },
     {
@@ -514,7 +514,7 @@
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.103,
+      "jev_score": 0.089,
       "same": true
     },
     {
@@ -522,7 +522,7 @@
       "b": "스트리트 사진",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.805,
+      "jev_score": 0.709,
       "same": true
     },
     {
@@ -530,7 +530,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.778,
+      "jev_score": 0.844,
       "same": false
     },
     {
@@ -538,7 +538,7 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.409,
+      "jev_score": 0.443,
       "same": true
     },
     {
@@ -546,23 +546,23 @@
       "b": "팝아트",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.432,
+      "jev_score": 0.421,
       "same": true
     },
     {
       "a": "슬로 시네마",
       "b": "시티팝",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.502,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.786,
+      "same": false
     },
     {
       "a": "슬로 시네마",
       "b": "베이퍼웨이브",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.0,
+      "jev_score": 0.975,
       "same": true
     },
     {
@@ -570,7 +570,7 @@
       "b": "미드센추리 모던",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.907,
+      "jev_score": 0.92,
       "same": false
     },
     {
@@ -578,7 +578,7 @@
       "b": "스트리트 사진",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.96,
+      "jev_score": 0.823,
       "same": false
     },
     {
@@ -586,7 +586,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.417,
+      "jev_score": 0.335,
       "same": true
     },
     {
@@ -594,7 +594,7 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.124,
+      "jev_score": 0.227,
       "same": true
     },
     {
@@ -602,7 +602,7 @@
       "b": "팝아트",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.196,
+      "jev_score": 0.161,
       "same": true
     },
     {
@@ -610,7 +610,7 @@
       "b": "시티팝",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.572,
+      "jev_score": 0.993,
       "same": true
     },
     {
@@ -618,7 +618,7 @@
       "b": "베이퍼웨이브",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.064,
+      "jev_score": 1.137,
       "same": true
     },
     {
@@ -626,7 +626,7 @@
       "b": "미드센추리 모던",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.426,
+      "jev_score": 0.472,
       "same": true
     },
     {
@@ -634,7 +634,7 @@
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.279,
+      "jev_score": 0.247,
       "same": true
     },
     {
@@ -642,7 +642,7 @@
       "b": "스트리트 사진",
       "mine": 2,
       "jev": 1,
-      "jev_score": 0.868,
+      "jev_score": 0.925,
       "same": false
     },
     {
@@ -650,7 +650,7 @@
       "b": "캠프",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.252,
+      "jev_score": 0.38,
       "same": true
     },
     {
@@ -658,7 +658,7 @@
       "b": "펑크",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.399,
+      "jev_score": 0.324,
       "same": true
     },
     {
@@ -666,7 +666,7 @@
       "b": "스트리트 사진",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.542,
+      "jev_score": 0.576,
       "same": false
     },
     {
@@ -674,7 +674,7 @@
       "b": "가와이",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.782,
+      "jev_score": 0.876,
       "same": true
     },
     {
@@ -682,7 +682,7 @@
       "b": "캠프",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.102,
+      "jev_score": 0.964,
       "same": true
     },
     {
@@ -690,23 +690,23 @@
       "b": "팝아트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.177,
+      "jev_score": 1.019,
       "same": true
     },
     {
       "a": "베이퍼웨이브",
       "b": "그런지",
       "mine": 0,
-      "jev": 0,
-      "jev_score": 0.379,
-      "same": true
+      "jev": 1,
+      "jev_score": 0.565,
+      "same": false
     },
     {
       "a": "베이퍼웨이브",
       "b": "펑크",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.794,
+      "jev_score": 0.807,
       "same": false
     },
     {
@@ -714,7 +714,7 @@
       "b": "스트리트 사진",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.479,
+      "jev_score": 0.469,
       "same": true
     },
     {
@@ -722,7 +722,7 @@
       "b": "캠프",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.324,
+      "jev_score": 1.188,
       "same": true
     },
     {
@@ -730,7 +730,7 @@
       "b": "팝아트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.23,
+      "jev_score": 1.169,
       "same": true
     },
     {
@@ -738,7 +738,7 @@
       "b": "그런지",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.61,
+      "jev_score": 0.773,
       "same": false
     },
     {
@@ -754,7 +754,7 @@
       "b": "스트리트 사진",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.822,
+      "jev_score": 0.771,
       "same": true
     },
     {
@@ -762,7 +762,7 @@
       "b": "가와이",
       "mine": 0,
       "jev": 1,
-      "jev_score": 0.872,
+      "jev_score": 0.881,
       "same": false
     },
     {
@@ -770,7 +770,7 @@
       "b": "캠프",
       "mine": 1,
       "jev": 0,
-      "jev_score": 0.136,
+      "jev_score": 0.15,
       "same": false
     },
     {
@@ -778,7 +778,7 @@
       "b": "팝아트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 1.028,
+      "jev_score": 1.001,
       "same": true
     },
     {
@@ -786,69 +786,69 @@
       "b": "가와이",
       "mine": 0,
       "jev": 0,
-      "jev_score": 0.234,
+      "jev_score": 0.33,
       "same": true
     },
     {
       "a": "그런지",
       "b": "캠프",
       "mine": 0,
-      "jev": 1,
-      "jev_score": 0.557,
-      "same": false
+      "jev": 0,
+      "jev_score": 0.431,
+      "same": true
     },
     {
       "a": "펑크",
       "b": "가와이",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.177,
+      "same": true
+    },
+    {
+      "a": "펑크",
+      "b": "캠프",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 1.061,
+      "same": true
+    },
+    {
+      "a": "펑크",
+      "b": "팝아트",
+      "mine": 1,
+      "jev": 1,
+      "jev_score": 1.031,
+      "same": true
+    },
+    {
+      "a": "스트리트 사진",
+      "b": "가와이",
+      "mine": 0,
+      "jev": 0,
+      "jev_score": 0.172,
+      "same": true
+    },
+    {
+      "a": "스트리트 사진",
+      "b": "캠프",
       "mine": 0,
       "jev": 0,
       "jev_score": 0.174,
       "same": true
     },
     {
-      "a": "펑크",
-      "b": "캠프",
-      "mine": 1,
-      "jev": 1,
-      "jev_score": 1.083,
-      "same": true
-    },
-    {
-      "a": "펑크",
-      "b": "팝아트",
-      "mine": 1,
-      "jev": 1,
-      "jev_score": 1.082,
-      "same": true
-    },
-    {
-      "a": "스트리트 사진",
-      "b": "가와이",
-      "mine": 0,
-      "jev": 0,
-      "jev_score": 0.199,
-      "same": true
-    },
-    {
-      "a": "스트리트 사진",
-      "b": "캠프",
-      "mine": 0,
-      "jev": 0,
-      "jev_score": 0.153,
-      "same": true
-    },
-    {
       "a": "스트리트 사진",
       "b": "팝아트",
       "mine": 1,
       "jev": 1,
-      "jev_score": 0.804,
+      "jev_score": 0.847,
       "same": true
     }
   ],
   "rated": 105,
-  "agree": 68,
-  "ratio": 0.6476,
+  "agree": 64,
+  "ratio": 0.6095,
   "needed": 0.7,
   "passed": false
 }

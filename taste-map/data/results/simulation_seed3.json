@@ -1,14 +1,14 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "model": "perplexity/pplx-decider-v1.3:free",
  "seed": 3,
  "summary": {
   "users": 200,
-  "agent_mean_questions": 5.475,
-  "random_mean_questions": 10.73,
-  "reduction": 0.4897,
-  "agent_hit_rate": 0.84,
-  "random_hit_rate": 0.645,
+  "agent_mean_questions": 4.93,
+  "random_mean_questions": 11.035,
+  "reduction": 0.5532,
+  "agent_hit_rate": 0.85,
+  "random_hit_rate": 0.72,
   "needed_reduction": 0.25,
   "needed_hit_rate": 0.8,
   "passed": true
@@ -28,8 +28,8 @@
    },
    "random": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "국제주의 양식"
     ]
@@ -49,8 +49,8 @@
    },
    "random": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 4,
+    "questions": 4,
     "names": [
      "스위스 스타일"
     ]
@@ -70,8 +70,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 10,
+    "questions": 10,
     "names": [
      "뉴 토포그래픽스"
     ]
@@ -82,18 +82,18 @@
    "opening": "모름",
    "firm": false,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "앰비언트"
+    ]
    },
    "random": {
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
+    "names": []
    }
   },
   {
@@ -110,8 +110,8 @@
    },
    "random": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "슬로 시네마"
     ]
@@ -131,8 +131,8 @@
    },
    "random": {
     "found": true,
-    "asked": 5,
-    "questions": 5,
+    "asked": 6,
+    "questions": 6,
     "names": [
      "모노노아와레"
     ]
@@ -140,6 +140,149 @@
   },
   {
    "target": "시티팝",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 7,
+    "questions": 7,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "가와이"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
    "opening": "대표 예",
    "firm": false,
    "agent": {
@@ -147,47 +290,7 @@
     "asked": 3,
     "questions": 3,
     "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "시티팝"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
+     "캠프"
     ]
    },
    "random": {
@@ -195,110 +298,8 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "스트리트 사진",
-     "가와이"
+     "슬로 시네마"
     ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 7,
-    "questions": 7,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 4,
-    "questions": 4,
-    "names": [
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
    }
   },
   {
@@ -306,16 +307,20 @@
    "opening": "모름",
    "firm": false,
    "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "팝아트"
+    ]
    },
    "random": {
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -353,8 +358,8 @@
    },
    "random": {
     "found": true,
-    "asked": 4,
-    "questions": 4,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "스위스 스타일"
     ]
@@ -374,8 +379,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "뉴 토포그래픽스"
     ]
@@ -394,11 +399,11 @@
     ]
    },
    "random": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
     "names": [
-     "앰비언트"
+     "그런지"
     ]
    }
   },
@@ -428,17 +433,15 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
+    "names": []
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 6,
+    "questions": 6,
     "names": [
      "모노노아와레"
     ]
@@ -457,11 +460,11 @@
     ]
    },
    "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
+    "found": false,
+    "asked": 12,
+    "questions": 12,
     "names": [
-     "시티팝"
+     "팝아트"
     ]
    }
   },
@@ -471,16 +474,16 @@
    "firm": false,
    "agent": {
     "found": true,
-    "asked": 8,
-    "questions": 8,
+    "asked": 3,
+    "questions": 3,
     "names": [
      "베이퍼웨이브"
     ]
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 8,
+    "questions": 8,
     "names": [
      "베이퍼웨이브"
     ]
@@ -499,11 +502,11 @@
     ]
    },
    "random": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던"
+     "팝아트"
     ]
    }
   },
@@ -520,11 +523,11 @@
     ]
    },
    "random": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
     "names": [
-     "그런지"
+     "팝아트"
     ]
    }
   },
@@ -539,12 +542,11 @@
     "names": []
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
-     "스트리트 사진"
+     "펑크"
     ]
    }
   },
@@ -562,8 +564,8 @@
    },
    "random": {
     "found": true,
-    "asked": 7,
-    "questions": 7,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "스트리트 사진"
     ]
@@ -579,111 +581,6 @@
     "questions": 2,
     "names": [
      "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "캠프"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "국제주의 양식"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "스위스 스타일"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "스위스 스타일"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 4,
-    "questions": 4,
-    "names": [
-     "뉴 토포그래픽스"
     ]
    },
    "random": {
@@ -692,532 +589,26 @@
     "questions": 12,
     "names": [
      "팝아트",
-     "스트리트 사진"
+     "그런지"
     ]
    }
   },
   {
-   "target": "앰비언트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "시티팝"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
+   "target": "캠프",
    "opening": "모름",
    "firm": true,
    "agent": {
     "found": true,
     "asked": 9,
     "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스위스 스타일"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "앰비언트"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "그런지"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
     "names": [
      "캠프"
     ]
    },
    "random": {
     "found": true,
-    "asked": 4,
-    "questions": 4,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "캠프"
     ]
@@ -1229,37 +620,38 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "팝아트"
     ]
    },
    "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
+    "found": false,
+    "asked": 12,
+    "questions": 12,
     "names": [
-     "팝아트"
+     "그런지",
+     "슬로 시네마"
     ]
    }
   },
   {
    "target": "국제주의 양식",
-   "opening": "모름",
+   "opening": "특징",
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 3,
-    "questions": 3,
+    "asked": 2,
+    "questions": 2,
     "names": [
      "국제주의 양식"
     ]
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 10,
+    "questions": 10,
     "names": [
      "국제주의 양식"
     ]
@@ -1279,8 +671,8 @@
    },
    "random": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "스위스 스타일"
     ]
@@ -1309,27 +701,6 @@
   },
   {
    "target": "앰비언트",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
    "opening": "대표 예",
    "firm": true,
    "agent": {
@@ -1337,20 +708,20 @@
     "asked": 2,
     "questions": 2,
     "names": [
-     "슬로 시네마"
+     "앰비언트"
     ]
    },
    "random": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 12,
+    "questions": 12,
     "names": [
-     "슬로 시네마"
+     "앰비언트"
     ]
    }
   },
   {
-   "target": "모노노아와레",
+   "target": "슬로 시네마",
    "opening": "특징",
    "firm": true,
    "agent": {
@@ -1358,13 +729,32 @@
     "asked": 2,
     "questions": 2,
     "names": [
-     "모노노아와레"
+     "슬로 시네마"
     ]
    },
    "random": {
     "found": true,
     "asked": 5,
     "questions": 5,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "모노노아와레"
     ]
@@ -1386,767 +776,11 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 4,
-    "questions": 4,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 4,
-    "questions": 4,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "국제주의 양식"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "스위스 스타일"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스위스 스타일"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "앰비언트"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
     "names": []
    }
   },
   {
    "target": "베이퍼웨이브",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이",
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "캠프"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 7,
-    "questions": 7,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "국제주의 양식"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 4,
-    "questions": 4,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "앰비언트"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "시티팝"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "그런지"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "팝아트",
    "opening": "모름",
    "firm": true,
    "agent": {
@@ -2154,172 +788,6 @@
     "asked": 11,
     "questions": 11,
     "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "국제주의 양식"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스위스 스타일"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 7,
-    "questions": 7,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 6,
-    "questions": 6,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
      "베이퍼웨이브"
     ]
    },
@@ -2334,972 +802,6 @@
   },
   {
    "target": "미드센추리 모던",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "그런지"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "캠프"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "스위스 스타일"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스위스 스타일"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "앰비언트"
-    ]
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "스트리트 사진",
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 11,
-    "questions": 11,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "그런지"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "펑크"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 7,
-    "questions": 7,
-    "names": [
-     "펑크"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "가와이"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "가와이"
-    ]
-   }
-  },
-  {
-   "target": "캠프",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "캠프"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "팝아트",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "팝아트"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "국제주의 양식",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "국제주의 양식"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "스위스 스타일",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "뉴 토포그래픽스",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 5,
-    "questions": 5,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "슬로 시네마"
-    ]
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "시티팝"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 10,
-    "questions": 10,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
    "opening": "모름",
    "firm": true,
    "agent": {
@@ -3314,7 +816,980 @@
     "questions": 12,
     "names": [
      "팝아트",
+     "모노노아와레",
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
      "스트리트 사진"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "캠프"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "스트리트 사진"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레",
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레",
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지",
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 6,
+    "questions": 6,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "스트리트 사진"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 8,
+    "questions": 8,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "가와이"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 6,
+    "questions": 6,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "국제주의 양식"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "펑크"
     ]
    }
   },
@@ -3323,12 +1798,930 @@
    "opening": "모름",
    "firm": true,
    "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
     "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
      "스트리트 사진"
     ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "가와이"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "국제주의 양식"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 6,
+    "questions": 6,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 6,
+    "questions": 6,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 8,
+    "questions": 8,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 7,
+    "questions": 7,
+    "names": [
+     "캠프"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "국제주의 양식"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스",
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": false,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
    },
    "random": {
     "found": true,
@@ -3352,6 +2745,315 @@
     ]
    },
    "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "캠프"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "국제주의 양식"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "펑크"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "스트리트 사진"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 4,
+    "questions": 4,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
     "found": true,
     "asked": 12,
     "questions": 12,
@@ -3362,12 +3064,12 @@
   },
   {
    "target": "캠프",
-   "opening": "특징",
-   "firm": false,
+   "opening": "대표 예",
+   "firm": true,
    "agent": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 2,
+    "questions": 2,
     "names": [
      "캠프"
     ]
@@ -3381,6 +3083,172 @@
   },
   {
    "target": "팝아트",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "국제주의 양식",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "국제주의 양식"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "스위스 스타일",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "스위스 스타일"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스위스 스타일"
+    ]
+   }
+  },
+  {
+   "target": "뉴 토포그래픽스",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 10,
+    "questions": 10,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "앰비언트"
+    ]
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 5,
+    "questions": 5,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "모노노아와레"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레"
+    ]
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
    "opening": "모름",
    "firm": true,
    "agent": {
@@ -3388,13 +3256,156 @@
     "asked": 11,
     "questions": 11,
     "names": [
-     "팝아트"
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "미드센추리 모던"
     ]
    },
    "random": {
     "found": true,
     "asked": 10,
     "questions": 10,
+    "names": [
+     "미드센추리 모던"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "스트리트 사진"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "가와이"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트"
+    ]
+   }
+  },
+  {
+   "target": "캠프",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "캠프"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마",
+     "모노노아와레",
+     "캠프"
+    ]
+   }
+  },
+  {
+   "target": "팝아트",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "팝아트"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "팝아트"
     ]
@@ -3426,16 +3437,20 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "스위스 스타일"
+    ]
    },
    "random": {
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "슬로 시네마"
+    ]
    }
   },
   {
@@ -3473,8 +3488,8 @@
    },
    "random": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 10,
+    "questions": 10,
     "names": [
      "앰비언트"
     ]
@@ -3485,18 +3500,19 @@
    "opening": "모름",
    "firm": false,
    "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
     "names": [
-     "팝아트",
-     "스트리트 사진"
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 7,
+    "questions": 7,
+    "names": [
+     "슬로 시네마"
     ]
    }
   },
@@ -3514,8 +3530,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "모노노아와레"
     ]
@@ -3538,8 +3554,7 @@
     "asked": 12,
     "questions": 12,
     "names": [
-     "미드센추리 모던",
-     "가와이"
+     "모노노아와레"
     ]
    }
   },
@@ -3557,8 +3572,8 @@
    },
    "random": {
     "found": true,
-    "asked": 8,
-    "questions": 8,
+    "asked": 2,
+    "questions": 2,
     "names": [
      "베이퍼웨이브"
     ]
@@ -3569,17 +3584,15 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
    },
    "random": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "미드센추리 모던"
     ]
@@ -3591,18 +3604,18 @@
    "firm": false,
    "agent": {
     "found": true,
-    "asked": 3,
-    "questions": 3,
+    "asked": 2,
+    "questions": 2,
     "names": [
      "그런지"
     ]
    },
    "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
+    "found": true,
+    "asked": 10,
+    "questions": 10,
     "names": [
-     "미드센추리 모던"
+     "그런지"
     ]
    }
   },
@@ -3620,10 +3633,7 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "스트리트 사진",
-     "가와이"
-    ]
+    "names": []
    }
   },
   {
@@ -3631,17 +3641,15 @@
    "opening": "모름",
    "firm": true,
    "agent": {
-    "found": true,
+    "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
+    "names": []
    },
    "random": {
     "found": true,
-    "asked": 10,
-    "questions": 10,
+    "asked": 11,
+    "questions": 11,
     "names": [
      "스트리트 사진"
     ]
@@ -3673,16 +3681,21 @@
    "opening": "모름",
    "firm": false,
    "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
+    "found": true,
+    "asked": 11,
+    "questions": 11,
+    "names": [
+     "캠프"
+    ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "그런지",
+     "캠프"
+    ]
    }
   },
   {
@@ -3699,8 +3712,8 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 10,
+    "questions": 10,
     "names": [
      "팝아트"
     ]
@@ -3722,9 +3735,7 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "미드센추리 모던"
-    ]
+    "names": []
    }
   },
   {
@@ -3741,11 +3752,7 @@
     "found": false,
     "asked": 12,
     "questions": 12,
-    "names": [
-     "미드센추리 모던",
-     "팝아트",
-     "스트리트 사진"
-    ]
+    "names": []
    }
   },
   {
@@ -3761,214 +3768,212 @@
     ]
    },
    "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "앰비언트",
+   "opening": "특징",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "앰비언트"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "슬로 시네마",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "슬로 시네마"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "슬로 시네마"
+    ]
+   }
+  },
+  {
+   "target": "모노노아와레",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "시티팝",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "시티팝"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "시티팝"
+    ]
+   }
+  },
+  {
+   "target": "베이퍼웨이브",
+   "opening": "특징",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   },
+   "random": {
+    "found": true,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "베이퍼웨이브"
+    ]
+   }
+  },
+  {
+   "target": "미드센추리 모던",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
+    "found": true,
+    "asked": 3,
+    "questions": 3,
+    "names": [
+     "미드센추리 모던"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "모노노아와레",
+     "뉴 토포그래픽스"
+    ]
+   }
+  },
+  {
+   "target": "그런지",
+   "opening": "대표 예",
+   "firm": true,
+   "agent": {
+    "found": true,
+    "asked": 2,
+    "questions": 2,
+    "names": [
+     "그런지"
+    ]
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   }
+  },
+  {
+   "target": "펑크",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": true,
+    "asked": 9,
+    "questions": 9,
+    "names": [
+     "펑크"
+    ]
+   }
+  },
+  {
+   "target": "스트리트 사진",
+   "opening": "모름",
+   "firm": true,
+   "agent": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": []
+   },
+   "random": {
+    "found": false,
+    "asked": 12,
+    "questions": 12,
+    "names": [
+     "팝아트",
+     "그런지"
+    ]
+   }
+  },
+  {
+   "target": "가와이",
+   "opening": "대표 예",
+   "firm": false,
+   "agent": {
     "found": true,
     "asked": 4,
     "questions": 4,
     "names": [
-     "뉴 토포그래픽스"
-    ]
-   }
-  },
-  {
-   "target": "앰비언트",
-   "opening": "특징",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "앰비언트"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "슬로 시네마",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "슬로 시네마"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   }
-  },
-  {
-   "target": "모노노아와레",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "모노노아와레"
-    ]
-   }
-  },
-  {
-   "target": "시티팝",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "시티팝"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "시티팝"
-    ]
-   }
-  },
-  {
-   "target": "베이퍼웨이브",
-   "opening": "특징",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "베이퍼웨이브"
-    ]
-   }
-  },
-  {
-   "target": "미드센추리 모던",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 9,
-    "questions": 9,
-    "names": [
-     "미드센추리 모던"
-    ]
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "그런지",
-   "opening": "대표 예",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 2,
-    "questions": 2,
-    "names": [
-     "그런지"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "그런지"
-    ]
-   }
-  },
-  {
-   "target": "펑크",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": []
-   },
-   "random": {
-    "found": false,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "팝아트"
-    ]
-   }
-  },
-  {
-   "target": "스트리트 사진",
-   "opening": "모름",
-   "firm": true,
-   "agent": {
-    "found": true,
-    "asked": 12,
-    "questions": 12,
-    "names": [
-     "스트리트 사진"
-    ]
-   },
-   "random": {
-    "found": true,
-    "asked": 8,
-    "questions": 8,
-    "names": [
-     "스트리트 사진"
-    ]
-   }
-  },
-  {
-   "target": "가와이",
-   "opening": "대표 예",
-   "firm": false,
-   "agent": {
-    "found": true,
-    "asked": 3,
-    "questions": 3,
-    "names": [
      "가와이"
     ]
    },
    "random": {
-    "found": false,
+    "found": true,
     "asked": 12,
     "questions": 12,
-    "names": []
+    "names": [
+     "가와이"
+    ]
    }
   },
   {
@@ -3998,16 +4003,16 @@
    "firm": true,
    "agent": {
     "found": true,
-    "asked": 11,
-    "questions": 11,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "팝아트"
     ]
    },
    "random": {
     "found": true,
-    "asked": 9,
-    "questions": 9,
+    "asked": 12,
+    "questions": 12,
     "names": [
      "팝아트"
     ]
@@ -4027,8 +4032,8 @@
    },
    "random": {
     "found": true,
-    "asked": 5,
-    "questions": 5,
+    "asked": 9,
+    "questions": 9,
     "names": [
      "국제주의 양식"
     ]
@@ -4107,10 +4112,9 @@
    },
    "random": {
     "found": true,
-    "asked": 12,
-    "questions": 12,
+    "asked": 10,
+    "questions": 10,
     "names": [
-     "미드센추리 모던",
      "슬로 시네마"
     ]
    }
@@ -4161,7 +4165,7 @@
      ],
      "action": "답 반영",
      "target": "opening",
-     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '국제주의 양식'(0.99)."
+     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '국제주의 양식'(1.00)."
     },
     {
      "step": 1,
@@ -4293,7 +4297,7 @@
      ],
      "action": "답 반영",
      "target": "opening",
-     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '스위스 스타일'(0.99)."
+     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '스위스 스타일'(1.00)."
     },
     {
      "step": 1,
@@ -4425,7 +4429,7 @@
      ],
      "action": "답 반영",
      "target": "opening",
-     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '앰비언트'(0.37)."
+     "reason": "Jev가 취향 15개의 확률을 줌. 가장 높은 것은 '앰비언트'(0.31)."
     },
     {
      "step": 1,
@@ -4453,42 +4457,42 @@
      "stage": "탐색",
      "top": [
       [
-       "미드센추리 모던",
-       0.375
-      ],
-      [
        "스위스 스타일",
        0.2
       ],
       [
        "뉴 토포그래픽스",
        0.2
+      ],
+      [
+       "앰비언트",
+       0.2
       ]
      ],
      "action": "답 반영",
      "target": "probe:국제주의 양식:1",
-     "reason": "Jev가 취향 3개의 확률을 줌. 가장 높은 것은 '미드센추리 모던'(0.71)."
+     "reason": "Jev가 취향 3개의 확률을 줌. 가장 높은 것은 '미드센추리 모던'(0.26)."
     },
     {
      "step": 2,
      "stage": "탐색",
      "top": [
       [
-       "미드센추리 모던",
-       0.375
-      ],
-      [
        "스위스 스타일",
        0.2
       ],
       [
        "뉴 토포그래픽스",
        0.2
+      ],
+      [
+       "앰비언트",
+       0.2
       ]
      ],
      "action": "질문",
      "target": "probe:뉴 토포그래픽스:1",
-     "reason": "기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '뉴 토포그래픽스'(0.20)을 묻는다."
+     "reason": "기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '뉴 토포그래픽스'(0.20)를 묻는다."
     },
     {
      "step": 3,
@@ -4499,11 +4503,11 @@
        0.692
       ],
       [
-       "미드센추리 모던",
-       0.375
+       "스위스 스타일",
+       0.2
       ],
       [
-       "스위스 스타일",
+       "앰비언트",
        0.2
       ]
      ],
@@ -4520,17 +4524,17 @@
        0.692
       ],
       [
-       "미드센추리 모던",
-       0.375
+       "스위스 스타일",
+       0.2
       ],
       [
-       "스위스 스타일",
+       "앰비언트",
        0.2
       ]
      ],
      "action": "질문",
      "target": "probe:뉴 토포그래픽스:2",
-     "reason": "가중치가 가장 높은 '뉴 토포그래픽스'(0.69)을 다른 특징으로 한 번 더 확인한다."
+     "reason": "가중치가 가장 높은 '뉴 토포그래픽스'(0.69)를 다른 특징으로 한 번 더 확인한다."
     },
     {
      "step": 4,
@@ -4541,11 +4545,11 @@
        0.953
       ],
       [
-       "미드센추리 모던",
-       0.375
+       "스위스 스타일",
+       0.2
       ],
       [
-       "스위스 스타일",
+       "앰비언트",
        0.2
       ]
      ],
@@ -4562,11 +4566,11 @@
        0.953
       ],
       [
-       "미드센추리 모던",
-       0.375
+       "스위스 스타일",
+       0.2
       ],
       [
-       "스위스 스타일",
+       "앰비언트",
        0.2
       ]
      ],
@@ -4583,17 +4587,17 @@
        0.953
       ],
       [
-       "미드센추리 모던",
-       0.375
+       "스위스 스타일",
+       0.2
       ],
       [
-       "스위스 스타일",
+       "앰비언트",
        0.2
       ]
      ],
      "action": "답 반영",
      "target": "뉴 토포그래픽스",
-     "reason": "사용자가 '뉴 토포그래픽스'이 맞다고 답함."
+     "reason": "사용자가 '뉴 토포그래픽스'가 맞다고 답함."
     }
    ]
   }
