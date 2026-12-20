@@ -116,7 +116,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
         assert expected in shown
     # 이름마다 탭 하나, 지도는 마지막 탭. 탭 안의 첫 제목은 그 이름이다
     assert [tab.label for tab in app.tabs] == ["가람", "취향지도"]
-    assert [item.value for item in app.subheader] == ["가람 (Garam)", "취향지도에서 보기"]
+    assert [item.value for item in app.subheader] == ["가람 (Garam)", "지도로 보기"]
     # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
     assert "**이 답에서 읽었습니다**" in shown and "이 답이 닿은 특징" in shown
     assert [item.value for item in app.text][0] == "많이 끌린다"
@@ -127,7 +127,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert "- 요즘 소식 (최근 한 달의 검색 결과)\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
     assert "**더 찾아보려면**" not in shown and "**웹에서 찾아보기**" not in shown
     # 결과 지도: 내 취향과 이웃에는 이름을 적고, 그 밖의 취향은 마우스를 올리면 나오는 설명에 담는다
-    assert "취향지도에서 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown
+    assert "지도로 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown
     spec = map_spec(app)
     nodes = {node["name"]: node for node in spec["layer"][2]["data"]["values"]}
     assert (nodes["가람"]["kind"], nodes["나래"]["kind"], nodes["다솜"]["kind"]) == (mapview.MINE, mapview.NEAR, mapview.REST)
@@ -218,7 +218,7 @@ def test_screen_says_unknown_when_nothing_crosses_the_line(app):
     spec = map_spec(app)
     assert mapview.MINE not in {node["kind"] for node in spec["layer"][2]["data"]["values"]}
     assert spec["layer"][1]["data"]["values"]
-    assert not app.tabs and [item.value for item in app.subheader] == ["취향지도에서 보기"]  # 이름 카드도 탭도 없다
+    assert not app.tabs and [item.value for item in app.subheader] == ["지도로 보기"]  # 이름 카드도 탭도 없다
 
 
 def test_screen_says_so_when_it_asks_a_name_with_low_confidence(app):
