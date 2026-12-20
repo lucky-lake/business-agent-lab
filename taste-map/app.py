@@ -17,7 +17,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from tastemap import agent, config, guard, jev, mapview, page, trace, vault
+from tastemap import agent, config, guard, jev, mapview, page, pictures, trace, vault
 
 APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
@@ -35,6 +35,7 @@ MAP_SURFACE, MAP_INK, MAP_INK_SOFT, MAP_LINE = "#1b1b1e", "#e4e4e7", "#9c9c9c", 
 MAP_COLORS = {mapview.MINE: "#e76624", mapview.NEAR: "#00a888", mapview.ASKED: "#338ced", mapview.REST: "#6f6f78"}
 MAP_SIZES = {mapview.MINE: 420, mapview.NEAR: 260, mapview.ASKED: 180, mapview.REST: 110}  # 점의 넓이
 MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monospace"
+PICTURE_WIDTH = 360  # 취향 사진의 폭(픽셀)
 
 
 def show_frame() -> None:
@@ -89,7 +90,9 @@ def setup() -> None:
             # 지난 행동 뒤에 본 것(답 반영)부터 이번 결정까지의 기록을 이 말에 붙인다
             records = (st.session_state.seen, len(session.records))
             st.session_state.seen = len(session.records)
-            say("assistant", message(bot, action), kind=action.kind, records=records)
+            # 이름을 말할 때는 그 취향의 사진(자유 라이선스, 있을 때만)을 함께 보여준다
+            picture = page.picture_of(action.name, pictures.read_pictures()) if action.kind == agent.NAME else None
+            say("assistant", message(bot, action), kind=action.kind, records=records, picture=picture)
 
 
 def show_stage(bot: agent.Agent, session: agent.Session) -> None:
@@ -114,6 +117,7 @@ def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, li
             st.markdown(entry["text"])
             if not live:
                 continue
+            show_picture(entry.get("picture"))  # 끝난 뒤 접어 둔 대화에서는 다시 보여주지 않는다(이름 카드에 있다)
             start, end = entry["records"]
             with st.expander(WHY[entry["kind"]]):
                 for record in session.records[start:end]:
@@ -290,6 +294,14 @@ def show_map(data: dict) -> None:
                     st.markdown(f"- {node['title']} · {node['field']} · {kind} · {node['note']}")
 
 
+def show_picture(picture: dict | None) -> None:
+    """취향의 사진과 출처 표기. 사진이 없는 취향이면 아무것도 보여주지 않는다."""
+    if not picture:
+        return
+    st.image(picture["path"], width=PICTURE_WIDTH)
+    st.caption(picture["credit"])
+
+
 def show_read(read: dict | None) -> None:
     """이 이름을 어느 답에서 읽었는지 보여준다. 답은 대화의 사용자 줄과 같은 모양으로, 글자 그대로 보여준다."""
     if not read:
@@ -319,6 +331,7 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
     for card in data["cards"]:
         st.markdown(f"## {card['name']} ({card['name_en']})")
         st.caption(card["field"])
+        show_picture(card["picture"])
         st.markdown(plain(card["summary"]))
         show_read(card["read"])
         st.markdown("**특징**")

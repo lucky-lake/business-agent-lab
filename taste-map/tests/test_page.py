@@ -1,6 +1,8 @@
 """내 취향 페이지의 내용 시험(합격 기준 5). 취향, 출처, Jev의 답은 시험용으로 지어낸 것이다."""
 
-from tastemap import agent, config, jev, links, mapview, page, questions
+from pathlib import Path
+
+from tastemap import agent, config, jev, links, mapview, page, pictures, questions
 from tastemap.vault import Taste
 
 TASTES = [
@@ -72,6 +74,15 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
         {"name": "kim-2020-test", "text": "Kim, Test (2020). Red Light: A Study", "url": "https://example.org/red"},
         {"name": "없는-출처", "text": "없는-출처", "url": ""},
     ]
+    assert card["picture"] is None  # 사진 표에 없는 이름은 사진 없이 보여준다
+
+
+def test_page_shows_the_picture_with_its_credit(tmp_path):
+    bot, session = talk()
+    shown = {"가람": pictures.Picture("가람", Path("garam.jpg"), "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")}
+    card = page.build(bot, session, tmp_path, shown)["cards"][0]
+    assert card["picture"] == {"path": "garam.jpg", "credit": shown["가람"].credit}
+    assert "사진·그림: Kim · CC0 · [출처](https://example.org/garam)" in card["picture"]["credit"]
 
 
 def test_page_lists_the_places_used_in_each_source(tmp_path):

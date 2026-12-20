@@ -6,13 +6,14 @@
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
 맞다고 한 이름이 있든 없든, 결과 지도에 그릴 것(mapview)을 함께 담는다.
+자유 라이선스 사진이 있는 이름에는 사진과 출처 표기를 함께 담는다(pictures).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import config, links, mapview, vault
+from . import config, links, mapview, pictures, vault
 from .agent import Agent, Session, shift
 
 
@@ -60,8 +61,17 @@ def read_from(session: Session, name: str) -> dict | None:
     }
 
 
-def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
+def picture_of(name: str, shown: dict[str, pictures.Picture]) -> dict | None:
+    """화면에 보여줄 사진: 파일 경로와 출처 표기. 사진이 없는 이름이면 None이다."""
+    picture = shown.get(name)
+    return {"path": str(picture.path), "credit": picture.credit} if picture else None
+
+
+def build(
+    bot: Agent, session: Session, vault_dir: Path = vault.VAULT, shown: dict[str, pictures.Picture] | None = None
+) -> dict:
     weights = bot.weights(session)
+    shown = pictures.read_pictures() if shown is None else shown
     cards = []
     for name in session.confirmed:
         taste = bot.tastes[name]
@@ -77,6 +87,7 @@ def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
                 "name_en": taste.name_en,
                 "field": taste.field,
                 "summary": taste.summary,
+                "picture": picture_of(name, shown),  # 자유 라이선스 사진과 출처 표기. 없으면 None
                 "read": read_from(session, name),  # 어느 답에서 읽었는지
                 "features": list(taste.features),
                 "roots": list(taste.roots),

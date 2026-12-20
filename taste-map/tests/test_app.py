@@ -10,7 +10,7 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from tastemap import agent, config, guard, jev, mapview, questions, vault  # noqa: E402
+from tastemap import agent, config, guard, jev, mapview, pictures, questions, vault  # noqa: E402
 from tastemap.vault import Taste  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
@@ -140,6 +140,24 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert "참고한 곳: 초록 · 6\\~7쪽 · 8\\~9쪽" in shown  # 물결표는 취소선으로 읽히지 않게 막는다
     assert "이 앱이 확인한 내용이 아닙니다" in shown
     assert not app.chat_input  # 끝난 뒤에는 더 묻지 않는다
+
+
+def test_picture_is_shown_with_its_credit_when_naming_and_on_the_page(monkeypatch, app):
+    """사진이 있는 취향은 이름을 말할 때와 내 취향 페이지에서 사진과 출처 표기를 함께 보여준다."""
+    file = next(pictures.FOLDER.glob("*.png"))  # 저장소에 있는 사진 파일 하나를 빌려 쓴다
+    shown = {"가람": pictures.Picture("가람", file, "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")}
+    monkeypatch.setattr(pictures, "read_pictures", lambda *args, **kwargs: shown)
+    answer(app, "빨강 빛이 도는 것이 좋다")
+    assert not app.get("image") and "사진·그림" not in texts(app)  # 이름을 말하기 전에는 사진이 없다
+    answer(app, "많이 끌린다")
+    assert not app.exception
+    assert len(app.get("image")) == 1 and shown["가람"].credit in texts(app)
+    app.button(key="yes").click()
+    app.run()
+    app.button(key="finish").click()
+    app.run()
+    assert not app.exception
+    assert len(app.get("image")) == 1 and texts(app).count(shown["가람"].credit) == 1  # 페이지의 이름 카드에 한 번
 
 
 def test_questions_and_answers_pile_up_as_a_conversation(app):
