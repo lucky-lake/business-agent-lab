@@ -2,7 +2,7 @@
 
 import math
 
-from tastemap import agent, jev, mapview, questions
+from tastemap import agent, jev, mapview, questions, trace
 from tastemap.vault import Taste
 
 TASTES = [
@@ -99,3 +99,36 @@ def test_map_without_a_name_still_shows_where_the_agent_looked():
     assert nodes["라온"]["note"] == "아니라고 답한 이름 · 1번째로 살핌" and nodes["라온"]["label"] == ""
     assert [point["name"] for point in data["path"]] == ["라온", "마루"]
     assert not any(edge["mine"] for edge in data["edges"])
+
+
+def test_a_question_left_unanswered_is_not_called_unasked():
+    # 여는 질문에만 답한 뒤, 에이전트가 고른 다음 질문에 답하지 않고 결과를 본다
+    bot, session = talk([])
+    action = bot.next(session)
+    assert action.kind == agent.ASK and action.question.taste
+    name = action.question.taste
+    bot.stop(session)
+    data = mapview.build(bot, session, [])
+    nodes = {node["name"]: node for node in data["nodes"]}
+    assert mapview.unanswered(bot, session) == name
+    assert nodes[name]["note"] == "물었지만 답하기 전에 끝냄"
+    # 살핀 순서에는 답을 받은 질문만 센다. 점의 종류도 그대로다
+    assert (nodes[name]["kind"], nodes[name]["order"], data["path"]) == (mapview.REST, "", [])
+    assert all(node["note"] == "따로 묻지 않음" for node in data["nodes"] if node["name"] != name)
+    # 그 질문에 답했으면 여느 살펴본 취향과 같다
+    session.turns.append(agent.Turn(action.question, "답", {}))
+    assert mapview.unanswered(bot, session) is None
+    again = {node["name"]: node for node in mapview.build(bot, session, [])["nodes"]}
+    assert again[name]["note"] == "살펴봤지만 이름을 말하지 않음 · 1번째로 살핌"
+
+
+def test_an_unanswered_second_question_keeps_what_the_first_answer_showed():
+    # 같은 취향을 한 번 답하고, 한 번 더 묻는 질문에는 답하지 않고 끝낸 경우
+    bot, session = talk(["라온"])
+    more = next(question for question in bot.bank if question.taste == "라온")
+    session.records.append(trace.Record(len(session.turns), "", (), trace.ASK, more.id, ""))
+    assert mapview.unanswered(bot, session) == "라온"
+    data = mapview.build(bot, session, [])
+    nodes = {node["name"]: node for node in data["nodes"]}
+    assert nodes["라온"]["note"] == "살펴봤지만 이름을 말하지 않음 · 1번째로 살핌"
+    assert [point["name"] for point in data["path"]] == ["라온"]

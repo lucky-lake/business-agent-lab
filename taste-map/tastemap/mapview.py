@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+from . import trace
 from .agent import Agent, Session
 from .vault import Taste
 
@@ -88,11 +89,25 @@ def layout(tastes: dict[str, Taste], rounds: int = 300) -> dict[str, tuple[float
     return {name: (round(xs[name], 3), round(ys[name], 3)) for name in tastes}
 
 
+def unanswered(bot: Agent, session: Session) -> str | None:
+    """마지막으로 한 질문이 답을 받지 못했으면 그 질문이 묻던 취향. 없으면 None.
+
+    사용자가 '지금 결과 보기'로 끝내면, 그때 화면에 떠 있던 질문은 대화(turns)에는 없고 결정 기록에만 남는다.
+    결정 기록의 step은 그때까지 받은 답의 수다. 마지막 질문의 step이 지금 받은 답의 수와 같으면 답을 받지 못한 것이다.
+    """
+    asks = [record for record in session.records if record.action == trace.ASK]
+    if not asks or asks[-1].step != len(session.turns):
+        return None
+    taste_of = {question.id: question.taste for question in bot.bank}
+    return taste_of.get(asks[-1].target)
+
+
 def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
     """결과 지도에 그릴 점(취향), 선(연결), 길(에이전트가 살핀 순서)을 만든다.
 
     cards는 내 취향 페이지의 카드다. 카드에 나온 이웃만 지도에서도 이웃으로 표시한다.
     여는 질문은 취향 하나를 묻지 않으므로 길에 넣지 않는다.
+    답을 받지 못한 마지막 질문도 길에 넣지 않는다. 그 취향에는 물었지만 답하기 전에 끝났다고만 적는다.
     """
     tastes = bot.tastes
     spot = layout(tastes)
@@ -107,6 +122,7 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
         steps.setdefault(name, []).append(step)
         path.append({"step": step, "name": name, "x": spot[name][0], "y": spot[name][1]})
 
+    left = unanswered(bot, session)
     nodes = []
     kinds = {}
     for name, taste in tastes.items():
@@ -118,6 +134,8 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
             kind, said = ASKED, "아니라고 답한 이름"
         elif name in steps:
             kind, said = ASKED, "살펴봤지만 이름을 말하지 않음"
+        elif name == left:
+            kind, said = REST, "물었지만 답하기 전에 끝냄"
         else:
             kind, said = REST, "따로 묻지 않음"
         order = "·".join(str(step) for step in steps.get(name, []))
