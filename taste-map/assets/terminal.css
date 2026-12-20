@@ -32,6 +32,10 @@
   border-bottom: 1px solid #3a3a3f;
   border-radius: 12px 12px 0 0;
 }
+.tm-dots {
+  display: flex;
+  gap: 8px;
+}
 .tm-dot {
   width: 12px;
   height: 12px;
@@ -56,7 +60,8 @@
 [data-testid="stMainBlockContainer"] h3 { font-size: 1.15rem; }
 [data-testid="stMainBlockContainer"] h4 { font-size: 1rem; padding: 0.7rem 0 0.2rem; }
 
-/* 대화: 얼굴 그림 대신 줄 머리 기호. 에이전트는 ⏺, 사용자는 ❯ */
+/* 대화: 얼굴 그림 대신 줄 머리 기호. 에이전트는 ⏺, 사용자는 ❯.
+   기호는 꾸밈이라 화면 읽기 기능이 읽지 않게 한다(content의 빗금 뒤가 읽을 글). 누가 한 말인지는 Streamlit이 붙인 이름표가 전한다 */
 [data-testid="stChatMessage"] {
   background: transparent;
   padding: 0.15rem 0;
@@ -73,10 +78,12 @@
 }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"])::before {
   content: "⏺";
-  color: #d9895b;
+  content: "⏺" / "";
+  color: #e76624;
 }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"])::before {
   content: "❯";
+  content: "❯" / "";
   color: #7fd18b;
 }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
@@ -118,7 +125,7 @@
   border-radius: 10px;
 }
 [data-testid="stChatInput"]:focus-within {
-  border-color: #d9895b;
+  border-color: #e76624;
 }
 
 /* 글자 크기: 브라우저에서 정한 글자 크기를 따른다(기본값 16px이면 15px). 좁은 화면에서는 한 단계 크게 */
@@ -172,5 +179,25 @@ html {
   }
   [data-testid="stMarkdownContainer"] li li a {
     padding: 0.55rem 0.8rem;
+  }
+}
+
+/* 좁은 화면: 창 모양(바깥 여백, 둥근 모서리, 신호등 단추)을 걷어 내고 화면에 붙인다 */
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    margin: 0 auto 2rem;
+    padding: 0 1rem 1.2rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .tm-titlebar {
+    margin: 0 -1rem;
+    border-radius: 0;
+  }
+  .tm-dots {
+    display: none;
+  }
+  [data-testid="stBottomBlockContainer"] {
+    padding: 0.6rem 1rem 1.4rem;
   }
 }
