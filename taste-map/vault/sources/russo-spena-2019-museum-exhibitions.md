@@ -25,7 +25,14 @@ read_scope: 초록과 서론
 
 %% 내가 읽고 적는다. 쪽수를 함께 적는다. %%
 
--
+- 261~262쪽: 1932년 뉴욕현대미술관(MoMA)의 건축 전시와 같은 해에 나온 책이 1920년대 유럽 근대 건축의 공통점을 하나의 양식으로 묶어 붙인 이름이다.
+- 262쪽: 평평한 지붕, 각기둥처럼 각진 볼륨, 장식이 전혀 없는 흰 벽이 이 양식의 모습으로 통한다.
+- 262쪽: 어느 나라에서 시작했는지보다 어디에나 통하는 "하나의 새로운 양식"임을 내세운다.
+- 261~262쪽: MoMA 관장 앨프리드 바(Alfred Barr)가 전시를 구상하고 건축사가 헨리-러셀 히치콕(Henry-Russell Hitchcock)과 필립 존슨(Philip Johnson)에게 맡겼다. 1932년 전시 "Modern Architecture: International Exhibition"과 같은 해에 두 사람이 낸 책 『The International Style: Architecture Since 1922』가 20세기 초의 건축을 이 이름으로 미국에 알렸다.
+- 264쪽: 전시에서 가장 중요하게 다룬 네 건축가: 발터 그로피우스(Walter Gropius), 미스 반 데어 로에(Mies van der Rohe), J. J. P. 아우트(Oud), 르 코르뷔지에(Le Corbusier)
+- 262쪽: 책 『The International Style: Architecture Since 1922』(히치콕·존슨, 1932)
+- 262쪽: 바우하우스(Bauhaus): 이 양식과 함께 이름이 오르는 그로피우스의 학교
+- 270~271쪽: 베이 리전 양식(Bay Region Style): 루이스 멈퍼드가 이 양식의 대안으로 내세운 미국 서부의 지역주의
 
 ## 쓰는 취향 노트
 
