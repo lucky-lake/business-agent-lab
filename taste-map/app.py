@@ -40,6 +40,7 @@ MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monosp
 PICTURE_WIDTH = 360  # 취향 사진의 폭(픽셀)
 MAP_TAB = "취향지도"  # 내 취향 페이지의 마지막 탭
 MAP_PICK = "pick"  # 결과 지도에서 누른 점을 가리키는 선택의 이름
+MAP_TEXT = "글로 보기"  # 지도의 취향을 글로 적어 둔 접힌 줄의 이름. 지도 안내에서도 이 이름으로 가리킨다
 
 
 def show_frame() -> None:
@@ -305,12 +306,12 @@ def show_map(data: dict) -> None:
     st.subheader("지도로 보기", anchor=False)
     st.caption(
         f"지도에 있는 취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 취향을 살핀 순서입니다(전체를 묻는 첫 질문은 뺐습니다). "
-        "점을 누르면 그 취향의 이름이 표시되고, 마우스를 올리면 설명이 나옵니다. 손가락으로 쓰는 화면에서는 설명을 아래 '지도의 취향을 글로 보기'에서 볼 수 있습니다."
+        f"점을 누르면 그 취향의 이름이 표시되고, 마우스를 올리면 설명이 나옵니다. 손가락으로 쓰는 화면에서는 설명을 아래 '{MAP_TEXT}'에서 볼 수 있습니다."
     )
     mine = [node["name"] for node in nodes if node["kind"] == mapview.MINE]
     alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 살핀 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
     st.vega_lite_chart(spec=map_spec(data), width="stretch", theme=None, alt=alt)
-    with st.expander("지도의 취향을 글로 보기"):  # 마우스를 올릴 수 없는 화면에서도 같은 내용을 볼 수 있게 한다
+    with st.expander(MAP_TEXT):  # 마우스를 올릴 수 없는 화면에서도 같은 내용을 볼 수 있게 한다
         for kind in mapview.KINDS:
             for node in nodes:
                 if node["kind"] == kind:

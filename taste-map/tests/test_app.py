@@ -127,7 +127,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert "- 요즘 소식 (최근 한 달의 검색 결과)\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
     assert "**더 찾아보려면**" not in shown and "**웹에서 찾아보기**" not in shown
     # 결과 지도: 내 취향과 이웃에는 이름을 적고, 그 밖의 취향은 마우스를 올리면 나오는 설명에 담는다
-    assert "지도로 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown
+    assert "지도로 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown and "아래 '글로 보기'에서" in shown
     spec = map_spec(app)
     nodes = {node["name"]: node for node in spec["layer"][2]["data"]["values"]}
     assert (nodes["가람"]["kind"], nodes["나래"]["kind"], nodes["다솜"]["kind"]) == (mapview.MINE, mapview.NEAR, mapview.REST)
@@ -187,7 +187,7 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
     app.button(key="finish").click()
     app.run()
     assert said(app)[-2:] == ["assistant", "user"] and [item.value for item in app.text][-1] == "지금 결과 보기"
-    assert [item.label for item in app.expander] == ["참고한 자료", "지도의 취향을 글로 보기", "나눈 대화", "에이전트의 결정 기록"]
+    assert [item.label for item in app.expander] == ["참고한 자료", "글로 보기", "나눈 대화", "에이전트의 결정 기록"]
     assert "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다." in texts(app)
 
 
