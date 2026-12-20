@@ -163,6 +163,26 @@ html {
   text-decoration: none;
 }
 
+/* 눌림 표시: 누르는 순간 바로 바뀐다(전환 시간 없음).
+   Streamlit이 브라우저의 기본 터치 표시를 꺼 두어, 따로 정하지 않으면 링크와 탭은 누르는 동안 아무 변화가 없다.
+   바탕색은 Streamlit 단추의 올림(0.15)·눌림(0.25)과 같은 값이다 */
+[data-testid="stMainBlockContainer"] a:active {
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  [data-testid="stMarkdownContainer"] li li a:hover {
+    background: rgba(178, 178, 184, 0.15);
+  }
+}
+[data-testid="stMarkdownContainer"] li li a:active {
+  opacity: 1;
+  background: rgba(178, 178, 184, 0.25);
+}
+[data-testid="stTab"][data-pressed] {
+  color: #e76624;
+  background: rgba(178, 178, 184, 0.15);
+}
+
 /* 손가락으로 누르는 화면: 단추, 탭, 검색 링크의 높이를 44px 이상으로 */
 @media (pointer: coarse), (max-width: 640px) {
   [data-testid="stButton"] button {
