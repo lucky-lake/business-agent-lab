@@ -112,8 +112,11 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     app.run()
     shown = texts(app)
     assert f"**{agent.PAGE}**" in shown
-    for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "- kim-2020-test", "**더 알아가기**", "인스타그램 #garam"):
+    for expected in ("#### 뿌리", "- 가람의 뿌리", "#### 이웃 취향", "- 나래 (영화 · 다른 분야)", "- kim-2020-test", "#### 더 알아가기", "인스타그램 #garam"):
         assert expected in shown
+    # 이름마다 탭 하나, 지도는 마지막 탭. 탭 안의 첫 제목은 그 이름이다
+    assert [tab.label for tab in app.tabs] == ["가람", "취향지도"]
+    assert [item.value for item in app.subheader] == ["가람 (Garam)", "취향지도에서 보기"]
     # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
     assert "**이 답에서 읽었습니다**" in shown and "이 답이 닿은 특징" in shown
     assert [item.value for item in app.text][0] == "많이 끌린다"
@@ -135,7 +138,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert [item["field"] for item in spec["layer"][-1]["encoding"]["tooltip"]] == ["title", "field", "summary", "note"]
     assert "- 다솜 (Dasom) · 사진 · 그 밖의 취향 · 따로 묻지 않음" in shown  # 지도를 글로도 볼 수 있다
     # 근거는 문장에 붙이지 않고, 접어 둔 '참고한 자료'에 출처와 참고한 곳만 보여준다
-    assert "**특징**" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown
+    assert "#### 특징" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown
     assert "참고한 자료" in [item.label for item in app.expander]
     assert "참고한 곳: 초록 · 6\\~7쪽 · 8\\~9쪽" in shown  # 물결표는 취소선으로 읽히지 않게 막는다
     assert "이 앱이 확인한 내용이 아닙니다" in shown
@@ -210,7 +213,7 @@ def test_screen_says_unknown_when_nothing_crosses_the_line(app):
     spec = map_spec(app)
     assert mapview.MINE not in {node["kind"] for node in spec["layer"][2]["data"]["values"]}
     assert spec["layer"][1]["data"]["values"]
-    assert "## " not in shown
+    assert not app.tabs and [item.value for item in app.subheader] == ["취향지도에서 보기"]  # 이름 카드도 탭도 없다
 
 
 def test_screen_says_so_when_it_asks_a_name_with_low_confidence(app):
@@ -231,7 +234,7 @@ def test_a_neighbor_asked_and_refused_is_not_on_the_page(app):
     app.run()
     answer(app, "이건 별로다")  # 이웃 나래를 직접 묻는 질문에 아니라고 답한다
     shown = texts(app)
-    assert f"**{agent.PAGE}**" in shown and "## 가람 (Garam)" in shown
+    assert f"**{agent.PAGE}**" in shown and [tab.label for tab in app.tabs] == ["가람", "취향지도"]
     assert "- 기준을 넘는 이웃이 없습니다." in shown and "- 나래 (영화" not in shown
     assert not app.chat_input
 

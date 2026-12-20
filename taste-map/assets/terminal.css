@@ -50,10 +50,11 @@
   pointer-events: none;
 }
 
-/* 제목은 창 안에서 작게 */
+/* 제목은 창 안에서 작게. 앱 이름(h1) → 내 취향(h2) → 취향 이름(h3) → 특징·뿌리(h4) 순서로 작아진다 */
 [data-testid="stMainBlockContainer"] h1 { font-size: 1.45rem; padding: 0.2rem 0 0; }
 [data-testid="stMainBlockContainer"] h2 { font-size: 1.25rem; }
-[data-testid="stMainBlockContainer"] h3 { font-size: 1.05rem; }
+[data-testid="stMainBlockContainer"] h3 { font-size: 1.15rem; }
+[data-testid="stMainBlockContainer"] h4 { font-size: 1rem; padding: 0.7rem 0 0.2rem; }
 
 /* 대화: 얼굴 그림 대신 줄 머리 기호. 에이전트는 ⏺, 사용자는 ❯ */
 [data-testid="stChatMessage"] {
@@ -155,7 +156,7 @@ html {
   text-decoration: none;
 }
 
-/* 손가락으로 누르는 화면: 단추와 검색 링크의 높이를 44px 이상으로 */
+/* 손가락으로 누르는 화면: 단추, 탭, 검색 링크의 높이를 44px 이상으로 */
 @media (pointer: coarse), (max-width: 640px) {
   [data-testid="stButton"] button {
     min-height: 44px;
@@ -163,6 +164,11 @@ html {
   [data-testid="stChatInputSubmitButton"] {
     min-width: 44px;
     min-height: 44px;
+  }
+  [data-testid="stTab"] {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
   [data-testid="stMarkdownContainer"] li li a {
     padding: 0.55rem 0.8rem;

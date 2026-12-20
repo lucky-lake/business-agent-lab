@@ -36,6 +36,7 @@ MAP_COLORS = {mapview.MINE: "#e76624", mapview.NEAR: "#00a888", mapview.ASKED: "
 MAP_SIZES = {mapview.MINE: 420, mapview.NEAR: 260, mapview.ASKED: 180, mapview.REST: 110}  # 점의 넓이
 MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monospace"
 PICTURE_WIDTH = 360  # 취향 사진의 폭(픽셀)
+MAP_TAB = "취향지도"  # 내 취향 페이지의 마지막 탭
 
 
 def show_frame() -> None:
@@ -280,10 +281,10 @@ def map_spec(data: dict) -> dict:
 def show_map(data: dict) -> None:
     """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 마우스를 올리면 이름과 설명이 나온다."""
     nodes = data["nodes"]
-    st.subheader("취향지도에서 보기")
+    st.subheader("취향지도에서 보기", anchor=False)
     st.caption(
         f"지도에 있는 취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 취향을 살핀 순서입니다(전체를 묻는 첫 질문은 뺐습니다). "
-        "점에 마우스를 올리면 그 취향의 이름과 설명이 나옵니다."
+        "점을 누르거나 마우스를 올리면 그 취향의 이름과 설명이 나옵니다. 같은 내용은 아래 '지도의 취향을 글로 보기'에도 있습니다."
     )
     mine = [node["name"] for node in nodes if node["kind"] == mapview.MINE]
     alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 살핀 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
@@ -324,40 +325,53 @@ def show_read(read: dict | None) -> None:
             st.markdown(f"- {plain(line)}")
 
 
+def show_card(card: dict) -> None:
+    """이름 카드 하나. 제목은 이름(h3) 아래에 특징·뿌리·이웃 취향·더 알아가기(h4)가 온다."""
+    st.subheader(f"{card['name']} ({card['name_en']})", anchor=False)
+    st.caption(card["field"])
+    show_picture(card["picture"])
+    st.markdown(plain(card["summary"]))
+    show_read(card["read"])
+    st.markdown("#### 특징")
+    for line in card["features"]:
+        st.markdown(f"- {plain(line)}")
+    st.markdown("#### 뿌리")
+    for line in card["roots"]:
+        st.markdown(f"- {plain(line)}")
+    st.markdown("#### 이웃 취향")
+    if not card["neighbors"]:
+        st.markdown("- 기준을 넘는 이웃이 없습니다.")
+    for near in card["neighbors"]:
+        mark = " · 다른 분야" if near["other_field"] else ""
+        st.markdown(f"- {near['name']} ({near['field']}{mark})")
+    st.markdown("#### 더 알아가기")
+    st.markdown(guide(card))
+    st.caption("링크를 누르면 그 서비스의 검색 결과가 새 창에서 열립니다. 검색 결과는 이 앱이 확인한 내용이 아닙니다.")
+    with st.expander("참고한 자료"):  # 근거는 글 사이에 넣지 않고, 눌러야 보이게 접어 둔다
+        for source in card["sources"]:
+            link = f" [{source['url']}]({source['url']})" if source["url"] else ""
+            st.markdown(f"- {source['text']}{link}")
+            used = card["places"].get(source["name"])
+            if used:
+                st.caption("참고한 곳: " + plain(" · ".join(used)))
+
+
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
+    """내 취향 페이지. 이름마다 탭 하나, 결과 지도는 마지막 탭에 둔다. 이름을 찾지 못했으면 탭 없이 지도만 보여준다."""
     data = page.build(bot, session)
-    st.subheader("내 취향")
+    st.header("내 취향", anchor=False)
     if data["unknown"]:
         st.info(f"아직 모르겠습니다. 질문 {data['questions']}개로는 기준을 넘는 취향을 찾지 못했습니다. 지도에 없는 취향일 수도 있습니다.")
-    for card in data["cards"]:
-        st.markdown(f"## {card['name']} ({card['name_en']})")
-        st.caption(card["field"])
-        show_picture(card["picture"])
-        st.markdown(plain(card["summary"]))
-        show_read(card["read"])
-        st.markdown("**특징**")
-        for line in card["features"]:
-            st.markdown(f"- {plain(line)}")
-        st.markdown("**뿌리**")
-        for line in card["roots"]:
-            st.markdown(f"- {plain(line)}")
-        st.markdown("**이웃 취향**")
-        if not card["neighbors"]:
-            st.markdown("- 기준을 넘는 이웃이 없습니다.")
-        for near in card["neighbors"]:
-            mark = " · 다른 분야" if near["other_field"] else ""
-            st.markdown(f"- {near['name']} ({near['field']}{mark})")
-        st.markdown("**더 알아가기**")
-        st.markdown(guide(card))
-        st.caption("링크를 누르면 그 서비스의 검색 결과가 새 창에서 열립니다. 검색 결과는 이 앱이 확인한 내용이 아닙니다.")
-        with st.expander("참고한 자료"):  # 근거는 글 사이에 넣지 않고, 눌러야 보이게 접어 둔다
-            for source in card["sources"]:
-                link = f" [{source['url']}]({source['url']})" if source["url"] else ""
-                st.markdown(f"- {source['text']}{link}")
-                used = card["places"].get(source["name"])
-                if used:
-                    st.caption("참고한 곳: " + plain(" · ".join(used)))
-    show_map(data["map"])
+    cards = data["cards"]
+    if not cards:
+        show_map(data["map"])
+        return
+    tabs = st.tabs([card["name"] for card in cards] + [MAP_TAB])
+    for card, tab in zip(cards, tabs):
+        with tab:
+            show_card(card)
+    with tabs[-1]:
+        show_map(data["map"])
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
