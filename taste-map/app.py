@@ -96,7 +96,7 @@ def setup() -> None:
             records = (st.session_state.seen, len(session.records))
             st.session_state.seen = len(session.records)
             # 이름을 말할 때는 그 취향의 사진(자유 라이선스, 있을 때만)을 함께 보여준다
-            picture = page.picture_of(action.name, pictures.read_pictures()) if action.kind == agent.NAME else None
+            picture = page.picture_of(bot.tastes[action.name], pictures.read_pictures()) if action.kind == agent.NAME else None
             say("assistant", message(bot, action), kind=action.kind, records=records, picture=picture)
 
 
@@ -191,8 +191,8 @@ def plain(text: str) -> str:
 
 
 def guide(card: dict) -> str:
-    """더 알아가기: 대표 예, 찾아볼 말, 요즘 소식을 한 묶음으로 적는다. 링크는 모두 검색 결과로 간다."""
-    lines = []
+    """더 알아가기: 영상, 대표 예, 찾아볼 말, 요즘 소식을 한 묶음으로 적는다. 링크는 모두 검색 결과로 간다."""
+    lines = ["- 영상으로 보기", f"  - {link_line(card['videos'])}"]
     if card["examples"]:
         lines.append("- 대표적인 것")
         lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["examples"]]
@@ -319,11 +319,12 @@ def show_map(data: dict) -> None:
 
 
 def show_picture(picture: dict | None) -> None:
-    """취향의 사진과 출처 표기. 사진이 없는 취향이면 아무것도 보여주지 않는다."""
+    """취향의 사진, 출처 표기, 다른 사진을 찾는 링크. 사진이 없는 취향이면 아무것도 보여주지 않는다."""
     if not picture:
         return
     st.image(picture["path"], width=PICTURE_WIDTH)
     st.caption(picture["credit"])
+    st.caption(f"{link_line([picture['more']])} · 이미지 검색 결과가 새 창에서 열립니다.")
 
 
 def show_read(read: dict | None) -> None:

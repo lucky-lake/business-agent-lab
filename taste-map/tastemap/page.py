@@ -61,10 +61,12 @@ def read_from(session: Session, name: str) -> dict | None:
     }
 
 
-def picture_of(name: str, shown: dict[str, pictures.Picture]) -> dict | None:
-    """화면에 보여줄 사진: 파일 경로와 출처 표기. 사진이 없는 이름이면 None이다."""
-    picture = shown.get(name)
-    return {"path": str(picture.path), "credit": picture.credit} if picture else None
+def picture_of(taste: vault.Taste, shown: dict[str, pictures.Picture]) -> dict | None:
+    """화면에 보여줄 사진: 파일 경로, 출처 표기, 다른 사진을 찾는 링크. 사진이 없는 이름이면 None이다."""
+    picture = shown.get(taste.name)
+    if not picture:
+        return None
+    return {"path": str(picture.path), "credit": picture.credit, "more": links.more_pictures(taste)}
 
 
 def build(
@@ -87,12 +89,13 @@ def build(
                 "name_en": taste.name_en,
                 "field": taste.field,
                 "summary": taste.summary,
-                "picture": picture_of(name, shown),  # 자유 라이선스 사진과 출처 표기. 없으면 None
+                "picture": picture_of(taste, shown),  # 자유 라이선스 사진, 출처 표기, 다른 사진 링크. 없으면 None
                 "read": read_from(session, name),  # 어느 답에서 읽었는지
                 "features": list(taste.features),
                 "roots": list(taste.roots),
                 "neighbors": near,
-                # 더 알아가기: 대표 예, 찾아볼 말(더 찾아보려면과 이름), 요즘 소식(최근 한 달의 검색 결과)
+                # 더 알아가기: 영상, 대표 예, 찾아볼 말(더 찾아보려면과 이름), 요즘 소식(최근 한 달의 검색 결과)
+                "videos": links.videos(taste),
                 "examples": [{"text": item, "links": links.for_example(taste, item)} for item in taste.examples[: config.PAGE_EXAMPLES]],
                 "more": [{"text": item, "links": links.for_item(taste, item)} for item in taste.more],
                 "links": links.for_taste(taste),

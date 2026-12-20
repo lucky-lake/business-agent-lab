@@ -72,7 +72,8 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
     assert [link["label"] for link in card["more"][0]["links"]] == ["구글", "유튜브"]
     assert card["links"] == links.for_taste(TASTES[0])
     assert [link["label"] for link in card["links"]] == ["유튜브", "구글", "인스타그램 #garam"]
-    # 더 알아가기: 대표 예는 정해 둔 수만큼만, 요즘 소식은 최근 한 달의 검색 결과로
+    # 더 알아가기: 영상은 모든 분야에, 대표 예는 정해 둔 수만큼만, 요즘 소식은 최근 한 달의 검색 결과로
+    assert card["videos"] == links.videos(TASTES[0]) and [link["label"] for link in card["videos"]][:2] == ["유튜브", "설명 영상"]
     assert config.PAGE_EXAMPLES == 3
     assert card["examples"] == [{"text": item, "links": links.for_example(TASTES[0], item)} for item in ("첫째 예", "둘째 예", "셋째 예")]
     assert card["recent"] == links.recent(TASTES[0]) and [link["label"] for link in card["recent"]] == ["공연", "전시", "새 소식"]
@@ -87,7 +88,8 @@ def test_page_shows_the_picture_with_its_credit(tmp_path):
     bot, session = talk()
     shown = {"가람": pictures.Picture("가람", Path("garam.jpg"), "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")}
     card = page.build(bot, session, tmp_path, shown)["cards"][0]
-    assert card["picture"] == {"path": "garam.jpg", "credit": shown["가람"].credit}
+    assert card["picture"] == {"path": "garam.jpg", "credit": shown["가람"].credit, "more": links.more_pictures(TASTES[0])}
+    assert card["picture"]["more"]["label"] == "다른 사진 보기"  # 사진 한 장으로 모자랄 때 더 찾아볼 수 있게 한다
     assert "사진·그림: Kim · CC0 · [출처](https://example.org/garam)" in card["picture"]["credit"]
 
 

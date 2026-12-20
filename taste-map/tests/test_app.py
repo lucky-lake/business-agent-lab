@@ -121,7 +121,8 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
     assert "**이 답에서 읽었습니다**" in shown and "이 답이 닿은 특징" in shown
     assert [item.value for item in app.text][0] == "많이 끌린다"
-    # 더 알아가기 한 묶음: 대표적인 것, 찾아볼 말, 요즘 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
+    # 더 알아가기 한 묶음: 영상, 대표적인 것, 찾아볼 말, 요즘 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
+    assert "- 영상으로 보기\n  - [유튜브](https://www.youtube.com/results?search_query=" in shown and "[설명 영상](" in shown
     assert "- 대표적인 것\n  - 가람의 대표 예(1958\\~1965) · [구글](https://www.google.com/search?q=" in shown
     assert "- 이런 말로 찾아보세요\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
     assert "  - 가람 · [유튜브](https://www.youtube.com/results?search_query=" in shown
@@ -161,12 +162,14 @@ def test_picture_is_shown_with_its_credit_when_naming_and_on_the_page(monkeypatc
     answer(app, "많이 끌린다")
     assert not app.exception
     assert len(app.get("image")) == 1 and shown["가람"].credit in texts(app)
+    assert "[다른 사진 보기](https://www.google.com/search?tbm=isch&q=" in texts(app)  # 이름을 말할 때도 다른 사진을 찾아볼 수 있다
     app.button(key="yes").click()
     app.run()
     app.button(key="finish").click()
     app.run()
     assert not app.exception
     assert len(app.get("image")) == 1 and texts(app).count(shown["가람"].credit) == 1  # 페이지의 이름 카드에 한 번
+    assert texts(app).count("[다른 사진 보기](") == 1
 
 
 def test_questions_and_answers_pile_up_as_a_conversation(app):

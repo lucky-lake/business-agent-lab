@@ -32,9 +32,9 @@ def test_item_links_search_for_the_item_and_the_taste_name():
 
 
 def test_link_kinds_follow_the_field():
-    assert [link["label"] for link in links.for_item(LOOK, "어떤 사진가")] == ["구글", "이미지"]
+    assert [link["label"] for link in links.for_item(LOOK, "어떤 사진가")] == ["구글", "이미지", "유튜브"]
     assert "tbm=isch" in links.for_item(LOOK, "어떤 사진가")[1]["url"]
-    assert [link["label"] for link in links.for_item(IDEA, "어떤 개념")] == ["구글"]
+    assert [link["label"] for link in links.for_item(IDEA, "어떤 개념")] == ["구글", "유튜브"]  # 유튜브는 모든 분야에 붙는다
 
     assert [link["label"] for link in links.for_taste(SOUND)] == ["유튜브", "구글", "인스타그램 #garampop"]
     look = links.for_taste(LOOK)
@@ -48,8 +48,8 @@ def test_example_links_search_for_the_example_itself():
     found = links.for_example(SOUND, "어떤 가수(某歌手), 『어떤 음반』(1981)")
     assert [link["label"] for link in found] == ["구글", "유튜브"]
     assert query(found[0]["url"]) == query(found[1]["url"]) == "어떤 가수(某歌手), 『어떤 음반』(1981)"  # 취향 이름을 덧붙이지 않는다
-    assert [link["label"] for link in links.for_example(LOOK, "어떤 사진가")] == ["구글", "이미지"]
-    assert [link["label"] for link in links.for_example(IDEA, "어떤 책")] == ["구글"]
+    assert [link["label"] for link in links.for_example(LOOK, "어떤 사진가")] == ["구글", "이미지", "유튜브"]
+    assert [link["label"] for link in links.for_example(IDEA, "어떤 책")] == ["구글", "유튜브"]
 
 
 def test_recent_links_search_the_last_month_with_words_that_fit_the_field():
@@ -65,3 +65,26 @@ def test_recent_links_search_the_last_month_with_words_that_fit_the_field():
 
 def test_no_instagram_link_without_an_english_name():
     assert [link["label"] for link in links.for_taste(Taste("라온", field="음악"))] == ["유튜브", "구글"]
+
+
+def test_video_links_are_given_for_every_field_with_a_word_for_the_field():
+    sound, idea = links.videos(SOUND), links.videos(IDEA)
+    assert [link["label"] for link in sound] == [link["label"] for link in idea] == ["유튜브", "설명 영상", "영어 설명 영상"]
+    assert all(link["url"].startswith("https://www.youtube.com/results?search_query=") for link in sound + idea)
+    assert [query(link["url"]) for link in sound] == ["가람 음악", "가람 음악 설명", "what is Garam Pop music"]
+    assert [query(link["url"]) for link in idea] == ["다솜 미학", "다솜 미학 설명", "what is dasom aesthetics"]
+    # 영어 이름이 없으면 영어 설명 영상은 빼고, 분야를 모르면 이름만으로 찾는다
+    plain = links.videos(Taste("마루", field="모르는 분야"))
+    assert [(link["label"], query(link["url"])) for link in plain] == [("유튜브", "마루"), ("설명 영상", "마루 설명")]
+
+
+def test_the_field_word_is_not_repeated_when_the_name_already_has_it():
+    street = Taste("거리 사진", name_en="Street photography", field="사진")
+    assert [query(link["url"]) for link in links.videos(street)] == ["거리 사진", "거리 사진 설명", "what is Street photography"]
+    assert query(links.more_pictures(street)["url"]) == "거리 사진"
+
+
+def test_more_pictures_link_is_an_image_search_for_the_name_and_the_field():
+    more = links.more_pictures(IDEA)
+    assert more["label"] == "다른 사진 보기" and "tbm=isch" in more["url"]
+    assert query(more["url"]) == "다솜 미학"
