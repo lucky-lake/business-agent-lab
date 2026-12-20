@@ -127,11 +127,11 @@ def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, li
 
 
 def judge_name(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
-    yes, no = st.columns(2)
+    yes, no, _ = st.columns([1, 1, 2])  # 두 단추를 붙여 둔다. 좁은 화면에서는 한 줄씩 꽉 찬다
     picked = None
-    if yes.button("맞다", key="yes"):
+    if yes.button("맞다", key="yes", width="stretch"):
         picked = True
-    if no.button("아니다", key="no"):
+    if no.button("아니다", key="no", width="stretch"):
         picked = False
     if picked is not None:
         bot.judge(session, action.name, picked)
@@ -176,7 +176,8 @@ def take_answer(bot: agent.Agent, session: agent.Session, action: agent.Action) 
 
 
 def link_line(found: list[dict]) -> str:
-    return " · ".join(f"[{link['label']}]({link['url']})" for link in found)
+    """검색 링크 한 줄. 링크마다 단추 모양으로 보이므로(assets/terminal.css) 사이에는 빈칸만 둔다."""
+    return " ".join(f"[{link['label']}]({link['url']})" for link in found)
 
 
 def plain(text: str) -> str:

@@ -119,3 +119,52 @@
 [data-testid="stChatInput"]:focus-within {
   border-color: #d9895b;
 }
+
+/* 글자 크기: 브라우저에서 정한 글자 크기를 따른다(기본값 16px이면 15px). 좁은 화면에서는 한 단계 크게 */
+html {
+  font-size: 93.75% !important;
+}
+@media (max-width: 640px) {
+  html {
+    font-size: 106.25% !important;
+  }
+  [data-testid="stChatInputTextArea"] {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* 캡션: 통째로 흐리게 하지 않고 글자색을 정한다. 캡션 안의 링크가 함께 흐려지지 않는다 */
+[data-testid="stCaptionContainer"] {
+  opacity: 1 !important;
+  color: #949497 !important;
+}
+[data-testid="stCaptionContainer"] a {
+  display: inline-block;
+  padding: 0.45rem 0.3rem;
+  margin: -0.45rem 0;
+}
+
+/* 더 알아가기의 검색 링크(목록 안의 목록에 있는 링크): 단추 모양으로 누르는 자리를 넓힌다 */
+[data-testid="stMarkdownContainer"] li li a {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  margin: 0.15rem 0;
+  border: 1px solid #3a3a3f;
+  border-radius: 999px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+/* 손가락으로 누르는 화면: 단추와 검색 링크의 높이를 44px 이상으로 */
+@media (pointer: coarse), (max-width: 640px) {
+  [data-testid="stButton"] button {
+    min-height: 44px;
+  }
+  [data-testid="stChatInputSubmitButton"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  [data-testid="stMarkdownContainer"] li li a {
+    padding: 0.55rem 0.8rem;
+  }
+}
