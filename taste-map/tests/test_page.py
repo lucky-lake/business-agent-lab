@@ -86,11 +86,15 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
 
 def test_page_shows_the_picture_with_its_credit(tmp_path):
     bot, session = talk()
-    shown = {"가람": pictures.Picture("가람", Path("garam.jpg"), "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")}
-    card = page.build(bot, session, tmp_path, shown)["cards"][0]
-    assert card["picture"] == {"path": "garam.jpg", "credit": shown["가람"].credit, "more": links.more_pictures(TASTES[0])}
+    first = pictures.Picture("가람", Path("garam.jpg"), "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")
+    second = pictures.Picture("가람", Path("garam-2.jpg"), "가람의 대표 예", "Lee", "CC BY 4.0", "", "https://example.org/garam-2")
+    card = page.build(bot, session, tmp_path, {"가람": [first, second]})["cards"][0]
+    assert card["picture"] == {"path": "garam.jpg", "credit": first.credit, "more": links.more_pictures(TASTES[0])}
     assert card["picture"]["more"]["label"] == "다른 사진 보기"  # 사진 한 장으로 모자랄 때 더 찾아볼 수 있게 한다
     assert "사진·그림: Kim · CC0 · [출처](https://example.org/garam)" in card["picture"]["credit"]
+    # 대표 사진 말고 표에 더 적힌 사진은 따로 담는다. 한 장뿐이면 비어 있다
+    assert card["pictures"] == [{"path": "garam-2.jpg", "credit": second.credit}]
+    assert page.build(bot, session, tmp_path, {"가람": [first]})["cards"][0]["pictures"] == []
 
 
 def test_page_lists_the_places_used_in_each_source(tmp_path):

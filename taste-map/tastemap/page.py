@@ -6,7 +6,7 @@
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
 맞다고 한 이름이 있든 없든, 결과 지도에 그릴 것(mapview)을 함께 담는다.
-자유 라이선스 사진이 있는 이름에는 사진과 출처 표기를 함께 담는다(pictures).
+자유 라이선스 사진이 있는 이름에는 사진과 출처 표기를 함께 담는다(pictures). 대표 사진 한 장과, 설명과 대표 예에 나오는 것의 사진들이다.
 """
 
 from __future__ import annotations
@@ -61,16 +61,21 @@ def read_from(session: Session, name: str) -> dict | None:
     }
 
 
-def picture_of(taste: vault.Taste, shown: dict[str, pictures.Picture]) -> dict | None:
-    """화면에 보여줄 사진: 파일 경로, 출처 표기, 다른 사진을 찾는 링크. 사진이 없는 이름이면 None이다."""
-    picture = shown.get(taste.name)
-    if not picture:
+def picture_of(taste: vault.Taste, shown: dict[str, list[pictures.Picture]]) -> dict | None:
+    """화면에 보여줄 대표 사진: 파일 경로, 출처 표기, 다른 사진을 찾는 링크. 사진이 없는 이름이면 None이다."""
+    found = shown.get(taste.name)
+    if not found:
         return None
-    return {"path": str(picture.path), "credit": picture.credit, "more": links.more_pictures(taste)}
+    return {"path": str(found[0].path), "credit": found[0].credit, "more": links.more_pictures(taste)}
+
+
+def other_pictures(taste: vault.Taste, shown: dict[str, list[pictures.Picture]]) -> list[dict]:
+    """대표 사진 말고 더 보여줄 사진들: 설명과 대표 예에 나오는 것의 사진. 파일 경로와 출처 표기."""
+    return [{"path": str(picture.path), "credit": picture.credit} for picture in shown.get(taste.name, [])[1:]]
 
 
 def build(
-    bot: Agent, session: Session, vault_dir: Path = vault.VAULT, shown: dict[str, pictures.Picture] | None = None
+    bot: Agent, session: Session, vault_dir: Path = vault.VAULT, shown: dict[str, list[pictures.Picture]] | None = None
 ) -> dict:
     weights = bot.weights(session)
     shown = pictures.read_pictures() if shown is None else shown
@@ -90,6 +95,7 @@ def build(
                 "field": taste.field,
                 "summary": taste.summary,
                 "picture": picture_of(taste, shown),  # 자유 라이선스 사진, 출처 표기, 다른 사진 링크. 없으면 None
+                "pictures": other_pictures(taste, shown),  # 설명과 대표 예에 나오는 것의 사진(있을 때만)
                 "read": read_from(session, name),  # 어느 답에서 읽었는지
                 "features": list(taste.features),
                 "roots": list(taste.roots),

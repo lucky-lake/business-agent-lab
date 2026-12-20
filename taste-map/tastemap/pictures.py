@@ -3,6 +3,7 @@
 사진은 자유 라이선스 자료만 쓴다. 표(data/taste_images.csv)에 취향 이름, 파일, 무엇의 사진인지, 만든 사람, 라이선스, 자료가 있는 주소를 적고,
 화면에는 사진마다 이 내용을 함께 보여준다. 만든 사람, 라이선스, 주소는 위키미디어 공용의 등록 정보에서 옮겨 적은 값이다.
 표에 없는 취향은 사진 없이 보여준다. 파일은 모두 원본의 크기를 줄인 것이다.
+한 취향에 줄이 여럿이면 첫 줄이 대표 사진이고, 나머지는 설명과 대표 예에 나오는 것의 사진이다.
 """
 
 from __future__ import annotations
@@ -39,18 +40,18 @@ class Picture:
         return f"{self.shows} · 사진·그림: {self.author} · {terms} · [출처]({self.source}) · {CHANGED}"
 
 
-def read_pictures(table: Path = TABLE, folder: Path = FOLDER) -> dict[str, Picture]:
-    """취향 이름 → 사진. 자유 라이선스가 아니거나 파일이 없는 줄은 뺀다."""
+def read_pictures(table: Path = TABLE, folder: Path = FOLDER) -> dict[str, list[Picture]]:
+    """취향 이름 → 사진들(표에 적힌 순서, 첫 장이 대표 사진). 자유 라이선스가 아니거나 파일이 없는 줄은 뺀다."""
     if not Path(table).exists():
         return {}
     with open(table, encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
-    found = {}
+    found: dict[str, list[Picture]] = {}
     for row in rows:
         path = Path(folder) / row["file"]
         if not is_free(row["license"]) or not path.is_file():
             continue
-        found[row["name_ko"]] = Picture(
-            row["name_ko"], path, row["shows"], row["author"], row["license"], row["license_url"], row["source"]
+        found.setdefault(row["name_ko"], []).append(
+            Picture(row["name_ko"], path, row["shows"], row["author"], row["license"], row["license_url"], row["source"])
         )
     return found

@@ -14,7 +14,7 @@ def table(tmp_path, *rows):
 def test_reads_the_picture_and_its_credit(tmp_path):
     (tmp_path / "garam.jpg").write_bytes(b"x")
     rows = table(tmp_path, "가람,garam.jpg,가람의 사진,Kim,CC BY 4.0,https://example.org/by,https://example.org/garam")
-    picture = pictures.read_pictures(rows, tmp_path)["가람"]
+    (picture,) = pictures.read_pictures(rows, tmp_path)["가람"]
     assert picture.path == tmp_path / "garam.jpg"
     # 무엇의 사진인지, 사진이나 그림을 만든 사람, 라이선스, 자료가 있는 곳, 바꾼 것을 함께 적는다
     assert picture.credit == "가람의 사진 · 사진·그림: Kim · [CC BY 4.0](https://example.org/by) · [출처](https://example.org/garam) · 크기를 줄임"
@@ -23,7 +23,22 @@ def test_reads_the_picture_and_its_credit(tmp_path):
 def test_public_domain_credit_has_no_license_link(tmp_path):
     (tmp_path / "garam.jpg").write_bytes(b"x")
     rows = table(tmp_path, "가람,garam.jpg,가람의 사진,Kim,Public domain,,https://example.org/garam")
-    assert "· Public domain ·" in pictures.read_pictures(rows, tmp_path)["가람"].credit
+    assert "· Public domain ·" in pictures.read_pictures(rows, tmp_path)["가람"][0].credit
+
+
+def test_a_taste_can_have_several_pictures_in_the_order_of_the_table(tmp_path):
+    for name in ("garam.jpg", "garam-2.jpg", "narae.jpg"):
+        (tmp_path / name).write_bytes(b"x")
+    rows = table(
+        tmp_path,
+        "가람,garam.jpg,가람의 사진,Kim,CC0,,https://example.org/garam",  # 첫 줄이 대표 사진이다
+        "나래,narae.jpg,나래의 사진,Kim,CC0,,https://example.org/narae",
+        "가람,garam-2.jpg,가람의 대표 예,Lee,CC BY 4.0,,https://example.org/garam-2",
+        "가람,none.jpg,파일이 없는 사진,Lee,CC0,,https://example.org/none",
+    )
+    shown = pictures.read_pictures(rows, tmp_path)
+    assert [picture.shows for picture in shown["가람"]] == ["가람의 사진", "가람의 대표 예"]
+    assert len(shown["나래"]) == 1
 
 
 def test_skips_pictures_that_are_not_free_or_have_no_file(tmp_path):
@@ -49,10 +64,12 @@ def test_repository_pictures_are_free_and_credited():
     with open(pictures.TABLE, encoding="utf-8-sig") as file:
         listed = len(file.read().strip().splitlines()) - 1
     shown = pictures.read_pictures()
-    assert len(shown) == listed  # 빠진 줄이 없다
+    assert sum(len(found) for found in shown.values()) == listed  # 빠진 줄이 없다
     names = {row["name_ko"] for row in vault.map_rows()}
-    for name, picture in shown.items():
-        assert name in names
-        assert picture.shows and picture.author
-        assert picture.source.startswith("https://commons.wikimedia.org/wiki/File:")
-        assert picture.path.stat().st_size < 150_000  # 크기를 줄인 파일만 둔다
+    assert set(shown) == names  # 15개 모두에 대표 사진이 있다
+    for name, found in shown.items():
+        assert len({picture.path for picture in found}) == len(found) <= 3  # 대표 사진 한 장에 두 장까지 더한다
+        for picture in found:
+            assert picture.shows and picture.author
+            assert picture.source.startswith("https://commons.wikimedia.org/wiki/File:")
+            assert picture.path.stat().st_size < 150_000  # 크기를 줄인 파일만 둔다

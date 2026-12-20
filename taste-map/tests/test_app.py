@@ -155,20 +155,24 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
 def test_picture_is_shown_with_its_credit_when_naming_and_on_the_page(monkeypatch, app):
     """사진이 있는 취향은 이름을 말할 때와 내 취향 페이지에서 사진과 출처 표기를 함께 보여준다."""
     file = next(pictures.FOLDER.glob("*.png"))  # 저장소에 있는 사진 파일 하나를 빌려 쓴다
-    shown = {"가람": pictures.Picture("가람", file, "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")}
-    monkeypatch.setattr(pictures, "read_pictures", lambda *args, **kwargs: shown)
+    first = pictures.Picture("가람", file, "가람의 사진", "Kim", "CC0", "", "https://example.org/garam")
+    second = pictures.Picture("가람", file, "가람의 대표 예", "Lee", "CC0", "", "https://example.org/garam-2")
+    monkeypatch.setattr(pictures, "read_pictures", lambda *args, **kwargs: {"가람": [first, second]})
     answer(app, "빨강 빛이 도는 것이 좋다")
     assert not app.get("image") and "사진·그림" not in texts(app)  # 이름을 말하기 전에는 사진이 없다
     answer(app, "많이 끌린다")
     assert not app.exception
-    assert len(app.get("image")) == 1 and shown["가람"].credit in texts(app)
+    assert len(app.get("image")) == 1 and first.credit in texts(app)  # 이름을 말할 때는 대표 사진 한 장만
+    assert second.credit not in texts(app)
     assert "[다른 사진 보기](https://www.google.com/search?tbm=isch&q=" in texts(app)  # 이름을 말할 때도 다른 사진을 찾아볼 수 있다
     app.button(key="yes").click()
     app.run()
     app.button(key="finish").click()
     app.run()
     assert not app.exception
-    assert len(app.get("image")) == 1 and texts(app).count(shown["가람"].credit) == 1  # 페이지의 이름 카드에 한 번
+    # 페이지의 이름 카드에는 대표 사진과, 설명 아래에 표에 더 적힌 사진이 출처 표기와 함께 한 번씩 나온다
+    assert len(app.get("image")) == 2
+    assert texts(app).count(first.credit) == 1 and texts(app).count(second.credit) == 1
     assert texts(app).count("[다른 사진 보기](") == 1
 
 

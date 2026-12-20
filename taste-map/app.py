@@ -327,6 +327,15 @@ def show_picture(picture: dict | None) -> None:
     st.caption(f"{link_line([picture['more']])} · 이미지 검색 결과가 새 창에서 열립니다.")
 
 
+def show_more_pictures(found: list[dict]) -> None:
+    """설명과 대표 예에 나오는 것의 사진. 한 줄에 두 장씩 놓고 사진마다 출처 표기를 단다. 좁은 화면에서는 한 줄에 한 장이 된다."""
+    for start in range(0, len(found), 2):
+        for column, picture in zip(st.columns(2), found[start : start + 2]):
+            with column:
+                st.image(picture["path"], width="stretch")
+                st.caption(picture["credit"])
+
+
 def show_read(read: dict | None) -> None:
     """이 이름을 어느 답에서 읽었는지 보여준다. 답은 대화의 사용자 줄과 같은 모양으로, 글자 그대로 보여준다."""
     if not read:
@@ -349,11 +358,15 @@ def show_read(read: dict | None) -> None:
 
 
 def show_card(card: dict) -> None:
-    """이름 카드 하나. 제목은 이름(h3) 아래에 특징·뿌리·이웃 취향·더 알아가기(h4)가 온다."""
+    """이름 카드 하나. 제목은 이름(h3) 아래에 특징·뿌리·이웃 취향·더 알아가기(h4)가 온다.
+
+    대표 사진은 설명 위에, 설명과 대표 예에 나오는 것의 사진은 설명 바로 아래에 둔다.
+    """
     st.subheader(f"{card['name']} ({card['name_en']})", anchor=False)
     st.caption(card["field"])
     show_picture(card["picture"])
     st.markdown(plain(card["summary"]))
+    show_more_pictures(card["pictures"])
     show_read(card["read"])
     st.markdown("#### 특징")
     for line in card["features"]:
