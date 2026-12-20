@@ -136,6 +136,11 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert [point["name"] for point in spec["layer"][1]["data"]["values"]] == ["가람"]  # 살핀 순서. 답하지 않은 질문은 세지 않는다
     assert nodes["가람"]["order"] == "1" and nodes["나래"]["order"] == ""
     assert [item["field"] for item in spec["layer"][-1]["encoding"]["tooltip"]] == ["title", "field", "summary", "note"]
+    # 점을 누르는 순간 그 점을 고르고, 고른 점에 테두리를 두른다. 이름이 적혀 있지 않던 취향은 이름을 적는다
+    pick = spec["layer"][-1]["params"][0]
+    assert pick["select"]["on"] == "pointerdown" and pick["select"]["fields"] == ["name"]
+    assert [layer["encoding"]["opacity"]["condition"]["param"] for layer in spec["layer"][7:10]] == [pick["name"]] * 3
+    assert [node["name"] for node in spec["layer"][9]["data"]["values"]] == ["다솜"]
     assert "- 다솜 (Dasom) · 사진 · 그 밖의 취향 · 따로 묻지 않음" in shown  # 지도를 글로도 볼 수 있다
     # 근거는 문장에 붙이지 않고, 접어 둔 '참고한 자료'에 출처와 참고한 곳만 보여준다
     assert "#### 특징" in shown and "- 빨강 빛의 첫 특징" in shown and "(kim-2020-test" not in shown

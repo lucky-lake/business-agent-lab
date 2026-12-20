@@ -39,6 +39,7 @@ MAP_SIZES = {mapview.MINE: 420, mapview.NEAR: 260, mapview.ASKED: 180, mapview.R
 MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monospace"
 PICTURE_WIDTH = 360  # 취향 사진의 폭(픽셀)
 MAP_TAB = "취향지도"  # 내 취향 페이지의 마지막 탭
+MAP_PICK = "pick"  # 결과 지도에서 누른 점을 가리키는 선택의 이름
 
 
 def show_frame() -> None:
@@ -203,9 +204,10 @@ def guide(card: dict) -> str:
 
 
 def map_spec(data: dict) -> dict:
-    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 순서, 이름, 마우스를 올리는 자리를 겹친다.
+    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 순서, 이름, 누른 점의 표시, 누르고 마우스를 올리는 자리를 겹친다.
 
     이름과 순서는 바탕색 테두리와 글자, 두 겹으로 그린다.
+    점을 누르면 그 순간(pointerdown) 테두리가 생기고, 이름이 적혀 있지 않던 취향이면 이름이 나온다. 서버를 거치지 않는다.
     """
     kinds = list(MAP_COLORS)
     scale = {"domain": [-0.14, 1.14]}  # 가장자리의 점과 이름이 잘리지 않게 둘레를 비운다
@@ -216,12 +218,16 @@ def map_spec(data: dict) -> dict:
     nodes = data["nodes"]
     named = [node for node in nodes if node["label"]]
     asked = [node for node in nodes if node["order"]]
+    unnamed = [node for node in nodes if not node["label"]]  # 이름을 적지 않은 취향. 누르면 이름을 적는다
     # 이름이 그림 밖으로 나갈 때만 안쪽으로 붙인다(좁은 화면의 양쪽 끝 점). 글자 하나의 폭을 13픽셀로 어림한다
     half = "6.5 * length(datum.label)"
     edge = f"scale('x', datum.x) + {half} > width ? 'right' : scale('x', datum.x) - {half} < 0 ? 'left' : 'center'"
     name_mark = {"type": "text", "dy": -20, "fontSize": 13, "fontWeight": "bold", "align": {"expr": edge}}
     order_mark = {"type": "text", "dx": 15, "dy": 13, "align": "left", "fontSize": 11}
     halo = {"color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5}  # 글자 뒤에 까는 바탕색 테두리. 선이나 점과 겹쳐도 읽힌다
+    picked = {"condition": {"param": MAP_PICK, "empty": False, "value": 1}, "value": 0}  # 누른 점에서만 보인다
+    pick_mark = {**name_mark, "align": {"expr": edge.replace("datum.label", "datum.name")}}
+    pick_text = {**at, "text": {"field": "name", "type": "nominal"}, "opacity": picked}
     return {
         "height": 440,
         "background": "transparent",
@@ -262,9 +268,19 @@ def map_spec(data: dict) -> dict:
             {"data": {"values": asked}, "mark": {**order_mark, "color": MAP_INK}, "encoding": {**at, "text": {"field": "order", "type": "nominal"}}},
             {"data": {"values": named}, "mark": {**name_mark, **halo}, "encoding": {**at, "text": {"field": "label", "type": "nominal"}}},
             {"data": {"values": named}, "mark": {**name_mark, "color": MAP_INK}, "encoding": {**at, "text": {"field": "label", "type": "nominal"}}},
+            # 누른 점의 표시: 점 둘레의 테두리, 그리고 이름이 적혀 있지 않던 취향의 이름
             {
-                # 마우스를 올리는 자리는 점보다 넓게 잡는다. 보이지 않는 원이 설명을 띄운다
                 "data": {"values": nodes},
+                "mark": {"type": "point", "shape": "circle", "size": 900, "color": MAP_INK, "strokeWidth": 2},
+                "encoding": {**at, "opacity": picked},
+            },
+            {"data": {"values": unnamed}, "mark": {**pick_mark, **halo}, "encoding": pick_text},
+            {"data": {"values": unnamed}, "mark": {**pick_mark, "color": MAP_INK}, "encoding": pick_text},
+            {
+                # 누르고 마우스를 올리는 자리는 점보다 넓게 잡는다. 보이지 않는 원이 누름을 받고 설명을 띄운다
+                "data": {"values": nodes},
+                # 누르는 순간 고른다. 빈 곳을 누르면 풀린다
+                "params": [{"name": MAP_PICK, "select": {"type": "point", "fields": ["name"], "on": "pointerdown", "toggle": False}}],
                 "mark": {"type": "circle", "opacity": 0, "size": 1100},
                 "encoding": {
                     **at,
@@ -281,7 +297,7 @@ def map_spec(data: dict) -> dict:
 
 
 def show_map(data: dict) -> None:
-    """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 마우스를 올리면 이름과 설명이 나온다.
+    """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 누르면 이름이, 마우스를 올리면 이름과 설명이 나온다.
 
     설명은 포인터가 움직일 때만 뜨고 점을 눌러서는 뜨지 않으므로, 손가락으로 쓰는 화면에는 글로 보는 쪽을 알려 준다.
     """
@@ -289,7 +305,7 @@ def show_map(data: dict) -> None:
     st.subheader("취향지도에서 보기", anchor=False)
     st.caption(
         f"지도에 있는 취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 취향을 살핀 순서입니다(전체를 묻는 첫 질문은 뺐습니다). "
-        "점에 마우스를 올리면 그 취향의 이름과 설명이 나옵니다. 손가락으로 쓰는 화면에서는 아래 '지도의 취향을 글로 보기'에서 같은 내용을 볼 수 있습니다."
+        "점을 누르면 그 취향의 이름이 표시되고, 마우스를 올리면 설명이 나옵니다. 손가락으로 쓰는 화면에서는 설명을 아래 '지도의 취향을 글로 보기'에서 볼 수 있습니다."
     )
     mine = [node["name"] for node in nodes if node["kind"] == mapview.MINE]
     alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 살핀 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
