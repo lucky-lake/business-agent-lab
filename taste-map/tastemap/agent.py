@@ -19,6 +19,7 @@ import random
 from dataclasses import dataclass, field
 
 from . import config, jev, questions, trace
+from .josa import josa
 from .questions import Question
 from .vault import Taste
 
@@ -128,13 +129,16 @@ class Agent:
         can_name = bool(ranked) and len(session.named) < config.MAX_NAMES
         if can_name and weights[ranked[0]] >= config.NAME_WEIGHT:
             name = ranked[0]
-            reason = f"'{name}'의 가중치가 {weights[name]:.2f}로 기준 {config.NAME_WEIGHT}을 넘어 이름을 말한다."
+            weight, bar = f"{weights[name]:.2f}", str(config.NAME_WEIGHT)
+            reason = f"'{name}'의 가중치가 {weight}{josa(weight, '로')} 기준 {bar}{josa(bar, '을')} 넘어 이름을 말한다."
             action = Action(NAME, reason, name=name)
         elif can_name and not session.confirmed and weights[ranked[0]] >= config.WEAK_NAME_WEIGHT and self._stuck(session, ranked[0], left):
             name = ranked[0]
+            weight, low = f"{weights[name]:.2f}", str(config.WEAK_NAME_WEIGHT)
             reason = (
-                f"'{name}'은 {self._stuck(session, name, left)} 더 물을 수 없다. 가중치 {weights[name]:.2f}는 기준 {config.NAME_WEIGHT}에 못 미치지만 "
-                f"낮은 기준 {config.WEAK_NAME_WEIGHT}은 넘어, 확신이 낮다고 밝히고 이름을 묻는다."
+                f"'{name}'{josa(name, '은')} {self._stuck(session, name, left)} 더 물을 수 없다. "
+                f"가중치 {weight}{josa(weight, '는')} 기준 {config.NAME_WEIGHT}에 못 미치지만 "
+                f"낮은 기준 {low}{josa(low, '은')} 넘어, 확신이 낮다고 밝히고 이름을 묻는다."
             )
             action = Action(NAME, reason, name=name, weak=True)
         elif len(session.named) >= config.MAX_NAMES:
@@ -144,7 +148,8 @@ class Agent:
         elif not left:
             action = Action(FINISH, "남은 질문이 없어 끝낸다.")
         elif session.confirmed and (not ranked or weights[ranked[0]] < config.NARROW_WEIGHT) and not check:
-            action = Action(FINISH, f"맞다고 한 이름이 있고, 남은 취향 중 가중치가 {config.NARROW_WEIGHT}을 넘는 것도 더 확인할 이웃도 없어 끝낸다.")
+            bar = str(config.NARROW_WEIGHT)
+            action = Action(FINISH, f"맞다고 한 이름이 있고, 남은 취향 중 가중치가 {bar}{josa(bar, '을')} 넘는 것도 더 확인할 이웃도 없어 끝낸다.")
         else:
             choice = self._choose(session, weights, ranked, left, check)
             if choice is None:
@@ -212,16 +217,16 @@ class Agent:
         if weights[top] >= config.NARROW_WEIGHT:
             if top in probes:
                 how = "다른 특징으로 한 번 더 확인한다." if top in probed else "직접 확인한다."
-                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f})을 {how}", None
+                return probes[top], f"가중치가 가장 높은 '{top}'({weights[top]:.2f}){josa(top, '을')} {how}", None
             near = [name for name in self.neighbors(top) if name in probes and name not in session.named]
             if near:
                 name = max(near, key=lambda item: weights[item])
-                return probes[name], f"'{top}'은 이미 물었으므로, 지도에서 이웃인 '{name}'을 확인한다.", None
+                return probes[name], f"'{top}'{josa(top, '은')} 이미 물었으므로, 지도에서 이웃인 '{name}'{josa(name, '을')} 확인한다.", None
 
         if check:
             name, of = check
             other = " 분야가 다른" if self.tastes[name].field != self.tastes[of].field else ""
-            return probes[name], f"'{of}'이 맞다고 했으므로, 지도에서 이웃인{other} '{name}'도 끌리는지 확인한다.", of
+            return probes[name], f"'{of}'{josa(of, '이')} 맞다고 했으므로, 지도에서 이웃인{other} '{name}'도 끌리는지 확인한다.", of
         if session.confirmed:
             return None  # 맞다고 한 이름이 있으면 먼 영역은 더 살피지 않는다
 
@@ -229,9 +234,9 @@ class Agent:
         far = [name for name in candidates if name not in covered]
         if far:
             name = far[0]
-            return probes[name], f"기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다.", None
+            return probes[name], f"기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
         name = candidates[0]
-        return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f})을 묻는다.", None
+        return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
 
     def observe(self, session: Session, question: Question, answer: str) -> dict[str, float]:
         """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다.
@@ -265,8 +270,8 @@ class Agent:
         session.named.append(name)
         if yes:
             session.confirmed.append(name)
-            self._record(session, trace.ANSWER, name, f"사용자가 '{name}'이 맞다고 답함.")
+            self._record(session, trace.ANSWER, name, f"사용자가 '{name}'{josa(name, '이')} 맞다고 답함.")
         else:
             session.rejected.append(name)
             session.evidence[name] += logit(config.PROBABILITY_FLOOR)
-            self._record(session, trace.ANSWER, name, f"사용자가 '{name}'은 아니라고 답함. 가중치를 낮추고 다시 좁힌다.")
+            self._record(session, trace.ANSWER, name, f"사용자가 '{name}'{josa(name, '은')} 아니라고 답함. 가중치를 낮추고 다시 좁힌다.")

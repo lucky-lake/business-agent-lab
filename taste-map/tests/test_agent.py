@@ -339,3 +339,20 @@ def test_trace_keeps_what_was_seen_and_can_hide_names():
     hidden = trace.masked(record, bot.names, shown=[])
     assert "가람" not in hidden and "어떤 취향" in hidden
     assert trace.masked(record, bot.names, shown=["가람"]) == record.reason
+
+
+def test_reasons_pick_the_particle_that_fits_the_name():
+    """받침이 없는 이름에는 '를', '가'를 쓰고, 이름을 가리면 가린 말에 맞춰 바꾼다."""
+    bot, _ = make(likes("나래"))
+    session = bot.start()
+    bot.observe(session, bot.next(session).question, "글")
+    bot.next(session)
+    asked = session.records[-1]
+    weight = f"{bot.weights(session)['나래']:.2f}"
+    assert f"'나래'({weight})를 직접 확인한다." in asked.reason
+    assert f"어떤 취향({weight})을 직접 확인한다." in trace.masked(asked, bot.names, shown=[])
+    bot.judge(session, "나래", True)
+    assert session.records[-1].reason == "사용자가 '나래'가 맞다고 답함."
+    bot.judge(session, "가람", False)
+    assert session.records[-1].reason.startswith("사용자가 '가람'은 아니라고 답함.")
+    assert trace.masked(session.records[-1], bot.names, shown=[]).startswith("사용자가 어떤 취향은 아니라고 답함.")
