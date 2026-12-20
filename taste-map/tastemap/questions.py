@@ -24,6 +24,7 @@ class Question:
     id: str
     text: str
     taste: str | None  # 이 질문이 살피는 취향. 여는 질문은 None
+    lines: tuple[str, ...] = ()  # 이 질문이 물은 특징 문장. 여는 질문은 비어 있다
 
 
 def opening() -> Question:
@@ -51,7 +52,7 @@ def probe(taste: Taste, index: int = 0) -> Question | None:
     examples = [item for item in taste.examples if hides_name(taste, item)]
     if index < len(examples):
         text += f"\n예: {examples[index]}"
-    return Question(f"probe:{taste.name}:{index + 1}", text, taste.name)
+    return Question(f"probe:{taste.name}:{index + 1}", text, taste.name, tuple(lines))
 
 
 def bank(tastes: list[Taste]) -> list[Question]:

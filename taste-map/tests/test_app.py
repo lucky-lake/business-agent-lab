@@ -114,6 +114,9 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert f"**{agent.PAGE}**" in shown
     for expected in ("## 가람 (Garam)", "**뿌리**", "- 가람의 뿌리", "**이웃 취향**", "- 나래 (영화 · 다른 분야)", "- kim-2020-test", "**더 알아가기**", "인스타그램 #garam"):
         assert expected in shown
+    # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
+    assert "**이 답에서 읽었습니다**" in shown and "이 답이 닿은 특징" in shown
+    assert [item.value for item in app.text][0] == "많이 끌린다"
     # 더 알아가기 한 묶음: 대표적인 것, 찾아볼 말, 요즘 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
     assert "- 대표적인 것\n  - 가람의 대표 예(1958\\~1965) · [구글](https://www.google.com/search?q=" in shown
     assert "- 이런 말로 찾아보세요\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown

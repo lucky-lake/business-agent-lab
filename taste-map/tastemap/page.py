@@ -2,6 +2,7 @@
 
 사용자가 맞다고 한 이름마다 이름, 한 줄 설명, 특징, 뿌리, 이웃 취향, 더 알아가기(대표 예, 찾아볼 말, 요즘 소식), 출처를 담는다.
 출처마다, 한 줄 설명·특징·뿌리의 문장이 그 자료의 어디를 참고했는지(노트에 적힌 위치)를 함께 담는다.
+이름마다, 사용자의 답 가운데 어느 답에서 그 이름을 읽었는지도 담는다. 답은 화면에 보여줄 뿐 파일에 남기지 않는다.
 맞다고 한 이름이 없으면 억지로 고르지 않고 "아직 모르겠다"로 둔다.
 이웃 취향은 지도에서 이어진 것 가운데 가중치가 기준값을 넘는 것만 보여준다.
 맞다고 한 이름이 있든 없든, 결과 지도에 그릴 것(mapview)을 함께 담는다.
@@ -12,7 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import config, links, mapview, vault
-from .agent import Agent, Session
+from .agent import Agent, Session, shift
 
 
 def source_info(name: str, vault_dir: Path = vault.VAULT) -> dict:
@@ -38,6 +39,27 @@ def places(taste: vault.Taste) -> dict[str, list[str]]:
     return {source: wheres for source, wheres in found.items() if wheres}
 
 
+def read_from(session: Session, name: str) -> dict | None:
+    """이 이름을 어느 답에서 읽었는지. 가중치를 가장 크게 올린 답 하나와 그 답을 받은 질문이 물은 특징을 준다.
+
+    올린 크기가 같으면 이 취향을 바로 물은 질문의 답을 먼저 고른다. 물은 특징을 함께 보여줄 수 있기 때문이다.
+    이 취향을 바로 물었는데 가중치를 내린 답이 있으면, 그 질문이 물은 특징을 '덜 끌린 쪽'으로 준다.
+    가중치를 올린 답이 없으면 None이다.
+    """
+    moves = [(shift(turn.seen[name], turn.question.taste == name), turn) for turn in session.turns if name in turn.seen]
+    ups = [(move, turn) for move, turn in moves if move > 0]
+    if not ups:
+        return None
+    _, best = max(ups, key=lambda item: (item[0], item[1].question.taste == name))
+    direct = best.question.taste == name
+    return {
+        "answer": best.answer,
+        "asked": best.question.taste,  # 그 답을 받은 질문이 물은 취향. 여는 질문이면 None, 이웃을 물은 질문이면 이웃의 이름
+        "features": list(best.question.lines) if direct else [],
+        "less": [line for move, turn in moves if move < 0 for line in turn.question.lines],
+    }
+
+
 def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
     weights = bot.weights(session)
     cards = []
@@ -55,6 +77,7 @@ def build(bot: Agent, session: Session, vault_dir: Path = vault.VAULT) -> dict:
                 "name_en": taste.name_en,
                 "field": taste.field,
                 "summary": taste.summary,
+                "read": read_from(session, name),  # 어느 답에서 읽었는지
                 "features": list(taste.features),
                 "roots": list(taste.roots),
                 "neighbors": near,

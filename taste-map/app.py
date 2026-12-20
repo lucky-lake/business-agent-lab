@@ -290,6 +290,27 @@ def show_map(data: dict) -> None:
                     st.markdown(f"- {node['title']} · {node['field']} · {kind} · {node['note']}")
 
 
+def show_read(read: dict | None) -> None:
+    """이 이름을 어느 답에서 읽었는지 보여준다. 답은 대화의 사용자 줄과 같은 모양으로, 글자 그대로 보여준다."""
+    if not read:
+        return
+    st.markdown("**이 답에서 읽었습니다**")
+    with st.chat_message("user"):
+        st.text(read["answer"])
+    if read["features"]:
+        st.caption("이 답이 닿은 특징")
+        for line in read["features"]:
+            st.markdown(f"- {plain(line)}")
+    elif read["asked"] is None:
+        st.caption("처음 적어 주신 글에서 읽었습니다.")
+    else:
+        st.caption(f"이웃 취향({read['asked']})을 묻는 질문에 하신 답입니다.")
+    if read["less"]:
+        st.caption("덜 끌린 쪽")
+        for line in read["less"]:
+            st.markdown(f"- {plain(line)}")
+
+
 def show_page(bot: agent.Agent, session: agent.Session) -> None:
     data = page.build(bot, session)
     st.subheader("내 취향")
@@ -299,6 +320,7 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
         st.markdown(f"## {card['name']} ({card['name_en']})")
         st.caption(card["field"])
         st.markdown(plain(card["summary"]))
+        show_read(card["read"])
         st.markdown("**특징**")
         for line in card["features"]:
             st.markdown(f"- {plain(line)}")

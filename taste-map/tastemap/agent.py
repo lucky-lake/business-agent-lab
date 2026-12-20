@@ -35,6 +35,16 @@ def sigmoid(x: float) -> float:
     return 1 / (1 + math.exp(-x))
 
 
+def shift(p: float, asked_directly: bool) -> float:
+    """Jev가 준 확률 하나가 가중치(로그 오즈)를 움직이는 크기.
+
+    질문이 바로 그 취향을 물었을 때만 내리고, 그렇지 않으면 올리기만 한다.
+    """
+    low, high = config.PROBABILITY_FLOOR, 1 - config.PROBABILITY_FLOOR
+    change = logit(min(max(p, low), high))
+    return change if asked_directly else max(change, 0.0)
+
+
 @dataclass(frozen=True)
 class Action:
     kind: str  # ASK, NAME, FINISH
@@ -240,14 +250,11 @@ class Agent:
         }
         asks = {name: jev.noul(f"`question`에 `answer`라고 답한 사람은 `tastes`의 '{name}'에 끌린다.") for name in targets}
         result = self.asker.ask(state, asks)
-        low, high = config.PROBABILITY_FLOOR, 1 - config.PROBABILITY_FLOOR
         seen = {}
         for name in targets:
             p = float(result.answers[name].value)
             seen[name] = p
-            change = logit(min(max(p, low), high))
-            asked_directly = name == question.taste  # 이 질문이 바로 이 취향을 물었는지
-            session.evidence[name] += change if asked_directly else max(change, 0.0)
+            session.evidence[name] += shift(p, name == question.taste)  # 이 질문이 바로 이 취향을 물었는지에 따라 다르게 쌓는다
         session.turns.append(Turn(question, answer, seen))
         best = max(seen, key=seen.get)
         self._record(session, trace.ANSWER, question.id, f"Jev가 취향 {len(seen)}개의 확률을 줌. 가장 높은 것은 '{best}'({seen[best]:.2f}).")

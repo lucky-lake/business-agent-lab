@@ -84,6 +84,46 @@ def test_page_lists_the_places_used_in_each_source(tmp_path):
     assert "초록" not in card["summary"] and all("쪽" not in line for line in card["roots"])  # 문장에는 넣지 않는다
 
 
+def test_page_tells_which_answer_the_name_was_read_from(tmp_path):
+    bot, session = talk()  # 여는 질문의 답만 있다
+    read = page.build(bot, session, tmp_path)["cards"][0]["read"]
+    assert read == {"answer": "빨강이 좋다", "asked": None, "features": [], "less": []}
+
+    # 올린 크기가 같으면 이 취향을 바로 물은 질문의 답을 고르고, 그 질문이 물은 특징을 함께 준다
+    bot.observe(session, questions.probe(TASTES[0]), "이런 빨강에 끌린다")
+    read = page.build(bot, session, tmp_path)["cards"][0]["read"]
+    assert read == {"answer": "이런 빨강에 끌린다", "asked": "가람", "features": ["빨강 빛의 첫 특징", "빨강 빛의 둘째 특징"], "less": []}
+
+
+def test_read_from_a_neighbor_question_or_from_no_answer(tmp_path):
+    bot = agent.Agent(TASTES, jev.Jev(transport=mind))
+    session = bot.start()
+    bot.observe(session, questions.probe(TASTES[0]), "끌린다")  # 가람을 묻는 질문. 이웃 나래의 가중치도 오른다
+    bot.judge(session, "나래", True)
+    bot.judge(session, "다솜", True)
+    cards = {card["name"]: card for card in page.build(bot, session, tmp_path)["cards"]}
+    assert cards["나래"]["read"] == {"answer": "끌린다", "asked": "가람", "features": [], "less": []}
+    assert cards["다솜"]["read"] is None  # 확률 0.5는 가중치를 올리지 않으므로, 읽은 답이 없다
+
+
+def test_read_from_also_tells_the_side_the_user_was_less_drawn_to(tmp_path):
+    assert config.PROBE_FEATURES == 2
+    wide = Taste("마루", name_en="Maru", field="음악", summary="마루 설명", features=["첫 줄", "둘째 줄", "셋째 줄", "넷째 줄"])
+
+    def drawn(request):
+        p = 0.9 if "끌린다" in request["state"]["answer"] else 0.2
+        return {"answers": {name: {"noul": p} for name in request["questions"]}}
+
+    bot = agent.Agent([wide], jev.Jev(transport=drawn))
+    session = bot.start()
+    bot.observe(session, questions.probe(wide, 0), "끌린다")
+    bot.observe(session, questions.probe(wide, 1), "이건 별로다")
+    bot.judge(session, "마루", True)
+    read = page.build(bot, session, tmp_path)["cards"][0]["read"]
+    assert (read["answer"], read["features"]) == ("끌린다", ["첫 줄", "둘째 줄"])
+    assert read["less"] == ["셋째 줄", "넷째 줄"]  # 가중치를 내린 답을 받은 질문이 물은 특징
+
+
 def test_neighbors_appear_only_above_the_line(tmp_path):
     bot, session = talk()
     weights = bot.weights(session)

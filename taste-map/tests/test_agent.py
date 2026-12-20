@@ -60,6 +60,19 @@ def test_probe_question_hides_the_name_and_uses_features():
     assert len(questions.bank(TASTES)) == 1 + 4 * config.PROBES_PER_TASTE
 
 
+def test_a_question_keeps_the_feature_lines_it_asks_about():
+    assert questions.opening().lines == ()
+    assert questions.probe(TASTES[0]).lines == ("가의 첫 특징", "가의 둘째 특징")
+    assert questions.probe(TASTES[0], 1).lines == ("가의 셋째 특징",)
+
+
+def test_shift_lowers_only_the_taste_asked_directly():
+    high = 1 - config.PROBABILITY_FLOOR
+    assert agent.shift(0.99, True) == agent.shift(0.99, False) == agent.logit(high)  # 확률은 정해 둔 폭 안으로 자른다
+    assert agent.shift(0.2, True) == agent.logit(0.2) < 0
+    assert agent.shift(0.2, False) == 0.0  # 바로 묻지 않은 취향은 내리지 않는다
+
+
 def test_starts_in_explore_with_the_opening_question():
     bot, _ = make(likes("가람"))
     session = bot.start()
