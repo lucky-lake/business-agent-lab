@@ -315,6 +315,18 @@ def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
     assert session.named == [] and bot.stage(session) == agent.PAGE
 
 
+def test_bare_geureochi_is_sent_to_jev_as_a_plain_yes():
+    # Jev는 '그렇지'를 '그렇지 않다'의 앞부분으로 읽는다. 그 한마디만 '그렇다'로 바꿔 보내고, 대화에는 적은 글을 남긴다
+    bot, mind = make(likes("가람"))
+    session = bot.start()
+    question = questions.probe(TASTES[0])
+    for text in ("그렇지", "그렇지.", "그렇지 않아", "그렇지 뭐", "응"):
+        bot.observe(session, question, text)
+    assert [turn.answer for turn in session.turns] == ["그렇지", "그렇지.", "그렇지 않아", "그렇지 뭐", "응"]
+    # 같은 요청은 한 번만 부르므로 '그렇지'와 '그렇지.'는 한 번으로 간다
+    assert [request["state"]["answer"] for request in mind.requests] == ["그렇다", "그렇지 않아", "그렇지 뭐", "응"]
+
+
 def test_says_at_most_three_names():
     bot, _ = make(lambda state, name: 0.95)
     session = bot.start()

@@ -46,6 +46,15 @@ def shift(p: float, asked_directly: bool) -> float:
     return change if asked_directly else max(change, 0.0)
 
 
+def for_jev(answer: str) -> str:
+    """Jev에 보낼 답. 적은 글을 그대로 보내되, '그렇지' 한마디는 '그렇다'로 바꿔 보낸다.
+
+    Jev가 '그렇지'를 '그렇지 않다'의 앞부분으로 읽어 확률을 낮게 주기 때문이다(2026-12-21에 0.06, '그렇다'는 0.99).
+    화면과 대화에는 사용자가 적은 글이 그대로 남는다.
+    """
+    return "그렇다" if answer.strip(" .!~") == "그렇지" else answer
+
+
 @dataclass(frozen=True)
 class Action:
     kind: str  # ASK, NAME, FINISH
@@ -250,7 +259,7 @@ class Agent:
             targets = [question.taste, *self.neighbors(question.taste)]
         state = {
             "question": question.text,
-            "answer": answer,
+            "answer": for_jev(answer),
             "tastes": {name: self.tastes[name].description for name in targets},
         }
         asks = {name: jev.noul(f"`question`에 `answer`라고 답한 사람은 `tastes`의 '{name}'에 끌린다.") for name in targets}
