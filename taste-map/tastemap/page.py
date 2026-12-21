@@ -44,7 +44,7 @@ def read_from(session: Session, name: str) -> dict | None:
     """이 이름을 어느 답에서 읽었는지. 가중치를 가장 크게 올린 답 하나와 그 답을 받은 질문이 물은 특징을 준다.
 
     올린 크기가 같으면 이 취향을 바로 물은 질문의 답을 먼저 고른다. 물은 특징을 함께 보여줄 수 있기 때문이다.
-    이 취향을 바로 물었는데 가중치를 내린 답이 있으면, 그 질문이 물은 특징을 '덜 끌린 쪽'으로 준다.
+    이 취향을 바로 물었는데 가중치를 내린 답이 있으면, 그 질문이 물은 특징을 '덜 끌린 특징'으로 준다.
     가중치를 올린 답이 없으면 None이다.
     """
     moves = [(shift(turn.seen[name], turn.question.taste == name), turn) for turn in session.turns if name in turn.seen]

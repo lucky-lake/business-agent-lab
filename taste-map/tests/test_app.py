@@ -108,7 +108,7 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
 
     app.button(key="yes").click()
     app.run()
-    assert "**가람**의 이웃 취향도 끌리는지 확인해 볼게요." in texts(app) and "파랑 빛의 특징" in texts(app)
+    assert "**가람**의 이웃 취향도 끌리는지 묻습니다." in texts(app) and "파랑 빛의 특징" in texts(app)
     assert f"**{agent.NARROW}**" in texts(app)
 
     app.button(key="finish").click()  # 이웃을 더 확인하지 않고 결과를 본다
@@ -121,17 +121,17 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert [tab.label for tab in app.tabs] == ["가람", "취향지도"]
     assert [item.value for item in app.subheader] == ["가람 (Garam)", "지도로 보기"]
     # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
-    assert "**이 답에서 읽었습니다**" in shown and "이 답이 닿은 특징" in shown
+    assert "**가중치를 가장 크게 올린 답**" in shown and "질문이 물은 특징" in shown
     assert [item.value for item in app.text][0] == "많이 끌린다"
     # 더 알아가기 한 묶음: 영상, 대표적인 것, 찾아볼 말, 요즘 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
     assert "- 영상으로 보기\n  - [유튜브](https://www.youtube.com/results?search_query=" in shown and "[설명 영상](" in shown
     assert "- 대표적인 것\n  - 가람의 대표 예(1958\\~1965) · [구글](https://www.google.com/search?q=" in shown
-    assert "- 이런 말로 찾아보세요\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
+    assert "- 찾아볼 말\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
     assert "  - 가람 · [유튜브](https://www.youtube.com/results?search_query=" in shown
     assert "- 요즘 소식 (최근 한 달의 검색 결과)\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
     assert "**더 찾아보려면**" not in shown and "**웹에서 찾아보기**" not in shown
     # 결과 지도: 내 취향과 이웃에는 이름을 적고, 그 밖의 취향은 마우스를 올리면 나오는 설명에 담는다
-    assert "지도로 보기" in shown and "지도에 있는 취향 3개와 그 연결입니다." in shown and "아래 '글로 보기'에서" in shown
+    assert "지도로 보기" in shown and "취향 3개와 그 연결입니다." in shown and "아래 '글로 보기'에서" in shown
     spec = map_spec(app)
     nodes = {node["name"]: node for node in spec["layer"][2]["data"]["values"]}
     assert (nodes["가람"]["kind"], nodes["나래"]["kind"], nodes["다솜"]["kind"]) == (mapview.MINE, mapview.NEAR, mapview.REST)
@@ -286,7 +286,7 @@ def test_stops_calling_jev_when_the_hourly_limit_is_used_up(app, monkeypatch):
     monkeypatch.setattr(guard, "SHARED", guard.Budget(0, 3600.0))
     answer(app, "빨강 빛이 도는 것이 좋다")
     assert SENT == []
-    assert [item.value for item in app.warning] == ["지금은 요청이 많아 잠시 쉬고 있습니다. 조금 뒤에 다시 답해 주세요."]
+    assert [item.value for item in app.warning] == ["지금은 요청이 많습니다. 조금 뒤에 다시 답해 주세요."]
     assert f"**{agent.EXPLORE}**" in texts(app)
 
 

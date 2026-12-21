@@ -176,7 +176,7 @@ def test_asks_the_name_with_low_confidence_when_the_taste_has_no_question_left()
     assert config.WEAK_NAME_WEIGHT <= bot.weights(session)["가람"] < config.NAME_WEIGHT
     action = bot.next(session)
     assert action.kind == agent.NAME and action.name == "가람" and action.weak
-    assert "살피는 질문을 다 해서" in action.reason and "확신이 낮다고" in action.reason
+    assert "물을 질문을 다 해서" in action.reason and "확신이 낮다고" in action.reason
     bot.judge(session, "가람", False)
     after = bot.next(session)
     assert after.kind == agent.ASK and after.question.taste != "가람"  # 아니라고 하면 다시 묻는다
@@ -284,7 +284,7 @@ def test_explores_an_area_not_covered_yet_when_nothing_stands_out():
     session = bot.start()
     bot.observe(session, bot.next(session).question, "잘 모르겠다")
     first = bot.next(session)
-    assert first.question.taste == "가람" and "살피지 않은 영역" in first.reason
+    assert first.question.taste == "가람" and "그 이웃이 아닌 것 중" in first.reason
     bot.observe(session, first.question, "별로")
     second = bot.next(session)
     assert second.question.taste == "다솜"  # 가람의 이웃인 나래는 건너뛴다

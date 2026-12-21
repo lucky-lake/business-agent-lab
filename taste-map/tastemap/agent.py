@@ -168,7 +168,7 @@ class Agent:
         if len(session.turns) >= config.MAX_QUESTIONS:
             return f"질문 {config.MAX_QUESTIONS}개를 다 써서"
         if all(question.taste != name for question in left):
-            return "살피는 질문을 다 해서"
+            return "물을 질문을 다 해서"
         return ""
 
     def stop(self, session: Session) -> Action:
@@ -210,7 +210,7 @@ class Agent:
                 probes[question.taste] = question
         candidates = [name for name in ranked if name in probes]
         if not candidates:
-            return first, "취향을 살피는 질문이 남지 않아 첫 질문을 한다.", None
+            return first, "취향을 묻는 질문이 남지 않아 첫 질문을 한다.", None
         probed = [turn.question.taste for turn in session.turns if turn.question.taste]
 
         top = ranked[0]
@@ -234,9 +234,9 @@ class Agent:
         far = [name for name in candidates if name not in covered]
         if far:
             name = far[0]
-            return probes[name], f"기준을 넘는 취향이 없어, 아직 살피지 않은 영역에서 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
+            return probes[name], f"기준을 넘는 취향이 없어, 물은 취향과 그 이웃이 아닌 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
         name = candidates[0]
-        return probes[name], f"살피지 않은 영역이 없어, 남은 것 중 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
+        return probes[name], f"물은 취향과 그 이웃만 남아, 그중 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
 
     def observe(self, session: Session, question: Question, answer: str) -> dict[str, float]:
         """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다.

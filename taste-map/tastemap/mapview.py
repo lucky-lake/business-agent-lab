@@ -1,6 +1,6 @@
 """내 취향 페이지의 결과 지도에 그릴 것을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
 
-지도의 취향 전부(점)와 연결(선) 위에, 맞다고 한 이름, 기준을 넘은 이웃, 에이전트가 취향을 살핀 순서를 표시한다.
+지도의 취향 전부(점)와 연결(선) 위에, 맞다고 한 이름, 기준을 넘은 이웃, 에이전트가 취향을 물은 순서를 표시한다.
 점의 자리는 연결에서 계산한다. 이어진 취향은 가까이, 이어지지 않은 취향은 멀리 놓는다. 같은 지도면 늘 같은 자리가 나온다.
 지도는 대화가 끝난 뒤에만 보여주므로 이름을 가리지 않는다.
 """
@@ -13,7 +13,7 @@ from . import trace
 from .agent import Agent, Session
 from .vault import Taste
 
-MINE, NEAR, ASKED, REST = "내 취향", "이웃 취향", "살펴본 취향", "그 밖의 취향"
+MINE, NEAR, ASKED, REST = "내 취향", "이웃 취향", "물어본 취향", "그 밖의 취향"
 KINDS = [MINE, NEAR, ASKED, REST]
 # 자리를 정할 때 쓰는 힘의 세기. 실제 지도(15개)에서 점들이 겹치지 않고 이름을 적을 틈이 나는 값으로 골랐다.
 PULL = 0.2  # 이어진 취향이 서로 당기는 세기. 크면 이어진 취향끼리 뭉쳐 이름이 겹친다
@@ -133,7 +133,7 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
         elif name in session.rejected:
             kind, said = ASKED, "아니라고 답한 이름"
         elif name in steps:
-            kind, said = ASKED, "살펴봤지만 이름을 말하지 않음"
+            kind, said = ASKED, "물었지만 이름을 말하지 않음"
         elif name == left:
             kind, said = REST, "물었지만 답하기 전에 끝냄"
         else:
@@ -151,7 +151,7 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
                 "y": spot[name][1],
                 "label": name if kind in (MINE, NEAR) else "",  # 그 밖의 이름은 마우스를 올려야 보인다
                 "order": order,  # 살핀 순서. 두 번 살폈으면 "1·2"
-                "note": f"{said} · {order}번째로 살핌" if order else said,
+                "note": f"{said} · {order}번째로 물음" if order else said,
             }
         )
     edges = [

@@ -73,7 +73,7 @@ def message(bot: agent.Agent, action: agent.Action) -> str:
     if action.kind == agent.ASK:
         text = action.question.text.replace("\n", "  \n")
         if action.follows:  # 맞다고 한 이름의 이웃을 확인하는 질문
-            return f"**{action.follows}**의 이웃 취향도 끌리는지 확인해 볼게요. 그만 보려면 아래의 '지금 결과 보기'를 누르세요.\n\n{text}"
+            return f"**{action.follows}**의 이웃 취향도 끌리는지 묻습니다. 그만 보려면 '지금 결과 보기'를 누르세요.\n\n{text}"
         return text
     taste = bot.tastes[action.name]
     lead = "더 물어볼 것이 남지 않았습니다. 확신은 낮지만, 혹시 이 취향인가요?" if action.weak else "혹시 이 취향인가요?"
@@ -167,7 +167,7 @@ def take_answer(bot: agent.Agent, session: agent.Session, action: agent.Action) 
         st.warning("답을 적어 주세요.")
         return
     if not guard.SHARED.allow():
-        st.warning("지금은 요청이 많아 잠시 쉬고 있습니다. 조금 뒤에 다시 답해 주세요.")
+        st.warning("지금은 요청이 많습니다. 조금 뒤에 다시 답해 주세요.")
         return
     with st.chat_message("user"):
         st.text(text)
@@ -200,7 +200,7 @@ def guide(card: dict) -> str:
     if card["examples"]:
         lines.append("- 대표적인 것")
         lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["examples"]]
-    lines.append("- 이런 말로 찾아보세요")
+    lines.append("- 찾아볼 말")
     lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["more"]]
     lines.append(f"  - {card['name']} · {link_line(card['links'])}")
     lines.append("- 요즘 소식 (최근 한 달의 검색 결과)")
@@ -309,11 +309,11 @@ def show_map(data: dict) -> None:
     nodes = data["nodes"]
     st.subheader("지도로 보기", anchor=False)
     st.caption(
-        f"지도에 있는 취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 취향을 살핀 순서입니다(전체를 묻는 첫 질문은 뺐습니다). "
-        f"점을 누르면 그 취향의 이름이 표시되고, 마우스를 올리면 설명이 나옵니다. 손가락으로 쓰는 화면에서는 설명을 아래 '{MAP_TEXT}'에서 볼 수 있습니다."
+        f"취향 {len(nodes)}개와 그 연결입니다. 숫자와 점선은 에이전트가 물은 순서입니다(첫 질문 제외). "
+        f"점을 누르면 이름이, 마우스를 올리면 설명이 나옵니다. 터치 화면에서는 아래 '{MAP_TEXT}'에서 설명을 볼 수 있습니다."
     )
     mine = [node["name"] for node in nodes if node["kind"] == mapview.MINE]
-    alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 살핀 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
+    alt = f"취향지도. 내 취향: {', '.join(mine) or '없음'}. 물은 순서: {' → '.join(point['name'] for point in data['path']) or '없음'}."
     st.vega_lite_chart(spec=map_spec(data), width="stretch", theme=None, alt=alt)
     with st.expander(MAP_TEXT):  # 마우스를 올릴 수 없는 화면에서도 같은 내용을 볼 수 있게 한다
         for kind in mapview.KINDS:
@@ -344,19 +344,19 @@ def show_read(read: dict | None) -> None:
     """이 이름을 어느 답에서 읽었는지 보여준다. 답은 대화의 사용자 줄과 같은 모양으로, 글자 그대로 보여준다."""
     if not read:
         return
-    st.markdown("**이 답에서 읽었습니다**")
+    st.markdown("**가중치를 가장 크게 올린 답**")
     with st.chat_message("user"):
         st.text(read["answer"])
     if read["features"]:
-        st.caption("이 답이 닿은 특징")
+        st.caption("질문이 물은 특징")
         for line in read["features"]:
             st.markdown(f"- {plain(line)}")
     elif read["asked"] is None:
-        st.caption("처음 적어 주신 글에서 읽었습니다.")
+        st.caption("첫 질문에 적은 글입니다.")
     else:
         st.caption(f"이웃 취향({read['asked']})을 묻는 질문에 하신 답입니다.")
     if read["less"]:
-        st.caption("덜 끌린 쪽")
+        st.caption("덜 끌린 특징")
         for line in read["less"]:
             st.markdown(f"- {plain(line)}")
 

@@ -69,9 +69,9 @@ def test_map_marks_my_taste_its_neighbor_and_the_order_of_asking():
     # 살핀 순서: 여는 질문은 세지 않고, 두 번 살핀 취향에는 번호 둘을 적는다
     assert [(point["step"], point["name"]) for point in data["path"]] == [(1, "가람"), (2, "가람"), (3, "나래"), (4, "라온")]
     assert [nodes[name]["order"] for name in ("가람", "나래", "다솜", "라온")] == ["1·2", "3", "", "4"]
-    assert nodes["가람"]["note"] == "맞다고 한 이름 · 1·2번째로 살핌"
-    assert nodes["나래"]["note"] == "가중치가 기준을 넘은 이웃 · 3번째로 살핌"
-    assert nodes["라온"]["note"] == "살펴봤지만 이름을 말하지 않음 · 4번째로 살핌"
+    assert nodes["가람"]["note"] == "맞다고 한 이름 · 1·2번째로 물음"
+    assert nodes["나래"]["note"] == "가중치가 기준을 넘은 이웃 · 3번째로 물음"
+    assert nodes["라온"]["note"] == "물었지만 이름을 말하지 않음 · 4번째로 물음"
     assert nodes["마루"]["note"] == "따로 묻지 않음"
     spot = mapview.layout(BY_NAME)
     assert all((point["x"], point["y"]) == spot[point["name"]] for point in data["path"])
@@ -96,7 +96,7 @@ def test_map_without_a_name_still_shows_where_the_agent_looked():
     data = mapview.build(bot, session, [])
     nodes = {node["name"]: node for node in data["nodes"]}
     assert {node["kind"] for node in data["nodes"]} == {mapview.ASKED, mapview.REST}
-    assert nodes["라온"]["note"] == "아니라고 답한 이름 · 1번째로 살핌" and nodes["라온"]["label"] == ""
+    assert nodes["라온"]["note"] == "아니라고 답한 이름 · 1번째로 물음" and nodes["라온"]["label"] == ""
     assert [point["name"] for point in data["path"]] == ["라온", "마루"]
     assert not any(edge["mine"] for edge in data["edges"])
 
@@ -119,7 +119,7 @@ def test_a_question_left_unanswered_is_not_called_unasked():
     session.turns.append(agent.Turn(action.question, "답", {}))
     assert mapview.unanswered(bot, session) is None
     again = {node["name"]: node for node in mapview.build(bot, session, [])["nodes"]}
-    assert again[name]["note"] == "살펴봤지만 이름을 말하지 않음 · 1번째로 살핌"
+    assert again[name]["note"] == "물었지만 이름을 말하지 않음 · 1번째로 물음"
 
 
 def test_an_unanswered_second_question_keeps_what_the_first_answer_showed():
@@ -130,5 +130,5 @@ def test_an_unanswered_second_question_keeps_what_the_first_answer_showed():
     assert mapview.unanswered(bot, session) == "라온"
     data = mapview.build(bot, session, [])
     nodes = {node["name"]: node for node in data["nodes"]}
-    assert nodes["라온"]["note"] == "살펴봤지만 이름을 말하지 않음 · 1번째로 살핌"
+    assert nodes["라온"]["note"] == "물었지만 이름을 말하지 않음 · 1번째로 물음"
     assert [point["name"] for point in data["path"]] == ["라온"]
