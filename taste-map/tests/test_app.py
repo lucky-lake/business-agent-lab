@@ -95,9 +95,11 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert f"**{agent.EXPLORE}**" in texts(app)
     assert questions.OPENING_TEXT in texts(app)
     assert said(app) == ["assistant"]
+    assert app.chat_input(key="answer_text").placeholder in questions.OPENING_HINTS
 
     answer(app, "빨강 빛이 도는 것이 좋다")
     assert not app.exception
+    assert app.chat_input(key="answer_text").placeholder in questions.ANSWER_HINTS  # 답을 적는 칸의 안내가 바뀐다
     assert f"**{agent.NARROW}**" in texts(app)
     assert "빨강 빛의 첫 특징" in texts(app) and "가람" not in texts(app)
 

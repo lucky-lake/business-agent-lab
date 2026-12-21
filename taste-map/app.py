@@ -12,6 +12,7 @@ taste-map 폴더에서 실행한다.
 
 from __future__ import annotations
 
+import random
 import sys
 from pathlib import Path
 
@@ -49,7 +50,7 @@ def show_frame() -> None:
 
 
 def reset() -> None:
-    for key in ("bot", "session", "action", "chat", "seen"):
+    for key in ("bot", "session", "action", "chat", "seen", "shift"):
         st.session_state.pop(key, None)
 
 
@@ -87,6 +88,7 @@ def setup() -> None:
         st.session_state.action = None
         st.session_state.chat = []
         st.session_state.seen = 0  # 대화에 이미 붙인 결정 기록의 수
+        st.session_state.shift = random.randrange(100)  # 답을 적는 칸의 안내를 대화마다 다른 글부터 돌려 쓴다
     if st.session_state.action is None:
         bot, session = st.session_state.bot, st.session_state.session
         action = bot.next(session)  # 에이전트가 다음 행동을 고른다
@@ -156,7 +158,8 @@ def offer_stop(bot: agent.Agent, session: agent.Session) -> None:
 
 def take_answer(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
     st.caption(NOTICE)
-    text = st.chat_input(questions.ANSWER_HINT, key="answer_text", max_chars=config.MAX_ANSWER_CHARS)
+    hint = questions.answer_hint(action.question, st.session_state.shift + len(session.turns))
+    text = st.chat_input(hint, key="answer_text", max_chars=config.MAX_ANSWER_CHARS)
     if text is None:
         return
     text = guard.clean_answer(text)  # 화면의 글자 수 제한을 건너뛴 글도 여기서 잘린다

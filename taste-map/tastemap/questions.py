@@ -17,7 +17,9 @@ OPENING_TEXT = (
     "요즘 좋아하거나 자꾸 찾게 되는 것을 떠오르는 대로 적어 주세요. "
     "음악, 영화, 사진, 디자인, 공간 무엇이든 좋습니다. 왜 끌리는지도 한 줄 적어 주세요."
 )
-ANSWER_HINT = "끌리는 정도와 이유를 편하게 적어 주세요."  # 답을 적는 칸에 흐리게 보여주는 안내
+# 답을 적는 칸에 흐리게 보여주는 짧은 안내. 같은 글이 이어서 나오지 않게 여러 개를 두고 돌려 쓴다. Jev에는 보내지 않는다
+OPENING_HINTS = ("요즘 끌리시는 게 있으신가요?", "요즘 자꾸 찾게 되는 게 있으신가요?", "요즘 좋아하시는 게 있으신가요?")  # 첫 질문
+ANSWER_HINTS = ("어떠신가요?", "끌리시나요?", "편하게 적어 주세요.")  # 그 뒤의 질문
 
 
 @dataclass(frozen=True)
@@ -31,6 +33,12 @@ class Question:
 def opening() -> Question:
     """처음에 자유롭게 적게 하는 질문."""
     return Question(OPENING_ID, OPENING_TEXT, None)
+
+
+def answer_hint(question: Question, count: int) -> str:
+    """답을 적는 칸의 안내를 고른다. count가 하나 늘면 다음 글로 넘어간다."""
+    hints = OPENING_HINTS if question.id == OPENING_ID else ANSWER_HINTS
+    return hints[count % len(hints)]
 
 
 def hides_name(taste: Taste, text: str) -> bool:
