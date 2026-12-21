@@ -160,6 +160,19 @@ def test_neighbors_appear_only_above_the_line(tmp_path):
     assert [item["name"] for item in near] == ["나래"]
 
 
+def test_a_lukewarm_neighbor_passes_the_neighbor_line(tmp_path):
+    # 확률 0.7인 이웃은 가중치가 0.37쯤이다. 이름을 말하는 기준에는 못 미치지만 이웃을 보여주는 기준은 넘는다
+    seen = {"가람": 0.95, "나래": 0.7, "다솜": 0.5, "라온": 0.6}
+    bot = agent.Agent(TASTES, jev.Jev(transport=lambda request: {"answers": {name: {"noul": seen[name]} for name in request["questions"]}}))
+    session = bot.start()
+    bot.observe(session, questions.opening(), "빨강이 좋다")
+    bot.judge(session, "가람", True)
+    weights = bot.weights(session)
+    assert weights["라온"] < config.NEIGHBOR_WEIGHT <= weights["나래"] < config.NARROW_WEIGHT
+    near = page.build(bot, session, tmp_path)["cards"][0]["neighbors"]
+    assert [item["name"] for item in near] == ["나래"]
+
+
 def test_page_says_unknown_instead_of_forcing_a_name(tmp_path):
     bot, session = talk(confirm=False, reject=["가람"])
     data = page.build(bot, session, tmp_path)
