@@ -29,7 +29,7 @@ TITLE_BAR = (
     '<span class="tm-dot tm-yellow"></span><span class="tm-dot tm-green"></span></span>'
     '<span class="tm-title">whats-my-taste — 취향의 이름 찾기</span></div>'
 )
-NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter 경유)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
+NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter 경유)로 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
 
 # 결과 지도의 색. 바탕과 글자색은 화면 테마(.streamlit/config.toml, assets/terminal.css)와 같은 값이다.
 # 점의 세 색은 어두운 바탕에서 색각이 달라도 서로 구별되는지 검사한 값이고, 그 밖의 취향은 회색으로 둔다.
