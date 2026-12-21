@@ -182,13 +182,15 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
     assert said(app) == ["assistant", "user", "assistant", "user", "assistant"]
     assert [item.value for item in app.text] == ["빨강 빛이 도는 것이 좋다", "많이 끌린다"]
     assert questions.OPENING_TEXT in texts(app)  # 앞의 질문이 사라지지 않는다
-    assert [item.label for item in app.expander] == ["왜 이 질문인지", "왜 이 질문인지", "왜 이 이름인지"]
+    # 첫 질문에는 고른 이유를 붙이지 않는다. 둘째 질문과 이름에만 있다
+    assert [item.label for item in app.expander] == ["고른 이유", "고른 이유"]
+    assert "받은 답이 아직 없어" not in texts(app) and "- 이름 말하기: " in texts(app)
 
     app.button(key="yes").click()
     app.run()
     assert said(app) == ["assistant", "user", "assistant", "user", "assistant", "user", "assistant"]
     assert [item.value for item in app.text][-1] == "맞다"
-    assert [item.label for item in app.expander][-1] == "왜 이 질문인지"
+    assert [item.label for item in app.expander] == ["고른 이유"] * 3
     # 이웃의 이름은 아직 말하지 않았으므로 이유에서 가린다
     assert "'가람'이 맞다고 했으므로, 지도에서 이웃인 분야가 다른 어떤 취향도 끌리는지 확인한다." in texts(app)
 

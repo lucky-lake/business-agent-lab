@@ -203,14 +203,14 @@ class Agent:
             return self.rng.choice(left), "비교용: 남은 질문 중 하나를 무작위로 고른다.", None
         first = next((question for question in left if question.taste is None), None)
         if first and not session.turns:
-            return first, "아직 아는 것이 없어, 모든 취향을 한 번에 살필 수 있는 여는 질문을 한다.", None
+            return first, "받은 답이 아직 없어 첫 질문을 한다.", None
         probes: dict[str, Question] = {}  # 취향마다 아직 하지 않은 첫 질문
         for question in left:
             if question.taste and question.taste not in probes:
                 probes[question.taste] = question
         candidates = [name for name in ranked if name in probes]
         if not candidates:
-            return first, "취향을 살피는 질문이 남지 않아 여는 질문을 한다.", None
+            return first, "취향을 살피는 질문이 남지 않아 첫 질문을 한다.", None
         probed = [turn.question.taste for turn in session.turns if turn.question.taste]
 
         top = ranked[0]

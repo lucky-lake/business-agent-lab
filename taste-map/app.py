@@ -21,7 +21,7 @@ from tastemap import agent, config, guard, jev, mapview, page, pictures, questio
 
 APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
-WHY = {agent.ASK: "왜 이 질문인지", agent.NAME: "왜 이 이름인지"}
+WHY = "고른 이유"  # 에이전트가 본 것과 고른 이유를 펼쳐 보는 칸의 이름
 STYLE = Path(__file__).resolve().parent / "assets" / "terminal.css"  # 맥의 터미널 창 느낌을 내는 스타일
 # 신호등 단추 세 개는 누를 수 없는 꾸밈이라, 화면 읽기 기능이 읽지 않게 한 묶음으로 숨긴다
 TITLE_BAR = (
@@ -29,7 +29,7 @@ TITLE_BAR = (
     '<span class="tm-dot tm-yellow"></span><span class="tm-dot tm-green"></span></span>'
     '<span class="tm-title">whats-my-taste — 취향의 이름 찾기</span></div>'
 )
-NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter를 거침)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
+NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter 경유)에 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
 
 # 결과 지도의 색. 바탕과 글자색은 화면 테마(.streamlit/config.toml, assets/terminal.css)와 같은 값이다.
 # 점의 세 색은 어두운 바탕에서 색각이 달라도 서로 구별되는지 검사한 값이고, 그 밖의 취향은 회색으로 둔다.
@@ -104,7 +104,7 @@ def show_stage(bot: agent.Agent, session: agent.Session) -> None:
     now = bot.stage(session)
     st.caption(" → ".join(f"**{name}**" if name == now else name for name in STAGES))
     if not session.done:
-        st.caption(f"질문 {len(session.turns)}/{config.MAX_QUESTIONS} · 말한 이름 {len(session.named)}/{config.MAX_NAMES}")
+        st.caption(f"질문 {len(session.turns)}/{config.MAX_QUESTIONS} · 이름 {len(session.named)}/{config.MAX_NAMES}")
 
 
 def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, live: bool) -> None:
@@ -124,9 +124,10 @@ def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, li
                 continue
             show_picture(entry.get("picture"))  # 끝난 뒤 접어 둔 대화에서는 다시 보여주지 않는다(이름 카드에 있다)
             start, end = entry["records"]
-            with st.expander(WHY[entry["kind"]]):
-                for record in session.records[start:end]:
-                    st.markdown(f"- {record.action}: {trace.masked(record, bot.names, shown)}")
+            if index:  # 첫 질문은 받은 답이 없으므로 고른 이유를 붙이지 않는다
+                with st.expander(WHY):
+                    for record in session.records[start:end]:
+                        st.markdown(f"- {record.action}: {trace.masked(record, bot.names, shown)}")
             if index == len(chat) - 1 and action.kind == agent.NAME:
                 judge_name(bot, session, action)
 
@@ -426,7 +427,7 @@ def main() -> None:
     st.set_page_config(page_title=APP_NAME)
     show_frame()
     st.title(APP_NAME)
-    st.caption("좋아하는 것은 분명한데 뭐라고 부르는지 모를 때, 그 취향의 이름을 찾아줍니다.")
+    st.caption("모르는 취향을 찾아줍니다.")
     if not key_ready():
         st.error("OpenRouter 키가 없어 질문을 시작할 수 없습니다. 저장소 루트의 .env에 키를 적은 뒤 다시 실행해 주세요.")
         st.stop()
