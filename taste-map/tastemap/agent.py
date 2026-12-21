@@ -46,13 +46,25 @@ def shift(p: float, asked_directly: bool) -> float:
     return change if asked_directly else max(change, 0.0)
 
 
-def for_jev(answer: str) -> str:
-    """Jev에 보낼 답. 적은 글을 그대로 보내되, '그렇지' 한마디는 '그렇다'로 바꿔 보낸다.
+# 한두 마디로 답했을 때 Jev에 묻는 문장 끝에 붙이는 읽는 법.
+# Jev가 '그렇지'를 '그렇지 않다'의 앞부분으로 읽어 넣었다(2026-12-21에 앰비언트를 묻는 질문에서 0.06, 이 글을 붙이면 0.98)
+SHORT_ANSWER_GUIDE = (
+    "`answer`가 한두 마디이면 이렇게 읽는다. "
+    "그렇다는 뜻: 그렇지, 그치, 응, 어, 네, 맞아, 그럼, ㅇㅇ('그렇지'는 '그렇지 않다'가 아니다). "
+    "아니라는 뜻: 아니, 별로, 그닥, 전혀, ㄴㄴ. "
+    "잘 모르겠다는 뜻: 글쎄, 딱히, 모르겠어, 음, 그런가."
+)
 
-    Jev가 '그렇지'를 '그렇지 않다'의 앞부분으로 읽어 확률을 낮게 주기 때문이다(2026-12-21에 0.06, '그렇다'는 0.99).
-    화면과 대화에는 사용자가 적은 글이 그대로 남는다.
+
+def statement(name: str, question: Question, answer: str) -> str:
+    """Jev에 참일 확률을 묻는 문장. 한 취향을 묻는 질문에 한두 마디로 답했으면 읽는 법을 붙인다.
+
+    첫 질문의 답은 그렇다, 아니다로 읽는 글이 아니므로 붙이지 않는다. 긴 답에도 붙이지 않는다.
     """
-    return "그렇다" if answer.strip(" .!~") == "그렇지" else answer
+    text = f"`question`에 `answer`라고 답한 사람은 `tastes`의 '{name}'에 끌린다."
+    if question.taste is not None and len(answer.strip()) <= config.SHORT_ANSWER_CHARS:
+        text += " " + SHORT_ANSWER_GUIDE
+    return text
 
 
 @dataclass(frozen=True)
@@ -259,10 +271,10 @@ class Agent:
             targets = [question.taste, *self.neighbors(question.taste)]
         state = {
             "question": question.text,
-            "answer": for_jev(answer),
+            "answer": answer,
             "tastes": {name: self.tastes[name].description for name in targets},
         }
-        asks = {name: jev.noul(f"`question`에 `answer`라고 답한 사람은 `tastes`의 '{name}'에 끌린다.") for name in targets}
+        asks = {name: jev.noul(statement(name, question, answer)) for name in targets}
         result = self.asker.ask(state, asks)
         seen = {}
         for name in targets:

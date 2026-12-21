@@ -315,16 +315,19 @@ def test_stops_without_a_name_when_the_questions_run_out(monkeypatch):
     assert session.named == [] and bot.stage(session) == agent.PAGE
 
 
-def test_bare_geureochi_is_sent_to_jev_as_a_plain_yes():
-    # Jev는 '그렇지'를 '그렇지 않다'의 앞부분으로 읽는다. 그 한마디만 '그렇다'로 바꿔 보내고, 대화에는 적은 글을 남긴다
+def test_short_answers_to_a_taste_question_carry_a_reading_guide_for_jev():
+    # Jev는 '그렇지' 한마디를 '그렇지 않다'의 앞부분으로 읽는다. 한두 마디 답에는 읽는 법을 함께 보내고, 답은 적은 그대로 보낸다
     bot, mind = make(likes("가람"))
     session = bot.start()
     question = questions.probe(TASTES[0])
-    for text in ("그렇지", "그렇지.", "그렇지 않아", "그렇지 뭐", "응"):
+    edge = "가" * config.SHORT_ANSWER_CHARS
+    long_answer = "네, 많이 끌려요. 제가 좋아하는 것과 딱 맞아요."
+    for text in ("그렇지", "그렇지 ㅋㅋ", edge, edge + "가", long_answer):
         bot.observe(session, question, text)
-    assert [turn.answer for turn in session.turns] == ["그렇지", "그렇지.", "그렇지 않아", "그렇지 뭐", "응"]
-    # 같은 요청은 한 번만 부르므로 '그렇지'와 '그렇지.'는 한 번으로 간다
-    assert [request["state"]["answer"] for request in mind.requests] == ["그렇다", "그렇지 않아", "그렇지 뭐", "응"]
+    bot.observe(session, questions.opening(), "음악")  # 첫 질문의 답은 짧아도 붙이지 않는다
+    sent = [(r["state"]["answer"], agent.SHORT_ANSWER_GUIDE in r["questions"]["가람"]["instructions"]) for r in mind.requests]
+    assert sent == [("그렇지", True), ("그렇지 ㅋㅋ", True), (edge, True), (edge + "가", False), (long_answer, False), ("음악", False)]
+    assert [turn.answer for turn in session.turns][:2] == ["그렇지", "그렇지 ㅋㅋ"]
 
 
 def test_says_at_most_three_names():
