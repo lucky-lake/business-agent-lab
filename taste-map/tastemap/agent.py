@@ -46,8 +46,7 @@ def shift(p: float, asked_directly: bool) -> float:
     return change if asked_directly else max(change, 0.0)
 
 
-# 한두 마디로 답했을 때 Jev에 묻는 문장 끝에 붙이는 읽는 법.
-# Jev가 '그렇지'를 '그렇지 않다'의 앞부분으로 읽어 넣었다(2026-12-21에 앰비언트를 묻는 질문에서 0.06, 이 글을 붙이면 0.98)
+# 한두 마디로 답했을 때 Jev에 묻는 문장 끝에 붙이는 읽는 법. 짧은 답을 반대로 읽지 않게 한다
 SHORT_ANSWER_GUIDE = (
     "`answer`가 한두 마디이면 이렇게 읽는다. "
     "그렇다는 뜻: 그렇지, 그치, 응, 어, 네, 맞아, 그럼, ㅇㅇ('그렇지'는 '그렇지 않다'가 아니다). "
@@ -57,10 +56,7 @@ SHORT_ANSWER_GUIDE = (
 
 
 def statement(name: str, question: Question, answer: str) -> str:
-    """Jev에 참일 확률을 묻는 문장. 한 취향을 묻는 질문에 한두 마디로 답했으면 읽는 법을 붙인다.
-
-    첫 질문의 답은 그렇다, 아니다로 읽는 글이 아니므로 붙이지 않는다. 긴 답에도 붙이지 않는다.
-    """
+    """Jev에 참일 확률을 묻는 문장. 한 취향을 묻는 질문에 한두 마디로 답했을 때만 읽는 법을 붙인다."""
     text = f"`question`에 `answer`라고 답한 사람은 `tastes`의 '{name}'에 끌린다."
     if question.taste is not None and len(answer.strip()) <= config.SHORT_ANSWER_CHARS:
         text += " " + SHORT_ANSWER_GUIDE
@@ -260,11 +256,7 @@ class Agent:
         return probes[name], f"물은 취향과 그 이웃만 남아, 그중 가중치가 가장 높은 '{name}'({weights[name]:.2f}){josa(name, '을')} 묻는다.", None
 
     def observe(self, session: Session, question: Question, answer: str) -> dict[str, float]:
-        """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다.
-
-        여는 질문의 답은 가중치를 올리기만 한다. 자유롭게 적은 글에 어떤 취향이 나오지 않았다고 해서
-        그 취향이 아니라고 볼 수는 없기 때문이다. 한 취향을 묻는 질문에서 그 이웃에 대한 답도 같은 까닭으로 올리기만 한다.
-        """
+        """사용자의 답을 Jev에 넘기고, 받은 확률을 가중치에 쌓는다. 질문이 바로 물은 취향만 내릴 수 있고, 그 밖의 취향은 올리기만 한다."""
         if question.taste is None:
             targets = self.names
         else:
@@ -280,7 +272,7 @@ class Agent:
         for name in targets:
             p = float(result.answers[name].value)
             seen[name] = p
-            session.evidence[name] += shift(p, name == question.taste)  # 이 질문이 바로 이 취향을 물었는지에 따라 다르게 쌓는다
+            session.evidence[name] += shift(p, name == question.taste)
         session.turns.append(Turn(question, answer, seen))
         best = max(seen, key=seen.get)
         self._record(session, trace.ANSWER, question.id, f"Jev가 취향 {len(seen)}개의 확률을 줌. 가장 높은 것은 '{best}'({seen[best]:.2f}).")

@@ -4,10 +4,7 @@ taste-map 폴더에서 실행한다.
 
     streamlit run app.py
 
-화면은 세 단계다: 탐색 → 좁히기 → 내 취향 페이지.
-탐색과 좁히기에서는 에이전트의 질문과 사용자의 답이 대화처럼 쌓이고, 끝나면 내 취향 페이지가 나온다.
 사용자가 적은 글과 결정 기록은 이 화면에만 보여주고 파일로 남기지 않는다.
-답의 길이와 Jev를 부르는 횟수에는 상한이 있다(tastemap/guard.py).
 """
 
 from __future__ import annotations
@@ -20,7 +17,7 @@ import streamlit as st
 
 from tastemap import agent, config, guard, jev, mapview, page, pictures, questions, trace, vault
 
-APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름. 프로젝트와 지도의 이름은 취향지도다
+APP_NAME = "What's My Taste"  # 화면에 보이는 앱 이름
 STAGES = [agent.EXPLORE, agent.NARROW, agent.PAGE]
 WHY = "고른 이유"  # 에이전트가 본 것과 고른 이유를 펼쳐 보는 칸의 이름
 STYLE = Path(__file__).resolve().parent / "assets" / "terminal.css"  # 맥의 터미널 창 느낌을 내는 스타일
@@ -33,7 +30,6 @@ TITLE_BAR = (
 NOTICE = "적은 글은 취향을 가늠하려고 Jev(OpenRouter 경유)로 보내며, 이 앱은 저장하지 않습니다. 이름이나 연락처 같은 개인정보는 적지 마세요."
 
 # 결과 지도의 색. 바탕과 글자색은 화면 테마(.streamlit/config.toml, assets/terminal.css)와 같은 값이다.
-# 점의 세 색은 어두운 바탕에서 색각이 달라도 서로 구별되는지 검사한 값이고, 그 밖의 취향은 회색으로 둔다.
 MAP_SURFACE, MAP_INK, MAP_INK_SOFT, MAP_LINE = "#1b1b1e", "#e4e4e7", "#9c9c9c", "#4a4a52"
 MAP_COLORS = {mapview.MINE: "#e76624", mapview.NEAR: "#00a888", mapview.ASKED: "#338ced", mapview.REST: "#6f6f78"}
 MAP_SIZES = {mapview.MINE: 420, mapview.NEAR: 260, mapview.ASKED: 180, mapview.REST: 110}  # 점의 넓이
@@ -41,7 +37,7 @@ MAP_FONT = "SF Mono, Menlo, Consolas, Apple SD Gothic Neo, Malgun Gothic, monosp
 PICTURE_WIDTH = 360  # 취향 사진의 폭(픽셀)
 MAP_TAB = "취향지도"  # 내 취향 페이지의 마지막 탭
 MAP_PICK = "pick"  # 결과 지도에서 누른 점을 가리키는 선택의 이름
-MAP_TEXT = "글로 보기"  # 지도의 취향을 글로 적어 둔 접힌 줄의 이름. 지도 안내에서도 이 이름으로 가리킨다
+MAP_TEXT = "글로 보기"  # 지도의 취향을 글로 적어 둔 접힌 줄의 이름
 
 
 def show_frame() -> None:
@@ -110,10 +106,7 @@ def show_stage(bot: agent.Agent, session: agent.Session) -> None:
 
 
 def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, live: bool) -> None:
-    """지금까지의 대화. live이면 말마다 에이전트가 본 것과 고른 이유를 펼쳐 볼 수 있다.
-
-    아직 말하지 않은 취향의 이름은 이유에서 가린다.
-    """
+    """지금까지의 대화. live이면 말마다 에이전트가 본 것과 고른 이유를 펼쳐 볼 수 있다. 아직 말하지 않은 취향의 이름은 이유에서 가린다."""
     shown = [*session.named, *([action.name] if action.kind == agent.NAME else [])]
     chat = st.session_state.chat
     for index, entry in enumerate(chat):
@@ -135,7 +128,7 @@ def show_chat(bot: agent.Agent, session: agent.Session, action: agent.Action, li
 
 
 def judge_name(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
-    yes, no, _ = st.columns([1, 1, 2])  # 두 단추를 붙여 둔다. 좁은 화면에서는 한 줄씩 꽉 찬다
+    yes, no, _ = st.columns([1, 1, 2])
     picked = None
     if yes.button("맞다", key="yes", width="stretch"):
         picked = True
@@ -190,7 +183,7 @@ def link_line(found: list[dict]) -> str:
 
 
 def plain(text: str) -> str:
-    """노트의 글을 글자 그대로 보이게 한다. 물결표 둘 사이의 글은 취소선으로 읽히기 때문이다(1958~1965 … 1959~1960)."""
+    """노트의 글을 글자 그대로 보이게 한다. 물결표 둘 사이의 글이 취소선으로 읽히지 않게 한다."""
     return text.replace("~", "\\~")
 
 
@@ -209,11 +202,7 @@ def guide(card: dict) -> str:
 
 
 def map_spec(data: dict) -> dict:
-    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 순서, 이름, 누른 점의 표시, 누르고 마우스를 올리는 자리를 겹친다.
-
-    이름과 순서는 바탕색 테두리와 글자, 두 겹으로 그린다.
-    점을 누르면 그 순간(pointerdown) 테두리가 생기고, 이름이 적혀 있지 않던 취향이면 이름이 나온다. 서버를 거치지 않는다.
-    """
+    """결과 지도를 그리는 Vega-Lite 정의. 아래에서부터 연결, 살핀 길, 점, 순서, 이름, 누른 점의 표시, 누르고 마우스를 올리는 자리를 겹친다."""
     kinds = list(MAP_COLORS)
     scale = {"domain": [-0.14, 1.14]}  # 가장자리의 점과 이름이 잘리지 않게 둘레를 비운다
     at = {
@@ -229,7 +218,7 @@ def map_spec(data: dict) -> dict:
     edge = f"scale('x', datum.x) + {half} > width ? 'right' : scale('x', datum.x) - {half} < 0 ? 'left' : 'center'"
     name_mark = {"type": "text", "dy": -20, "fontSize": 13, "fontWeight": "bold", "align": {"expr": edge}}
     order_mark = {"type": "text", "dx": 15, "dy": 13, "align": "left", "fontSize": 11}
-    halo = {"color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5}  # 글자 뒤에 까는 바탕색 테두리. 선이나 점과 겹쳐도 읽힌다
+    halo = {"color": MAP_SURFACE, "stroke": MAP_SURFACE, "strokeWidth": 5}  # 글자 뒤에 까는 바탕색 테두리
     picked = {"condition": {"param": MAP_PICK, "empty": False, "value": 1}, "value": 0}  # 누른 점에서만 보인다
     pick_mark = {**name_mark, "align": {"expr": edge.replace("datum.label", "datum.name")}}
     pick_text = {**at, "text": {"field": "name", "type": "nominal"}, "opacity": picked}
@@ -302,10 +291,7 @@ def map_spec(data: dict) -> dict:
 
 
 def show_map(data: dict) -> None:
-    """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 누르면 이름이, 마우스를 올리면 이름과 설명이 나온다.
-
-    설명은 포인터가 움직일 때만 뜨고 점을 눌러서는 뜨지 않으므로, 손가락으로 쓰는 화면에는 글로 보는 쪽을 알려 준다.
-    """
+    """결과 지도. 내 취향과 이웃은 이름을 적고, 그 밖의 취향은 누르면 이름이, 마우스를 올리면 이름과 설명이 나온다."""
     nodes = data["nodes"]
     st.subheader("지도로 보기", anchor=False)
     st.caption(
@@ -332,7 +318,7 @@ def show_picture(picture: dict | None) -> None:
 
 
 def show_more_pictures(found: list[dict]) -> None:
-    """설명과 대표 예에 나오는 것의 사진. 한 줄에 두 장씩 놓고 사진마다 출처 표기를 단다. 좁은 화면에서는 한 줄에 한 장이 된다."""
+    """설명과 대표 예에 나오는 것의 사진. 한 줄에 두 장씩 놓고 사진마다 출처 표기를 단다."""
     for start in range(0, len(found), 2):
         for column, picture in zip(st.columns(2), found[start : start + 2]):
             with column:
@@ -362,10 +348,7 @@ def show_read(read: dict | None) -> None:
 
 
 def show_card(card: dict) -> None:
-    """이름 카드 하나. 제목은 이름(h3) 아래에 특징·뿌리·이웃 취향·더 알아가기(h4)가 온다.
-
-    대표 사진은 설명 위에, 설명과 대표 예에 나오는 것의 사진은 설명 바로 아래에 둔다.
-    """
+    """이름 카드 하나. 제목은 이름(h3) 아래에 특징·뿌리·이웃 취향·더 알아가기(h4)가 온다."""
     st.subheader(f"{card['name']} ({card['name_en']})", anchor=False)
     st.caption(card["field"])
     show_picture(card["picture"])

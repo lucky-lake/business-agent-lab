@@ -1,8 +1,7 @@
-"""내 취향 페이지의 결과 지도에 그릴 것을 만드는 코드. 화면(app.py)과 따로 두어 자동으로 시험한다.
+"""내 취향 페이지의 결과 지도에 그릴 것을 만드는 코드.
 
 지도의 취향 전부(점)와 연결(선) 위에, 맞다고 한 이름, 기준을 넘은 이웃, 에이전트가 취향을 물은 순서를 표시한다.
-점의 자리는 연결에서 계산한다. 이어진 취향은 가까이, 이어지지 않은 취향은 멀리 놓는다. 같은 지도면 늘 같은 자리가 나온다.
-지도는 대화가 끝난 뒤에만 보여주므로 이름을 가리지 않는다.
+점의 자리는 연결에서 계산한다. 같은 지도면 늘 같은 자리가 나온다.
 """
 
 from __future__ import annotations
@@ -15,9 +14,9 @@ from .vault import Taste
 
 MINE, NEAR, ASKED, REST = "내 취향", "이웃 취향", "물어본 취향", "그 밖의 취향"
 KINDS = [MINE, NEAR, ASKED, REST]
-# 자리를 정할 때 쓰는 힘의 세기. 실제 지도(15개)에서 점들이 겹치지 않고 이름을 적을 틈이 나는 값으로 골랐다.
-PULL = 0.2  # 이어진 취향이 서로 당기는 세기. 크면 이어진 취향끼리 뭉쳐 이름이 겹친다
-CENTER = 1.0  # 가운데로 당기는 세기. 작으면 따로 떨어진 무리가 가장자리로 밀려 가운데가 빈다
+# 자리를 정할 때 쓰는 힘의 세기
+PULL = 0.2  # 이어진 취향이 서로 당기는 세기
+CENTER = 1.0  # 가운데로 당기는 세기
 
 
 def pairs(tastes: dict[str, Taste]) -> list[tuple[str, str]]:
@@ -92,8 +91,7 @@ def layout(tastes: dict[str, Taste], rounds: int = 300) -> dict[str, tuple[float
 def unanswered(bot: Agent, session: Session) -> str | None:
     """마지막으로 한 질문이 답을 받지 못했으면 그 질문이 묻던 취향. 없으면 None.
 
-    사용자가 '지금 결과 보기'로 끝내면, 그때 화면에 떠 있던 질문은 대화(turns)에는 없고 결정 기록에만 남는다.
-    결정 기록의 step은 그때까지 받은 답의 수다. 마지막 질문의 step이 지금 받은 답의 수와 같으면 답을 받지 못한 것이다.
+    마지막 질문의 step(그때까지 받은 답의 수)이 지금 받은 답의 수와 같으면 답을 받지 못한 것이다.
     """
     asks = [record for record in session.records if record.action == trace.ASK]
     if not asks or asks[-1].step != len(session.turns):
@@ -106,8 +104,7 @@ def build(bot: Agent, session: Session, cards: list[dict]) -> dict:
     """결과 지도에 그릴 점(취향), 선(연결), 길(에이전트가 살핀 순서)을 만든다.
 
     cards는 내 취향 페이지의 카드다. 카드에 나온 이웃만 지도에서도 이웃으로 표시한다.
-    여는 질문은 취향 하나를 묻지 않으므로 길에 넣지 않는다.
-    답을 받지 못한 마지막 질문도 길에 넣지 않는다. 그 취향에는 물었지만 답하기 전에 끝났다고만 적는다.
+    여는 질문과 답을 받지 못한 마지막 질문은 길에 넣지 않는다.
     """
     tastes = bot.tastes
     spot = layout(tastes)
