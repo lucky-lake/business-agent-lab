@@ -159,7 +159,7 @@ class Taste:
     name: str
     name_en: str = ""
     field: str = ""
-    group: str = ""  # 이름을 고를 때 쓴 감각 묶음(data/map_names.csv)
+    group: str = ""  # 이름을 고를 때 쓴 테마(data/map_names.csv의 group 칸)
     summary: str = ""  # 설명(두세 문장)
     features: list[str] = _list_field(default_factory=list)
     roots: list[str] = _list_field(default_factory=list)

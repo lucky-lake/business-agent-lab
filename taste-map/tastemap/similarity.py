@@ -19,7 +19,7 @@ LEVELS = [
     "조금 비슷하다: 끌리는 이유에 닮은 점이 한두 가지 있다.",
     "많이 비슷하다: 끌리는 이유가 대부분 겹친다.",
 ]
-PAIR_SEED = 1  # 다른 묶음끼리의 쌍을 뽑을 때 쓰는 값. 바꾸면 뽑히는 쌍이 달라진다
+PAIR_SEED = 1  # 다른 테마끼리의 쌍을 뽑을 때 쓰는 값. 바꾸면 뽑히는 쌍이 달라진다
 
 Pair = tuple[str, str]
 
@@ -29,7 +29,7 @@ def all_pairs(names: list[str]) -> list[Pair]:
 
 
 def pick_pairs(tastes: list[Taste], count: int, seed: int = PAIR_SEED) -> list[Pair]:
-    """내가 매길 쌍을 고른다. 같은 묶음 안의 쌍을 모두 넣고, 나머지는 다른 묶음끼리의 쌍에서 뽑는다."""
+    """내가 매길 쌍을 고른다. 같은 테마 안의 쌍을 모두 넣고, 나머지는 다른 테마끼리의 쌍에서 뽑는다."""
     group = {taste.name: taste.group for taste in tastes}
     pairs = all_pairs([taste.name for taste in tastes])
     inside = [pair for pair in pairs if group[pair[0]] == group[pair[1]]]

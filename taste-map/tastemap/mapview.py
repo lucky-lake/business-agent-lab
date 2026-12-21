@@ -43,7 +43,7 @@ def layout(tastes: dict[str, Taste], rounds: int = 300) -> dict[str, tuple[float
     """취향마다 지도 위의 자리(0~1)를 정한다.
 
     모든 취향은 서로 밀어내고, 이어진 취향은 서로 당긴다(Fruchterman–Reingold 방식).
-    처음에는 감각 묶음 순서로 원 위에 놓고 시작한다. 무작위가 없어 결과가 늘 같다.
+    처음에는 테마 순서로 원 위에 놓고 시작한다. 무작위가 없어 결과가 늘 같다.
     """
     names = sorted(tastes, key=lambda name: (tastes[name].group, tastes[name].field, name))
     count = len(names)
