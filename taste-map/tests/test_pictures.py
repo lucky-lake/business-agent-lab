@@ -17,7 +17,7 @@ def test_reads_the_picture_and_its_credit(tmp_path):
     (picture,) = pictures.read_pictures(rows, tmp_path)["가람"]
     assert picture.path == tmp_path / "garam.jpg"
     # 무엇의 사진인지, 사진이나 그림을 만든 사람, 라이선스, 자료가 있는 곳, 바꾼 것을 함께 적는다
-    assert picture.credit == "가람의 사진 · 사진·그림: Kim · [CC BY 4.0](https://example.org/by) · [출처](https://example.org/garam) · 크기를 줄임"
+    assert picture.credit == "가람의 사진 · 사진·그림: Kim · [CC BY 4.0](https://example.org/by) · [출처](https://example.org/garam)"
 
 
 def test_public_domain_credit_has_no_license_link(tmp_path):

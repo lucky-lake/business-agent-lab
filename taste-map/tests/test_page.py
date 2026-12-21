@@ -72,7 +72,7 @@ def test_page_shows_name_roots_neighbors_and_sources(tmp_path):
     assert [link["label"] for link in card["more"][0]["links"]] == ["구글", "유튜브"]
     assert card["links"] == links.for_taste(TASTES[0])
     assert [link["label"] for link in card["links"]] == ["유튜브", "구글", "인스타그램 #garam"]
-    # 더 알아가기: 영상은 모든 분야에, 대표 예는 정해 둔 수만큼만, 요즘 소식은 최근 한 달의 검색 결과로
+    # 더 알아가기: 영상은 모든 분야에, 대표 예는 정해 둔 수만큼만, 최근 한 달 소식은 최근 한 달의 검색 결과로
     assert card["videos"] == links.videos(TASTES[0]) and [link["label"] for link in card["videos"]][:2] == ["유튜브", "설명 영상"]
     assert config.PAGE_EXAMPLES == 3
     assert card["examples"] == [{"text": item, "links": links.for_example(TASTES[0], item)} for item in ("첫째 예", "둘째 예", "셋째 예")]

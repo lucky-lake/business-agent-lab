@@ -121,14 +121,14 @@ def test_screen_moves_from_explore_to_narrow_to_my_page(app):
     assert [tab.label for tab in app.tabs] == ["가람", "취향지도"]
     assert [item.value for item in app.subheader] == ["가람 (Garam)", "지도로 보기"]
     # 이름을 어느 답에서 읽었는지: 그 답을 글자 그대로, 그 답을 받은 질문이 물은 특징과 함께 보여준다
-    assert "**가중치를 가장 크게 올린 답**" in shown and "질문이 물은 특징" in shown
+    assert "**근거가 된 답**" in shown and "물어본 특징" in shown
     assert [item.value for item in app.text][0] == "많이 끌린다"
-    # 더 알아가기 한 묶음: 영상, 대표적인 것, 찾아볼 말, 요즘 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
-    assert "- 영상으로 보기\n  - [유튜브](https://www.youtube.com/results?search_query=" in shown and "[설명 영상](" in shown
-    assert "- 대표적인 것\n  - 가람의 대표 예(1958\\~1965) · [구글](https://www.google.com/search?q=" in shown
-    assert "- 찾아볼 말\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
+    # 더 알아가기 한 묶음: 영상, 대표 예, 검색어, 최근 한 달 소식. 따로 떨어진 '더 찾아보려면'과 '웹에서 찾아보기'는 없다
+    assert "- 영상\n  - [유튜브](https://www.youtube.com/results?search_query=" in shown and "[설명 영상](" in shown
+    assert "- 대표 예\n  - 가람의 대표 예(1958\\~1965) · [구글](https://www.google.com/search?q=" in shown
+    assert "- 검색어\n  - 더 볼 것 · [구글](https://www.google.com/search?q=" in shown
     assert "  - 가람 · [유튜브](https://www.youtube.com/results?search_query=" in shown
-    assert "- 요즘 소식 (최근 한 달의 검색 결과)\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
+    assert "- 최근 한 달 소식\n  - [공연](https://www.google.com/search?tbs=qdr:m&q=" in shown
     assert "**더 찾아보려면**" not in shown and "**웹에서 찾아보기**" not in shown
     # 결과 지도: 내 취향과 이웃에는 이름을 적고, 그 밖의 취향은 마우스를 올리면 나오는 설명에 담는다
     assert "지도로 보기" in shown and "취향 3개와 그 연결입니다." in shown and "아래 '글로 보기'에서" in shown
@@ -199,7 +199,7 @@ def test_questions_and_answers_pile_up_as_a_conversation(app):
     app.button(key="finish").click()
     app.run()
     assert said(app)[-2:] == ["assistant", "user"] and [item.value for item in app.text][-1] == "지금 결과 보기"
-    assert [item.label for item in app.expander] == ["참고한 자료", "글로 보기", "나눈 대화", "에이전트의 결정 기록"]
+    assert [item.label for item in app.expander] == ["참고한 자료", "글로 보기", "대화 기록", "결정 기록"]
     assert "사용자가 여기까지만 하고 결과를 보겠다고 해서 끝낸다." in texts(app)
 
 

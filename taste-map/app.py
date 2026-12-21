@@ -195,15 +195,15 @@ def plain(text: str) -> str:
 
 
 def guide(card: dict) -> str:
-    """더 알아가기: 영상, 대표 예, 찾아볼 말, 요즘 소식을 한 묶음으로 적는다. 링크는 모두 검색 결과로 간다."""
-    lines = ["- 영상으로 보기", f"  - {link_line(card['videos'])}"]
+    """더 알아가기: 영상, 대표 예, 검색어, 최근 한 달 소식을 한 묶음으로 적는다. 링크는 모두 검색 결과로 간다."""
+    lines = ["- 영상", f"  - {link_line(card['videos'])}"]
     if card["examples"]:
-        lines.append("- 대표적인 것")
+        lines.append("- 대표 예")
         lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["examples"]]
-    lines.append("- 찾아볼 말")
+    lines.append("- 검색어")
     lines += [f"  - {plain(item['text'])} · {link_line(item['links'])}" for item in card["more"]]
     lines.append(f"  - {card['name']} · {link_line(card['links'])}")
-    lines.append("- 요즘 소식 (최근 한 달의 검색 결과)")
+    lines.append("- 최근 한 달 소식")
     lines.append(f"  - {link_line(card['recent'])}")
     return "\n".join(lines)
 
@@ -344,11 +344,11 @@ def show_read(read: dict | None) -> None:
     """이 이름을 어느 답에서 읽었는지 보여준다. 답은 대화의 사용자 줄과 같은 모양으로, 글자 그대로 보여준다."""
     if not read:
         return
-    st.markdown("**가중치를 가장 크게 올린 답**")
+    st.markdown("**근거가 된 답**")
     with st.chat_message("user"):
         st.text(read["answer"])
     if read["features"]:
-        st.caption("질문이 물은 특징")
+        st.caption("물어본 특징")
         for line in read["features"]:
             st.markdown(f"- {plain(line)}")
     elif read["asked"] is None:
@@ -356,7 +356,7 @@ def show_read(read: dict | None) -> None:
     else:
         st.caption(f"이웃 취향({read['asked']})을 묻는 질문에 하신 답입니다.")
     if read["less"]:
-        st.caption("덜 끌린 특징")
+        st.caption("맞지 않은 특징")
         for line in read["less"]:
             st.markdown(f"- {plain(line)}")
 
@@ -415,10 +415,10 @@ def show_page(bot: agent.Agent, session: agent.Session) -> None:
 
 
 def show_ending(bot: agent.Agent, session: agent.Session, action: agent.Action) -> None:
-    """내 취향 페이지 아래에 나눈 대화와 결정 기록 전체를 접어 둔다. 끝난 뒤에는 이름을 가리지 않는다."""
-    with st.expander("나눈 대화"):
+    """내 취향 페이지 아래에 대화 기록과 결정 기록 전체를 접어 둔다. 끝난 뒤에는 이름을 가리지 않는다."""
+    with st.expander("대화 기록"):
         show_chat(bot, session, action, live=False)
-    with st.expander("에이전트의 결정 기록"):
+    with st.expander("결정 기록"):
         for record in session.records:
             st.markdown(f"- {record.step}번째 질문 뒤 · {record.stage} · {record.action}: {record.reason}")
     if st.button("처음부터 다시", key="again"):

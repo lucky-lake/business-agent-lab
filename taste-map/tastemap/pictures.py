@@ -2,7 +2,7 @@
 
 사진은 자유 라이선스 자료만 쓴다. 표(data/taste_images.csv)에 취향 이름, 파일, 무엇의 사진인지, 만든 사람, 라이선스, 자료가 있는 주소를 적고,
 화면에는 사진마다 이 내용을 함께 보여준다. 만든 사람, 라이선스, 주소는 위키미디어 공용의 등록 정보에서 옮겨 적은 값이다.
-표에 없는 취향은 사진 없이 보여준다. 파일은 모두 원본의 크기를 줄인 것이다.
+표에 없는 취향은 사진 없이 보여준다. 파일은 모두 원본의 크기를 줄인 것이다(화면의 출처 표기에는 적지 않는다).
 한 취향에 줄이 여럿이면 첫 줄이 대표 사진이고, 나머지는 설명과 대표 예에 나오는 것의 사진이다.
 """
 
@@ -15,7 +15,6 @@ from pathlib import Path
 TABLE = Path(__file__).resolve().parent.parent / "data" / "taste_images.csv"
 FOLDER = Path(__file__).resolve().parent.parent / "assets" / "tastes"
 FREE = ("Public domain", "CC0", "CC BY ", "CC BY-SA ")  # 쓸 수 있는 라이선스 이름의 앞머리
-CHANGED = "크기를 줄임"  # 원본에서 바꾼 것
 
 
 def is_free(license_name: str) -> bool:
@@ -37,7 +36,7 @@ class Picture:
     def credit(self) -> str:
         """사진 아래에 적을 출처 표기(마크다운)."""
         terms = f"[{self.license}]({self.license_url})" if self.license_url else self.license
-        return f"{self.shows} · 사진·그림: {self.author} · {terms} · [출처]({self.source}) · {CHANGED}"
+        return f"{self.shows} · 사진·그림: {self.author} · {terms} · [출처]({self.source})"
 
 
 def read_pictures(table: Path = TABLE, folder: Path = FOLDER) -> dict[str, list[Picture]]:
